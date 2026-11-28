@@ -1,0 +1,443 @@
+{
+  "cherno": [
+    [
+      "18c3MTX0PK0",
+      "Welcome to C++"
+    ],
+    [
+      "18c3MTX0PK0",
+      "How to Setup C++ on Windows"
+    ],
+    [
+      "1OsGXuNA5cc",
+      "How to Setup C++ on Mac"
+    ],
+    [
+      "1E_kBSka_ec",
+      "How to Setup C++ on Linux"
+    ],
+    [
+      "LKLuvoY6U0I",
+      "How C++ Works"
+    ],
+    [
+      "SfGuIVzE_Os",
+      "How the C++ Compiler Works"
+    ],
+    [
+      "3tIqpEmWMLI",
+      "How the C++ Linker Works"
+    ],
+    [
+      "H4s55GgAg0I",
+      "Variables in C++"
+    ],
+    [
+      "zB9RI8_wExo",
+      "Functions in C++"
+    ],
+    [
+      "V9zuox47zr0",
+      "C++ Header Files"
+    ],
+    [
+      "9RJTQmK0YPI",
+      "How to DEBUG C++ in VISUAL STUDIO"
+    ],
+    [
+      "0ebzPwixrJA",
+      "CONDITIONS and BRANCHES in C++ (if statements)"
+    ],
+    [
+      "qEgCT87KOfc",
+      "BEST Visual Studio Setup for C++ Projects!"
+    ],
+    [
+      "qeH9Xv_90KM",
+      "Loops in C++ (for loops, while loops)"
+    ],
+    [
+      "_1AwR-un4Hk",
+      "Control Flow in C++ (continue, break, return)"
+    ],
+    [
+      "a3IZ8WaIFAA",
+      "POINTERS in C++"
+    ],
+    [
+      "DTxHyVn0ODg",
+      "REFERENCES in C++"
+    ],
+    [
+      "IzoFn3dfsPA",
+      "CLASSES in C++"
+    ],
+    [
+      "2BP8NhxjrO0",
+      "CLASSES vs STRUCTS in C++"
+    ],
+    [
+      "fLgTtaqqJp0",
+      "How to Write a C++ Class"
+    ],
+    [
+      "3dHBFBw13E0",
+      "Static in C++"
+    ],
+    [
+      "f3FVU-iwNuA",
+      "Static for Classes and Structs in C++"
+    ],
+    [
+      "V-BFlMrBtqQ",
+      "ENUMS in C++"
+    ],
+    [
+      "x55jfOd5PEE",
+      "Constructors in C++"
+    ],
+    [
+      "FXhALMsHwEY",
+      "Destructors in C++"
+    ],
+    [
+      "D8cWquReFqw",
+      "Inheritance in C++"
+    ],
+    [
+      "X8nYM8wdNRE",
+      "Virtual Functions in C++"
+    ],
+    [
+      "oIV2KchSyGQ",
+      "Interfaces in C++ (Pure Virtual Functions)"
+    ],
+    [
+      "UWAdd13EfM8",
+      "Visibility in C++"
+    ],
+    [
+      "6OVQ8nh3KP0",
+      "Arrays in C++"
+    ],
+    [
+      "ENDaJi08jCU",
+      "How Strings Work in C++ (and how to use them)"
+    ],
+    [
+      "ijIxcB9qjaU",
+      "String Literals in C++"
+    ],
+    [
+      "FeHZHF0f2dw",
+      "CONST in C++"
+    ],
+    [
+      "4fJBrditnJU",
+      "The Mutable Keyword in C++"
+    ],
+    [
+      "bP9z3H3cVMY",
+      "Member Initializer Lists in C++ (Constructor Initializer List)"
+    ],
+    [
+      "1nfuYMXjZsA",
+      "Ternary Operators in C++ (Conditional Assignment)"
+    ],
+    [
+      "ezqsL-st8qg",
+      "How to CREATE/INSTANTIATE OBJECTS in C++"
+    ],
+    [
+      "Ks97R1knQDY",
+      "The NEW Keyword in C++"
+    ],
+    [
+      "NUZdUSqsCs4",
+      "Implicit Conversion and the Explicit Keyword in C++"
+    ],
+    [
+      "Rr1NX1lH3oE",
+      "OPERATORS and OPERATOR OVERLOADING in C++"
+    ],
+    [
+      "mS9755gF66w",
+      "The \\\"this\\\" keyword in C++"
+    ],
+    [
+      "Z_hPJ_EhceI",
+      "Object Lifetime in C++ (Stack/Scope Lifetimes)"
+    ],
+    [
+      "iNuTwvD6ciI",
+      "SMART POINTERS in C++ (std::unique_ptr, std::shared_ptr, std::weak_ptr)"
+    ],
+    [
+      "UOB7-B2MfwA",
+      "Copying and Copy Constructors in C++"
+    ],
+    [
+      "BvR1Pgzzr38",
+      "The Arrow Operator in C++"
+    ],
+    [
+      "4p3grlSpWYA",
+      "Dynamic Arrays in C++ (std::vector)"
+    ],
+    [
+      "PocJ5jXv8No",
+      "Optimizing the usage of std::vector in C++"
+    ],
+    [
+      "HcESuwmlHEY",
+      "Local Static in C++"
+    ],
+    [
+      "f7mtWD9GdJ4",
+      "Using Libraries in C++ (Static Linking)"
+    ],
+    [
+      "or1dAmUO8k0",
+      "Using Dynamic Libraries in C++"
+    ],
+    [
+      "pLy69V2F_8M",
+      "Making and Working with Libraries in C++ (Multiple Projects in Visual Studio)"
+    ],
+    [
+      "Wt4dxDNmDA8",
+      "How to Deal with Multiple Return Values in C++"
+    ],
+    [
+      "3cm0VckC8q0",
+      "Templates in C++"
+    ],
+    [
+      "I-hZkUa9mIs",
+      "Stack vs Heap Memory in C++"
+    ],
+    [
+      "wJ1L2nSIV1s",
+      "Macros in C++"
+    ],
+    [
+      "j3mYki1SrKE",
+      "The \\\"auto\\\" keyword in C++"
+    ],
+    [
+      "2vOPEuiGXVo",
+      "Static Arrays in C++ (std::array)"
+    ],
+    [
+      "Hw42GkHPyvk",
+      "Function Pointers in C++"
+    ],
+    [
+      "p4sDgQ-jao4",
+      "Lambdas in C++"
+    ],
+    [
+      "mWgmBBz0y8c",
+      "Why I don't \\\"using namespace std\\\""
+    ],
+    [
+      "4NYC-VU-svE",
+      "Namespaces in C++"
+    ],
+    [
+      "ts1Eek5w7ZA",
+      "Threads in C++"
+    ],
+    [
+      "wXBcwHwIt_I",
+      "Timing in C++"
+    ],
+    [
+      "oEx5vGNFrLk",
+      "Multidimensional Arrays in C++ (2D arrays)"
+    ],
+    [
+      "gNgUMA_Ur0U",
+      "Sorting in C++"
+    ],
+    [
+      "x0uUKWJzSO4",
+      "Type Punning in C++"
+    ],
+    [
+      "8egZ_5GA9Bc",
+      "Unions in C++"
+    ],
+    [
+      "6uqU9Y578n4",
+      "Virtual Destructors in C++"
+    ],
+    [
+      "jELbKhGkEi0",
+      "Casting in C++"
+    ],
+    [
+      "pWZS1MtxI-A",
+      "Conditional and Action Breakpoints in C++"
+    ],
+    [
+      "9ncNA6Co2Nk",
+      "Safety in modern C++ and how to teach it"
+    ],
+    [
+      "CWglkNBUmD4",
+      "Precompiled Headers in C++"
+    ],
+    [
+      "eSI4wctZUto",
+      "Dynamic Casting in C++"
+    ],
+    [
+      "CiHfz6pTolQ",
+      "BENCHMARKING in C++ (how to measure performance)"
+    ],
+    [
+      "YG4jexlSAjc",
+      "STRUCTURED BINDINGS in C++"
+    ],
+    [
+      "eUsTO5BO3WI",
+      "How to Deal with OPTIONAL Data in C++"
+    ],
+    [
+      "UAAiwObNhQ0",
+      "Multiple TYPES of Data in a SINGLE VARIABLE in C++?"
+    ],
+    [
+      "qCc_Vqg3hJk",
+      "How to store ANY data in C++"
+    ],
+    [
+      "7nPrUBNGRAk",
+      "How to make C++ run FASTER (with std::async)"
+    ],
+    [
+      "5HWCsmE9DrE",
+      "How to make your STRINGS FASTER in C++!"
+    ],
+    [
+      "ZO68JEgoPeg",
+      "VISUAL BENCHMARKING in C++ (how to measure performance visually)"
+    ],
+    [
+      "xlAH4dbMVnU",
+      "SINGLETONS in C++"
+    ],
+    [
+      "PPup1yeU45I",
+      "Small String Optimization in C++"
+    ],
+    [
+      "S7oVXMzTo4w",
+      "Track MEMORY ALLOCATIONS the Easy Way in C++"
+    ],
+    [
+      "sLlGEUO_EGE",
+      "lvalues and rvalues in C++"
+    ],
+    [
+      "fbYknr-HPYE",
+      "Continuous Integration in C++"
+    ],
+    [
+      "FHPtchw-eHA",
+      "Static Analysis in C++"
+    ],
+    [
+      "vYW6TOwFK2M",
+      "Argument Evaluation Order in C++"
+    ],
+    [
+      "qYxTP7wrCho",
+      "Move Semantics in C++"
+    ],
+    [
+      "ehMg6zvXuMY",
+      "std::move and the Move Assignment Operator in C++"
+    ],
+    [
+      "OWNeCTd7yQE",
+      "ARRAY - Making DATA STRUCTURES in C++"
+    ],
+    [
+      "TzB5ZeKQIHM",
+      "VECTOR/DYNAMIC ARRAY -  Making DATA STRUCTURES in C++"
+    ],
+    [
+      "ryRf4Jh_YC0",
+      "ITERATORS in C++"
+    ],
+    [
+      "SgcHcbQ0RCQ",
+      "Writing an ITERATOR in C++"
+    ],
+    [
+      "F9eDv-YIOQ0",
+      "How to REALLY learn C++"
+    ],
+    [
+      "_zQqN5OYCCM",
+      "Intro to Binary and Bitwise Operators in C++"
+    ],
+    [
+      "KXwRt7og0gI",
+      "Bitwise AND (\\u0026), OR (|), XOR (^) and NOT (~) in C++"
+    ],
+    [
+      "HoQhw6_1NAA",
+      "I did a C++ University Assignment"
+    ],
+    [
+      "kQsHF7C-FUY",
+      "BEST WAY to make Desktop Applications in C++"
+    ],
+    [
+      "vWXrFetSH8w",
+      "Maps in C++ (std::map and std::unordered_map)"
+    ],
+    [
+      "KiB0vRi2wlc",
+      "\u0627\u062e\u062a\u0635\u0627\u0631\u0627\u062a \u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0641\u0627\u062a\u064a\u062d"
+    ],
+    [
+      "18c3MTX0PK0",
+      "\u0628\u0648\u0627\u0633\u0637\u0629The Cherno\",\"navigationEndpoint\":{\"clickTrackingParams\":\"CBUQ4TkiEwj92fbbvfWVAxVE2kkHHRdNMIPKAQTagK_J\",\"commandMetadata\":{\"webCommandMetadata\":{\"url\":\"/@TheCherno\",\"webPageType\":\"WEB_PAGE_TYPE_CHANNEL\",\"rootVe\":3611,\"apiUrl\":\"/youtubei/v1/browse"
+    ]
+  ],
+  "mycodeschool": [
+    [
+      "92S4zgXN17o",
+      "\u0627\u062e\u062a\u0635\u0627\u0631\u0627\u062a \u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0641\u0627\u062a\u064a\u062d"
+    ],
+    [
+      "92S4zgXN17o",
+      "mycodeschool\",\"navigationEndpoint\":{\"clickTrackingParams\":\"CBUQ4TkiEwjHiLbcvfWVAxWHYUECHbaEGiHKAQQT7IQD\",\"commandMetadata\":{\"webCommandMetadata\":{\"url\":\"/@mycodeschool\",\"webPageType\":\"WEB_PAGE_TYPE_CHANNEL\",\"rootVe\":3611,\"apiUrl\":\"/youtubei/v1/browse"
+    ]
+  ],
+  "abdul_bari": [
+    [
+      "0IAPZzGSbME",
+      "\u0627\u062e\u062a\u0635\u0627\u0631\u0627\u062a \u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0641\u0627\u062a\u064a\u062d"
+    ],
+    [
+      "0IAPZzGSbME",
+      "Abdul Bari\",\"navigationEndpoint\":{\"clickTrackingParams\":\"CAQQ4TkiEwi_uYfdvfWVAxXDPgYAHbaeBCzKAQS7NjIT\",\"commandMetadata\":{\"webCommandMetadata\":{\"url\":\"/@abdul_bari\",\"webPageType\":\"WEB_PAGE_TYPE_CHANNEL\",\"rootVe\":3611,\"apiUrl\":\"/youtubei/v1/browse"
+    ]
+  ],
+  "williamfiset": [],
+  "okhravi": [
+    [
+      "v9ejT8FO-7I",
+      "\u0627\u062e\u062a\u0635\u0627\u0631\u0627\u062a \u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0641\u0627\u062a\u064a\u062d"
+    ],
+    [
+      "v9ejT8FO-7I",
+      "Christopher Okhravi\",\"navigationEndpoint\":{\"clickTrackingParams\":\"CBUQ4TkiEwjtk_bevfWVAxXM6EkHHYUPIxzKAQR02JkJ\",\"commandMetadata\":{\"webCommandMetadata\":{\"url\":\"/@ChristopherOkhravi\",\"webPageType\":\"WEB_PAGE_TYPE_CHANNEL\",\"rootVe\":3611,\"apiUrl\":\"/youtubei/v1/browse"
+    ]
+  ]
+}

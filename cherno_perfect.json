@@ -1,0 +1,602 @@
+[
+  {
+    "num": 1,
+    "id": "18c3MTX0PK0",
+    "title": "Welcome to C++",
+    "url": "https://www.youtube.com/watch?v=18c3MTX0PK0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 2,
+    "id": "1OsGXuNA5cc",
+    "title": "How to Setup C++ on Windows",
+    "url": "https://www.youtube.com/watch?v=1OsGXuNA5cc&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 3,
+    "id": "1E_kBSka_ec",
+    "title": "How to Setup C++ on Mac",
+    "url": "https://www.youtube.com/watch?v=1E_kBSka_ec&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 4,
+    "id": "LKLuvoY6U0I",
+    "title": "How to Setup C++ on Linux",
+    "url": "https://www.youtube.com/watch?v=LKLuvoY6U0I&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 5,
+    "id": "SfGuIVzE_Os",
+    "title": "How C++ Works",
+    "url": "https://www.youtube.com/watch?v=SfGuIVzE_Os&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 6,
+    "id": "3tIqpEmWMLI",
+    "title": "How the C++ Compiler Works",
+    "url": "https://www.youtube.com/watch?v=3tIqpEmWMLI&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 7,
+    "id": "H4s55GgAg0I",
+    "title": "How the C++ Linker Works",
+    "url": "https://www.youtube.com/watch?v=H4s55GgAg0I&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 8,
+    "id": "zB9RI8_wExo",
+    "title": "Variables in C++",
+    "url": "https://www.youtube.com/watch?v=zB9RI8_wExo&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 9,
+    "id": "V9zuox47zr0",
+    "title": "Functions in C++",
+    "url": "https://www.youtube.com/watch?v=V9zuox47zr0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 10,
+    "id": "9RJTQmK0YPI",
+    "title": "C++ Header Files",
+    "url": "https://www.youtube.com/watch?v=9RJTQmK0YPI&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 11,
+    "id": "0ebzPwixrJA",
+    "title": "How to DEBUG C++ in VISUAL STUDIO",
+    "url": "https://www.youtube.com/watch?v=0ebzPwixrJA&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 12,
+    "id": "qEgCT87KOfc",
+    "title": "CONDITIONS and BRANCHES in C++ (if statements)",
+    "url": "https://www.youtube.com/watch?v=qEgCT87KOfc&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 13,
+    "id": "qeH9Xv_90KM",
+    "title": "BEST Visual Studio Setup for C++ Projects!",
+    "url": "https://www.youtube.com/watch?v=qeH9Xv_90KM&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 14,
+    "id": "_1AwR-un4Hk",
+    "title": "Loops in C++ (for loops, while loops)",
+    "url": "https://www.youtube.com/watch?v=_1AwR-un4Hk&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 15,
+    "id": "a3IZ8WaIFAA",
+    "title": "Control Flow in C++ (continue, break, return)",
+    "url": "https://www.youtube.com/watch?v=a3IZ8WaIFAA&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 16,
+    "id": "DTxHyVn0ODg",
+    "title": "POINTERS in C++",
+    "url": "https://www.youtube.com/watch?v=DTxHyVn0ODg&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 17,
+    "id": "IzoFn3dfsPA",
+    "title": "REFERENCES in C++",
+    "url": "https://www.youtube.com/watch?v=IzoFn3dfsPA&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 18,
+    "id": "2BP8NhxjrO0",
+    "title": "CLASSES in C++",
+    "url": "https://www.youtube.com/watch?v=2BP8NhxjrO0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 19,
+    "id": "fLgTtaqqJp0",
+    "title": "CLASSES vs STRUCTS in C++",
+    "url": "https://www.youtube.com/watch?v=fLgTtaqqJp0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 20,
+    "id": "3dHBFBw13E0",
+    "title": "How to Write a C++ Class",
+    "url": "https://www.youtube.com/watch?v=3dHBFBw13E0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 21,
+    "id": "f3FVU-iwNuA",
+    "title": "Static in C++",
+    "url": "https://www.youtube.com/watch?v=f3FVU-iwNuA&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 22,
+    "id": "V-BFlMrBtqQ",
+    "title": "Static for Classes and Structs in C++",
+    "url": "https://www.youtube.com/watch?v=V-BFlMrBtqQ&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 23,
+    "id": "x55jfOd5PEE",
+    "title": "ENUMS in C++",
+    "url": "https://www.youtube.com/watch?v=x55jfOd5PEE&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 24,
+    "id": "FXhALMsHwEY",
+    "title": "Constructors in C++",
+    "url": "https://www.youtube.com/watch?v=FXhALMsHwEY&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 25,
+    "id": "D8cWquReFqw",
+    "title": "Destructors in C++",
+    "url": "https://www.youtube.com/watch?v=D8cWquReFqw&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 26,
+    "id": "X8nYM8wdNRE",
+    "title": "Inheritance in C++",
+    "url": "https://www.youtube.com/watch?v=X8nYM8wdNRE&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 27,
+    "id": "oIV2KchSyGQ",
+    "title": "Virtual Functions in C++",
+    "url": "https://www.youtube.com/watch?v=oIV2KchSyGQ&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 28,
+    "id": "UWAdd13EfM8",
+    "title": "Interfaces in C++ (Pure Virtual Functions)",
+    "url": "https://www.youtube.com/watch?v=UWAdd13EfM8&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 29,
+    "id": "6OVQ8nh3KP0",
+    "title": "Visibility in C++",
+    "url": "https://www.youtube.com/watch?v=6OVQ8nh3KP0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 30,
+    "id": "ENDaJi08jCU",
+    "title": "Arrays in C++",
+    "url": "https://www.youtube.com/watch?v=ENDaJi08jCU&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 31,
+    "id": "ijIxcB9qjaU",
+    "title": "How Strings Work in C++ (and how to use them)",
+    "url": "https://www.youtube.com/watch?v=ijIxcB9qjaU&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 32,
+    "id": "FeHZHF0f2dw",
+    "title": "String Literals in C++",
+    "url": "https://www.youtube.com/watch?v=FeHZHF0f2dw&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 33,
+    "id": "4fJBrditnJU",
+    "title": "CONST in C++",
+    "url": "https://www.youtube.com/watch?v=4fJBrditnJU&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 34,
+    "id": "bP9z3H3cVMY",
+    "title": "The Mutable Keyword in C++",
+    "url": "https://www.youtube.com/watch?v=bP9z3H3cVMY&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 35,
+    "id": "1nfuYMXjZsA",
+    "title": "Member Initializer Lists in C++ (Constructor Initializer List)",
+    "url": "https://www.youtube.com/watch?v=1nfuYMXjZsA&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 36,
+    "id": "ezqsL-st8qg",
+    "title": "Ternary Operators in C++ (Conditional Assignment)",
+    "url": "https://www.youtube.com/watch?v=ezqsL-st8qg&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 37,
+    "id": "Ks97R1knQDY",
+    "title": "How to CREATE/INSTANTIATE OBJECTS in C++",
+    "url": "https://www.youtube.com/watch?v=Ks97R1knQDY&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 38,
+    "id": "NUZdUSqsCs4",
+    "title": "The NEW Keyword in C++",
+    "url": "https://www.youtube.com/watch?v=NUZdUSqsCs4&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 39,
+    "id": "Rr1NX1lH3oE",
+    "title": "Implicit Conversion and the Explicit Keyword in C++",
+    "url": "https://www.youtube.com/watch?v=Rr1NX1lH3oE&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 40,
+    "id": "mS9755gF66w",
+    "title": "OPERATORS and OPERATOR OVERLOADING in C++",
+    "url": "https://www.youtube.com/watch?v=mS9755gF66w&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 41,
+    "id": "Z_hPJ_EhceI",
+    "title": "The \\",
+    "url": "https://www.youtube.com/watch?v=Z_hPJ_EhceI&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 42,
+    "id": "iNuTwvD6ciI",
+    "title": "Object Lifetime in C++ (Stack/Scope Lifetimes)",
+    "url": "https://www.youtube.com/watch?v=iNuTwvD6ciI&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 43,
+    "id": "UOB7-B2MfwA",
+    "title": "SMART POINTERS in C++ (std::unique_ptr, std::shared_ptr, std::weak_ptr)",
+    "url": "https://www.youtube.com/watch?v=UOB7-B2MfwA&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 44,
+    "id": "BvR1Pgzzr38",
+    "title": "Copying and Copy Constructors in C++",
+    "url": "https://www.youtube.com/watch?v=BvR1Pgzzr38&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 45,
+    "id": "4p3grlSpWYA",
+    "title": "The Arrow Operator in C++",
+    "url": "https://www.youtube.com/watch?v=4p3grlSpWYA&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 46,
+    "id": "PocJ5jXv8No",
+    "title": "Dynamic Arrays in C++ (std::vector)",
+    "url": "https://www.youtube.com/watch?v=PocJ5jXv8No&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 47,
+    "id": "HcESuwmlHEY",
+    "title": "Optimizing the usage of std::vector in C++",
+    "url": "https://www.youtube.com/watch?v=HcESuwmlHEY&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 48,
+    "id": "f7mtWD9GdJ4",
+    "title": "Local Static in C++",
+    "url": "https://www.youtube.com/watch?v=f7mtWD9GdJ4&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 49,
+    "id": "or1dAmUO8k0",
+    "title": "Using Libraries in C++ (Static Linking)",
+    "url": "https://www.youtube.com/watch?v=or1dAmUO8k0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 50,
+    "id": "pLy69V2F_8M",
+    "title": "Using Dynamic Libraries in C++",
+    "url": "https://www.youtube.com/watch?v=pLy69V2F_8M&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 51,
+    "id": "Wt4dxDNmDA8",
+    "title": "Making and Working with Libraries in C++ (Multiple Projects in Visual Studio)",
+    "url": "https://www.youtube.com/watch?v=Wt4dxDNmDA8&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 52,
+    "id": "3cm0VckC8q0",
+    "title": "How to Deal with Multiple Return Values in C++",
+    "url": "https://www.youtube.com/watch?v=3cm0VckC8q0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 53,
+    "id": "I-hZkUa9mIs",
+    "title": "Templates in C++",
+    "url": "https://www.youtube.com/watch?v=I-hZkUa9mIs&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 54,
+    "id": "wJ1L2nSIV1s",
+    "title": "Stack vs Heap Memory in C++",
+    "url": "https://www.youtube.com/watch?v=wJ1L2nSIV1s&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 55,
+    "id": "j3mYki1SrKE",
+    "title": "Macros in C++",
+    "url": "https://www.youtube.com/watch?v=j3mYki1SrKE&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 56,
+    "id": "2vOPEuiGXVo",
+    "title": "The \\",
+    "url": "https://www.youtube.com/watch?v=2vOPEuiGXVo&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 57,
+    "id": "Hw42GkHPyvk",
+    "title": "Static Arrays in C++ (std::array)",
+    "url": "https://www.youtube.com/watch?v=Hw42GkHPyvk&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 58,
+    "id": "p4sDgQ-jao4",
+    "title": "Function Pointers in C++",
+    "url": "https://www.youtube.com/watch?v=p4sDgQ-jao4&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 59,
+    "id": "mWgmBBz0y8c",
+    "title": "Lambdas in C++",
+    "url": "https://www.youtube.com/watch?v=mWgmBBz0y8c&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 60,
+    "id": "4NYC-VU-svE",
+    "title": "Why I don't \\",
+    "url": "https://www.youtube.com/watch?v=4NYC-VU-svE&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 61,
+    "id": "ts1Eek5w7ZA",
+    "title": "Namespaces in C++",
+    "url": "https://www.youtube.com/watch?v=ts1Eek5w7ZA&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 62,
+    "id": "wXBcwHwIt_I",
+    "title": "Threads in C++",
+    "url": "https://www.youtube.com/watch?v=wXBcwHwIt_I&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 63,
+    "id": "oEx5vGNFrLk",
+    "title": "Timing in C++",
+    "url": "https://www.youtube.com/watch?v=oEx5vGNFrLk&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 64,
+    "id": "gNgUMA_Ur0U",
+    "title": "Multidimensional Arrays in C++ (2D arrays)",
+    "url": "https://www.youtube.com/watch?v=gNgUMA_Ur0U&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 65,
+    "id": "x0uUKWJzSO4",
+    "title": "Sorting in C++",
+    "url": "https://www.youtube.com/watch?v=x0uUKWJzSO4&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 66,
+    "id": "8egZ_5GA9Bc",
+    "title": "Type Punning in C++",
+    "url": "https://www.youtube.com/watch?v=8egZ_5GA9Bc&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 67,
+    "id": "6uqU9Y578n4",
+    "title": "Unions in C++",
+    "url": "https://www.youtube.com/watch?v=6uqU9Y578n4&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 68,
+    "id": "jELbKhGkEi0",
+    "title": "Virtual Destructors in C++",
+    "url": "https://www.youtube.com/watch?v=jELbKhGkEi0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 69,
+    "id": "pWZS1MtxI-A",
+    "title": "Casting in C++",
+    "url": "https://www.youtube.com/watch?v=pWZS1MtxI-A&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 70,
+    "id": "9ncNA6Co2Nk",
+    "title": "Conditional and Action Breakpoints in C++",
+    "url": "https://www.youtube.com/watch?v=9ncNA6Co2Nk&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 71,
+    "id": "CWglkNBUmD4",
+    "title": "Safety in modern C++ and how to teach it",
+    "url": "https://www.youtube.com/watch?v=CWglkNBUmD4&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 72,
+    "id": "eSI4wctZUto",
+    "title": "Precompiled Headers in C++",
+    "url": "https://www.youtube.com/watch?v=eSI4wctZUto&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 73,
+    "id": "CiHfz6pTolQ",
+    "title": "Dynamic Casting in C++",
+    "url": "https://www.youtube.com/watch?v=CiHfz6pTolQ&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 74,
+    "id": "YG4jexlSAjc",
+    "title": "BENCHMARKING in C++ (how to measure performance)",
+    "url": "https://www.youtube.com/watch?v=YG4jexlSAjc&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 75,
+    "id": "eUsTO5BO3WI",
+    "title": "STRUCTURED BINDINGS in C++",
+    "url": "https://www.youtube.com/watch?v=eUsTO5BO3WI&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 76,
+    "id": "UAAiwObNhQ0",
+    "title": "How to Deal with OPTIONAL Data in C++",
+    "url": "https://www.youtube.com/watch?v=UAAiwObNhQ0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 77,
+    "id": "qCc_Vqg3hJk",
+    "title": "Multiple TYPES of Data in a SINGLE VARIABLE in C++?",
+    "url": "https://www.youtube.com/watch?v=qCc_Vqg3hJk&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 78,
+    "id": "7nPrUBNGRAk",
+    "title": "How to store ANY data in C++",
+    "url": "https://www.youtube.com/watch?v=7nPrUBNGRAk&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 79,
+    "id": "5HWCsmE9DrE",
+    "title": "How to make C++ run FASTER (with std::async)",
+    "url": "https://www.youtube.com/watch?v=5HWCsmE9DrE&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 80,
+    "id": "ZO68JEgoPeg",
+    "title": "How to make your STRINGS FASTER in C++!",
+    "url": "https://www.youtube.com/watch?v=ZO68JEgoPeg&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 81,
+    "id": "xlAH4dbMVnU",
+    "title": "VISUAL BENCHMARKING in C++ (how to measure performance visually)",
+    "url": "https://www.youtube.com/watch?v=xlAH4dbMVnU&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 82,
+    "id": "PPup1yeU45I",
+    "title": "SINGLETONS in C++",
+    "url": "https://www.youtube.com/watch?v=PPup1yeU45I&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 83,
+    "id": "S7oVXMzTo4w",
+    "title": "Small String Optimization in C++",
+    "url": "https://www.youtube.com/watch?v=S7oVXMzTo4w&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 84,
+    "id": "sLlGEUO_EGE",
+    "title": "Track MEMORY ALLOCATIONS the Easy Way in C++",
+    "url": "https://www.youtube.com/watch?v=sLlGEUO_EGE&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 85,
+    "id": "fbYknr-HPYE",
+    "title": "lvalues and rvalues in C++",
+    "url": "https://www.youtube.com/watch?v=fbYknr-HPYE&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 86,
+    "id": "FHPtchw-eHA",
+    "title": "Continuous Integration in C++",
+    "url": "https://www.youtube.com/watch?v=FHPtchw-eHA&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 87,
+    "id": "vYW6TOwFK2M",
+    "title": "Static Analysis in C++",
+    "url": "https://www.youtube.com/watch?v=vYW6TOwFK2M&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 88,
+    "id": "qYxTP7wrCho",
+    "title": "Argument Evaluation Order in C++",
+    "url": "https://www.youtube.com/watch?v=qYxTP7wrCho&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 89,
+    "id": "ehMg6zvXuMY",
+    "title": "Move Semantics in C++",
+    "url": "https://www.youtube.com/watch?v=ehMg6zvXuMY&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 90,
+    "id": "OWNeCTd7yQE",
+    "title": "std::move and the Move Assignment Operator in C++",
+    "url": "https://www.youtube.com/watch?v=OWNeCTd7yQE&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 91,
+    "id": "TzB5ZeKQIHM",
+    "title": "ARRAY - Making DATA STRUCTURES in C++",
+    "url": "https://www.youtube.com/watch?v=TzB5ZeKQIHM&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 92,
+    "id": "ryRf4Jh_YC0",
+    "title": "VECTOR/DYNAMIC ARRAY -  Making DATA STRUCTURES in C++",
+    "url": "https://www.youtube.com/watch?v=ryRf4Jh_YC0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 93,
+    "id": "SgcHcbQ0RCQ",
+    "title": "ITERATORS in C++",
+    "url": "https://www.youtube.com/watch?v=SgcHcbQ0RCQ&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 94,
+    "id": "F9eDv-YIOQ0",
+    "title": "Writing an ITERATOR in C++",
+    "url": "https://www.youtube.com/watch?v=F9eDv-YIOQ0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 95,
+    "id": "_zQqN5OYCCM",
+    "title": "How to REALLY learn C++",
+    "url": "https://www.youtube.com/watch?v=_zQqN5OYCCM&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 96,
+    "id": "KXwRt7og0gI",
+    "title": "Intro to Binary and Bitwise Operators in C++",
+    "url": "https://www.youtube.com/watch?v=KXwRt7og0gI&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 97,
+    "id": "HoQhw6_1NAA",
+    "title": "Bitwise AND (\\u0026), OR (|), XOR (^) and NOT (~) in C++",
+    "url": "https://www.youtube.com/watch?v=HoQhw6_1NAA&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 98,
+    "id": "kQsHF7C-FUY",
+    "title": "I did a C++ University Assignment",
+    "url": "https://www.youtube.com/watch?v=kQsHF7C-FUY&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 99,
+    "id": "vWXrFetSH8w",
+    "title": "BEST WAY to make Desktop Applications in C++",
+    "url": "https://www.youtube.com/watch?v=vWXrFetSH8w&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  },
+  {
+    "num": 100,
+    "id": "KiB0vRi2wlc",
+    "title": "Maps in C++ (std::map and std::unordered_map)",
+    "url": "https://www.youtube.com/watch?v=KiB0vRi2wlc&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  }
+]

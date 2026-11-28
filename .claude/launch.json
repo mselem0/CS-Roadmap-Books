@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tracker",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["tracker/server.py", "8765"],
+      "port": 8765
+    }
+  ]
+}

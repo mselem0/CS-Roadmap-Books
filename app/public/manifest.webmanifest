@@ -1,0 +1,1 @@
+{ "name": "رحلتي", "short_name": "رحلتي", "lang": "ar", "dir": "rtl", "start_url": "/app/", "display": "standalone", "background_color": "#f3eee3", "theme_color": "#f3eee3", "icons": [{ "src": "/app/icon.svg", "sizes": "any", "type": "image/svg+xml" }, { "src": "/app/icon-180.png", "sizes": "180x180", "type": "image/png" }] }

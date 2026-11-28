@@ -1,0 +1,6 @@
+<!-- codex-economy:start -->
+## Codex economy workflow
+For Codex sessions, apply the installed `codex-economy` skill. Execute small tasks directly. Use native Luna subagents for substantial bounded low-risk work and Sol for judgment involving auth, tenancy, money, migrations, concurrency or architecture. Keep at most two children active, give compact context and disjoint file ownership, and prohibit recursive delegation. Do not add automatic planner/tester/reviewer agents; review the actual diff and use appropriate checks without duplicating verified work.
+For Codex only, these allocation rules supersede older mandatory multi-agent roles and per-step confirmations for already authorized routine work. Preserve all project-specific security, compatibility, production/deployment approval and testing requirements. Never overwrite existing user changes. External implementer CLIs require an explicit user request. Model availability and quota savings must be verified rather than assumed.
+Before implementation, inspect relevant manifests, README and scoped AGENTS.md files to select real project commands; do not invent test scripts or run production/write-heavy commands as checks.
+<!-- codex-economy:end -->

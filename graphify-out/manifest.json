@@ -1,0 +1,69 @@
+{
+  ".agents/skills/chapter-notebook-maker/scripts/build_approved_example.py": {
+    "mtime": 1794501876.5796075,
+    "seen": 1794502271.5836318,
+    "ast_hash": "9c62ea33ece348575e16421345997159",
+    "semantic_hash": "9c62ea33ece348575e16421345997159"
+  },
+  ".agents/skills/chapter-notebook-maker/scripts/extract_chapter.py": {
+    "mtime": 1794500540.8370352,
+    "seen": 1794502271.583704,
+    "ast_hash": "e980a8cb21fcdddfdf5f1b2bb2e847cb",
+    "semantic_hash": "e980a8cb21fcdddfdf5f1b2bb2e847cb"
+  },
+  ".agents/skills/chapter-notebook-maker/scripts/render_pdf.py": {
+    "mtime": 1794500542.5685697,
+    "seen": 1794502271.583752,
+    "ast_hash": "45fd5aa830ac4045f107af42e7948916",
+    "semantic_hash": "45fd5aa830ac4045f107af42e7948916"
+  },
+  "all_ids.json": {
+    "mtime": 1785245530.0187056,
+    "seen": 1794502271.583793,
+    "ast_hash": "d1890f4646c2ca7445412758a8a0d038",
+    "semantic_hash": "d1890f4646c2ca7445412758a8a0d038",
+    "ast_empty": true
+  },
+  "all_playlist_videos.json": {
+    "mtime": 1785245514.2305036,
+    "seen": 1794502271.5837939,
+    "ast_hash": "ced3995451ed650b4a38db5fb5461872",
+    "semantic_hash": "ced3995451ed650b4a38db5fb5461872",
+    "ast_empty": true
+  },
+  "cherno_ids.json": {
+    "mtime": 1785245521.956084,
+    "seen": 1794502271.5837948,
+    "ast_hash": "de087a07155f83928ada1cfbc4bf0d78",
+    "semantic_hash": "de087a07155f83928ada1cfbc4bf0d78",
+    "ast_empty": true
+  },
+  "cherno_perfect.json": {
+    "mtime": 1785246179.002865,
+    "seen": 1794502271.583796,
+    "ast_hash": "6c1ca347ff48cc9553df50c2e935a85b",
+    "semantic_hash": "6c1ca347ff48cc9553df50c2e935a85b",
+    "ast_empty": true
+  },
+  "exact_matched_videos.json": {
+    "mtime": 1785246167.1981936,
+    "seen": 1794502271.583797,
+    "ast_hash": "47ad800e59118c2d0a636b7519fda0aa",
+    "semantic_hash": "47ad800e59118c2d0a636b7519fda0aa",
+    "ast_empty": true
+  },
+  "scraped_ids.json": {
+    "mtime": 1785245574.4831424,
+    "seen": 1794502271.583798,
+    "ast_hash": "d7f971a5fa2307eb95bc817a77aae6bf",
+    "semantic_hash": "d7f971a5fa2307eb95bc817a77aae6bf",
+    "ast_empty": true
+  },
+  "scraped_videos.json": {
+    "mtime": 1785245501.5552082,
+    "seen": 1794502271.5837991,
+    "ast_hash": "f59725e0628a004b60534e8ab3997837",
+    "semantic_hash": "f59725e0628a004b60534e8ab3997837",
+    "ast_empty": true
+  }
+}

@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كشكول نوتس: الفصل 2 — أساسيات C++ (Robert Lafore)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Caveat:wght@700&family=Fira+Code:wght@500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper-bg: #fdfbf7;
+    --line-color: #e2e8f0;
+    --margin-line: #f87171;
+    --ink-dark: #0f172a;
+    --ink-blue: #1d4ed8;
+    --ink-red: #dc2626;
+    --ink-green: #047857;
+    --ink-purple: #6d28d9;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background-color: #cbd5e1;
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    color: var(--ink-dark);
+    line-height: 1.65;
+    padding: 20px 12px;
+  }
+
+  /* Inline code on cream/light paper */
+  code {
+    direction: ltr;
+    unicode-bidi: embed;
+    font-family: 'Fira Code', monospace;
+    background: rgba(15, 23, 42, 0.08);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.85em;
+    color: #0f172a;
+    font-weight: 600;
+  }
+
+  /* High-contrast inline code inside dark code cards */
+  .arrow-note code {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 1px 5px;
+  }
+
+  /* Top browser toolbar */
+  .top-toolbar {
+    max-width: 920px;
+    margin: 0 auto 16px auto;
+    background: #0f172a;
+    color: #fff;
+    padding: 11px 20px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+  }
+  .top-toolbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 0.98rem;
+  }
+  .top-toolbar .actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-tool {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-tool.secondary {
+    background: #334155;
+  }
+
+  /* Notebook Page Container */
+  .notebook-page {
+    max-width: 920px;
+    margin: 0 auto 24px auto;
+    background-color: var(--paper-bg);
+    background-image: linear-gradient(to bottom, transparent 29px, var(--line-color) 30px);
+    background-size: 100% 30px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+    position: relative;
+    /* Right padding 62px ensures no Arabic text ever touches the red margin line at right:40px */
+    padding: 26px 62px 28px 32px;
+    border: 2px solid #334155;
+    border-right: 12px solid #334155;
+    overflow: hidden;
+  }
+
+  /* Red double vertical margin line on the right (RTL notebook) */
+  .notebook-page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 40px;
+    width: 4px;
+    border-right: 2px solid var(--margin-line);
+    border-left: 1px solid rgba(248, 113, 113, 0.55);
+    pointer-events: none;
+  }
+
+  /* Page number badge in bottom-left corner */
+  .page-num-tag {
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #64748b;
+    background: rgba(255,255,255,0.85);
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+  }
+
+  /* Spiral Binder Holes */
+  .spiral-holes {
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    right: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .spiral-holes span {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.35);
+    display: block;
+  }
+
+  /* Header Banner inside Page 1 */
+  .notebook-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--ink-dark);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    background: rgba(253, 251, 247, 0.9);
+  }
+  .notebook-title-block h1 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--ink-dark);
+    line-height: 1.25;
+  }
+  .notebook-title-block .subtitle {
+    font-size: 0.9rem;
+    color: var(--ink-blue);
+    font-weight: 700;
+    margin-top: 3px;
+  }
+  .notebook-meta-stamp {
+    background: #fff;
+    border: 2px dashed var(--ink-dark);
+    border-radius: 12px;
+    padding: 6px 14px;
+    text-align: center;
+    transform: rotate(-1.5deg);
+    box-shadow: 3px 3px 0px rgba(30,41,59,0.12);
+    min-width: 155px;
+    flex-shrink: 0;
+  }
+  .notebook-meta-stamp .stamp-top {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--ink-red);
+  }
+  .notebook-meta-stamp .stamp-main {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--ink-dark);
+  }
+
+  /* Highlighters */
+  .hl-yellow {
+    background: linear-gradient(104deg, rgba(254,240,138,0) 1%, rgba(254,240,138,0.95) 2.5%, rgba(254,240,138,0.85) 97%, rgba(254,240,138,0));
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .hl-green {
+    background: linear-gradient(104deg, rgba(187,247,208,0) 1%, rgba(187,247,208,0.95) 2.5%, rgba(187,247,208,0.85) 97%, rgba(187,247,208,0));
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+    color: #065f46;
+  }
+  .hl-pink {
+    background: linear-gradient(104deg, rgba(254,205,211,0) 1%, rgba(254,205,211,0.95) 2.5%, rgba(254,205,211,0.85) 97%, rgba(254,205,211,0));
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+    color: #9f1239;
+  }
+
+  /* Section Headings */
+  .sec-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--ink-blue);
+    margin: 10px 0 8px 0;
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    padding: 3px 14px;
+    border-radius: 999px;
+    box-shadow: 2px 2px 0px #bfdbfe;
+  }
+
+  /* 80/20 Radar Grid */
+  .radar-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .note-box {
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 10px 14px;
+    box-shadow: 3px 3px 0px rgba(30, 41, 59, 0.08);
+  }
+  .note-box.gold {
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+  .note-box.skim {
+    border-color: #94a3b8;
+    background: #f8fafc;
+  }
+  .note-box h3 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .note-box ul {
+    padding-right: 16px;
+    font-size: 0.85rem;
+  }
+  .note-box li {
+    margin-bottom: 4px;
+  }
+
+  /* Question of the chapter banner */
+  .hunt-question {
+    background: #f5f3ff;
+    border: 2px solid #c4b5fd;
+    border-right: 6px solid var(--ink-purple);
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #4c1d95;
+    margin-bottom: 10px;
+  }
+
+  /* Code Anatomy Card with Handwritten-style Arrows */
+  .code-anatomy-card {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 8px 0 10px 0;
+    border: 2px solid #334155;
+    box-shadow: 3px 4px 0px rgba(15, 23, 42, 0.2);
+  }
+  .code-anatomy-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+  }
+  .code-dots {
+    display: flex;
+    gap: 5px;
+  }
+  .code-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .code-line-row {
+    display: grid;
+    grid-template-columns: 1.05fr 1.35fr;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px;
+    border-radius: 7px;
+    margin-bottom: 3px;
+    direction: ltr;
+  }
+  .code-snippet {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: #f1f5f9;
+    white-space: pre;
+    text-align: left;
+  }
+  .kw { color: #f472b6; font-weight: 600; }
+  .fn { color: #60a5fa; font-weight: 600; }
+  .str { color: #a7f3d0; }
+  .num { color: #fbbf24; }
+  .op { color: #38bdf8; font-weight: 600; }
+
+  /* Arrow Annotation Pill inside Code Card */
+  .arrow-note {
+    direction: rtl;
+    background: rgba(254, 240, 138, 0.16);
+    border-right: 3px solid #facc15;
+    color: #fef08a;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-align: right;
+    line-height: 1.45;
+  }
+  .arrow-note.blue {
+    background: rgba(56, 189, 248, 0.18);
+    border-right-color: #38bdf8;
+    color: #e0f2fe;
+  }
+  .arrow-note.pink {
+    background: rgba(244, 63, 94, 0.2);
+    border-right-color: #fb7185;
+    color: #ffe4e6;
+  }
+  .arrow-note.green {
+    background: rgba(52, 211, 153, 0.18);
+    border-right-color: #34d399;
+    color: #d1fae5;
+  }
+  .arrow-icon {
+    font-size: 0.95rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* Hand-Drawn Diagram Boxes */
+  .diagram-board {
+    background: #ffffff;
+    border: 2px dashed #64748b;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 8px 0;
+  }
+  .diagram-title {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--ink-purple);
+    margin-bottom: 8px;
+  }
+  .flow-boxes {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 6px;
+    direction: ltr;
+  }
+  .flow-step {
+    flex: 1;
+    background: #f8fafc;
+    border: 2px solid #1e293b;
+    border-radius: 9px;
+    padding: 7px 8px;
+    text-align: center;
+    box-shadow: 2px 2px 0px #1e293b;
+  }
+  .flow-step .step-tag {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink-blue);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .flow-step .step-desc {
+    font-size: 0.75rem;
+    color: var(--ink-dark);
+    font-weight: 700;
+    direction: rtl;
+    line-height: 1.4;
+  }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--ink-red);
+  }
+
+  /* Memory RAM Cells Visual */
+  .ram-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    direction: ltr;
+  }
+  .ram-cell {
+    background: #f1f5f9;
+    border: 2px solid #0f172a;
+    border-radius: 9px;
+    padding: 8px;
+    text-align: center;
+    box-shadow: 2px 2px 0px #0f172a;
+  }
+  .ram-cell .type-name {
+    font-family: 'Fira Code', monospace;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #0f172a;
+    background: #fde047;
+    padding: 1px 7px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+  .ram-cell .byte-size {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--ink-red);
+    display: block;
+  }
+  .ram-cell .note-ar {
+    font-size: 0.74rem;
+    color: #334155;
+    margin-top: 3px;
+    direction: rtl;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  /* Sticky Notes (Post-it Style) */
+  .sticky-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 10px 0;
+  }
+  .sticky-note {
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    border-bottom: 4px solid #eab308;
+    border-radius: 10px;
+    padding: 10px 14px;
+    box-shadow: 3px 4px 10px rgba(0,0,0,0.06);
+  }
+  .sticky-note.pink {
+    background: #ffe4e6;
+    border-color: #fda4af;
+    border-bottom-color: #e11d48;
+  }
+  .sticky-note.green {
+    background: #dcfce7;
+    border-color: #86efac;
+    border-bottom-color: #16a34a;
+  }
+  .sticky-note .pin-label {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 0.86rem;
+    margin-bottom: 4px;
+    color: #0f172a;
+  }
+  .sticky-note p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  /* Comparison Cards */
+  .vs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0;
+  }
+  .vs-card {
+    background: #fff;
+    border: 2px solid #1e293b;
+    border-radius: 10px;
+    padding: 9px 13px;
+    box-shadow: 2px 3px 0px rgba(30,41,59,0.1);
+  }
+  .vs-card h4 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: var(--ink-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .vs-card p {
+    font-size: 0.81rem;
+    line-height: 1.48;
+  }
+
+  /* Cheat Sheet Table */
+  .notebook-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 2px solid #1e293b;
+    border-radius: 9px;
+    overflow: hidden;
+    margin: 8px 0;
+    font-size: 0.8rem;
+  }
+  .notebook-table th {
+    background: #1e293b;
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    padding: 6px 10px;
+    text-align: right;
+  }
+  .notebook-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #cbd5e1;
+    border-left: 1px solid #e2e8f0;
+    line-height: 1.42;
+  }
+  .notebook-table tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  .mono-cell {
+    font-family: 'Fira Code', monospace;
+    direction: ltr;
+    text-align: left;
+    font-weight: 600;
+    color: #1d4ed8;
+    font-size: 0.77rem;
+  }
+
+  /* Exercises Game Plan Grid */
+  .exercise-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0;
+  }
+  .exercise-card {
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-right: 5px solid var(--ink-green);
+    border-radius: 9px;
+    padding: 8px 12px;
+  }
+  .exercise-card .ex-num {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 0.84rem;
+    color: var(--ink-green);
+    display: flex;
+    justify-content: space-between;
+  }
+  .exercise-card p {
+    font-size: 0.79rem;
+    margin-top: 3px;
+    color: #334155;
+    line-height: 1.45;
+  }
+
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /*Exact 3-page A4 print layout */
+  @media print {
+    @page {
+      size: A4;
+      margin: 5mm;
+    }
+    body {
+      background: #fff;
+      padding: 0;
+      font-size: 11px;
+      line-height: 1.42;
+    }
+    .top-toolbar {
+      display: none !important;
+    }
+    .notebook-page {
+      box-shadow: none;
+      margin: 0;
+      width: 100%;
+      min-height: 285mm;
+      padding: 12px 56px 26px 20px;
+      border-radius: 10px;
+      background-size: 100% 23px;
+      background-image: linear-gradient(to bottom, transparent 22px, var(--line-color) 23px);
+      overflow: visible;
+    }
+    .notebook-header {
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .notebook-title-block h1 {
+      font-size: 1.25rem;
+    }
+    .notebook-title-block .subtitle {
+      font-size: 0.78rem;
+    }
+    .sec-title {
+      font-size: 0.92rem;
+      margin: 6px 0 5px 0;
+      padding: 2px 10px;
+    }
+    .radar-grid, .sticky-row, .vs-grid, .exercise-grid {
+      gap: 8px;
+      margin: 5px 0;
+    }
+    .note-box, .sticky-note, .vs-card, .exercise-card, .diagram-board {
+      padding: 6px 10px;
+    }
+    .note-box h3, .sticky-note .pin-label, .vs-card h4, .exercise-card .ex-num, .diagram-title {
+      font-size: 0.8rem;
+      margin-bottom: 3px;
+    }
+    .note-box ul, .sticky-note p, .vs-card p, .exercise-card p, .hunt-question {
+      font-size: 0.74rem;
+      line-height: 1.38;
+    }
+    .hunt-question {
+      padding: 5px 10px;
+      margin-bottom: 6px;
+    }
+    .code-anatomy-card {
+      padding: 8px 10px;
+      margin: 5px 0;
+    }
+    .code-anatomy-header {
+      padding-bottom: 4px;
+      margin-bottom: 5px;
+      font-size: 0.72rem;
+    }
+    .code-line-row {
+      padding: 2px 4px;
+      margin-bottom: 2px;
+      gap: 8px;
+    }
+    .code-snippet {
+      font-size: 0.71rem;
+    }
+    .arrow-note {
+      font-size: 0.71rem;
+      padding: 2px 6px;
+      line-height: 1.32;
+    }
+    .flow-step {
+      padding: 5px 6px;
+    }
+    .flow-step .step-tag {
+      font-size: 0.7rem;
+    }
+    .flow-step .step-desc {
+      font-size: 0.69rem;
+    }
+    .ram-cell {
+      padding: 5px;
+    }
+    .ram-cell .type-name {
+      font-size: 0.74rem;
+    }
+    .ram-cell .byte-size, .ram-cell .note-ar {
+      font-size: 0.69rem;
+    }
+    .notebook-table th, .notebook-table td {
+      padding: 4px 7px;
+      font-size: 0.72rem;
+    }
+    .page-num-tag {
+      bottom: 6px;
+      left: 14px;
+      font-size: 0.68rem;
+      padding: 1px 8px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Interactive Toolbar (Hidden in PDF Print) -->
+<div class="top-toolbar">
+  <div class="brand">
+    <span>📓 كشكول نوتس الطالب الذكي (Chapter Notebook Maker)</span>
+    <span style="color:#94a3b8; font-weight:500;">|</span>
+    <span style="color:#38bdf8;">Robert Lafore — Chapter 2 (C++ Basics)</span>
+  </div>
+  <div class="actions">
+    <a class="btn-tool" href="Lafore_Ch2_Notes.pdf" target="_blank">📄 فتح نسخة الـ PDF (3 صفحات كاملة)</a>
+    <button class="btn-tool secondary" onclick="window.print()">🖨️ طباعة الكشكول</button>
+    <a class="btn-tool secondary" href="../1-C++/2-ObjectOrientedProgramminginC4thEdition.pdf#page=55" target="_blank">📖 فتح الكتاب الأصلي (ص 55)</a>
+  </div>
+</div>
+
+<!-- ======================= PAGE 1: RADAR, FIRST.CPP & COMPILER VS LINKER ======================= -->
+<div class="notebook-page">
+  <div class="spiral-holes">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="notebook-header">
+    <div class="notebook-title-block">
+      <h1>✏️ كشكول نوتس: الفصل 2 — أساسيات برمجة C++</h1>
+      <div class="subtitle">الكتاب: Object-Oriented Programming in C++ (Robert Lafore) • صفحات الـ PDF: من 55 إلى 100</div>
+    </div>
+    <div class="notebook-meta-stamp">
+      <div class="stamp-top">الأسبوع 1 • اليوم 1</div>
+      <div class="stamp-main">Ch 2: C++ Basics</div>
+      <div style="font-size:0.72rem; color:#475569;">ورقة 1 من 3</div>
+    </div>
+  </div>
+
+  <!-- 1. 80/20 Radar -->
+  <div class="sec-title">📡 أولاً: رادار الفصل (خريطة الـ 80/20 قبل ما تفتح الكتاب)</div>
+
+  <div class="radar-grid">
+    <div class="note-box gold">
+      <h3 style="color:#b45309;">🎯 الـ 20% الذهبية (ركز هنا 100% وانت بتقرأ)</h3>
+      <ul>
+        <li><span class="hl-yellow">رحلة بناء الكود:</span> الفرق بين الـ <code>Preprocessor</code> والـ <code>Compiler</code> والـ <code>Linker</code> (سؤال إنترفيو أساسي!).</li>
+        <li><span class="hl-yellow">أحجام المتغيرات في الـ RAM:</span> الـ <code>int</code> بياخد 4 بايت وحدوده 2.14 مليار، وإمتى يحصل <strong>Integer Overflow</strong> في LeetCode؟</li>
+        <li><span class="hl-yellow">تحويل الأنواع (Type Casting):</span> التحويل التلقائي (Promotion) ضد الصريح بـ <code>static_cast&lt;int&gt;(x)</code>.</li>
+        <li><span class="hl-yellow">العمليات الحسابية:</span> فخ قسمة الأعداد الصحيحة <code>9 / 5 == 1</code>، باقي القسمة <code>%</code>، والفرق بين <code>++x</code> و <code>x++</code>.</li>
+      </ul>
+    </div>
+
+    <div class="note-box skim">
+      <h3 style="color:#475569;">⏩ حاجات تقرأها بعينك بسرعة (تحديثات Modern C++)</h3>
+      <ul>
+        <li>الكتاب أحياناً بيذكر ملفات قديمة زي <code>CTYPE.H</code> ⬅️ في الـ C++ الحديثة بنكتبها <code>#include &lt;cctype&gt;</code> بدون <code>.h</code>.</li>
+        <li>الكتاب بيركز على <code>float</code> لتوفير الميموري ⬅️ حالياً وفي <strong>LeetCode</strong> استخدم <span class="hl-green"><code>double</code> دايماً</span> للأرقام العشرية عشان الدقة (15 رقم عشري بدل 7).</li>
+        <li>تاريخ عملة بريطانيا القديمة (الشلن والبنس في تمرين 10 و12) ⬅️ مجرد تدريب حسابي على القسمة والكسور.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hunt-question">
+    🎯 <strong>سؤال الصيد (خليه في دماغك وانت بتقرأ الفصل):</strong> ليه لما بنكتب <code>#include &lt;cmath&gt;</code> الكومبايلر بيعرف اسم دالة <code>sqrt()</code> بس مبيعرفش الكود بتاعها غير لما الـ <code>Linker</code> يشتغل؟
+  </div>
+
+  <!-- 2. Anatomy of FIRST.CPP with Arrows -->
+  <div class="sec-title">🔬 ثانياً: تشريح أول برنامج C++ بالأسهم (صفحة 56 - 63 في الـ PDF)</div>
+
+  <div class="code-anatomy-card">
+    <div class="code-anatomy-header">
+      <div class="code-dots"><span style="background:#ef4444;"></span><span style="background:#f59e0b;"></span><span style="background:#10b981;"></span></div>
+      <span>📄 first.cpp — تشريح الكود سطر بسطر بالأسهم</span>
+    </div>
+
+    <div class="code-line-row">
+      <div class="code-snippet"><span class="kw">#include &lt;iostream&gt;</span></div>
+      <div class="arrow-note"><span class="arrow-icon">⟵</span> <span><strong>Preprocessor Directive:</strong> أمر للمعالج المسبق يقوله "انسخ تعريفات <code>cout</code> و <code>cin</code> حطها هنا قبل الكومبايلر ما يشتغل" (مش جملة برمجية عشان كده مفيش آخره <code>;</code>).</span></div>
+    </div>
+
+    <div class="code-line-row">
+      <div class="code-snippet"><span class="kw">using namespace</span> std;</div>
+      <div class="arrow-note blue"><span class="arrow-icon">⟵</span> <span>كل أدوات C++ القياسية متشالة جوه مساحة اسمها <code>std</code>. السطر ده بيقول: "افتح الصندوق ده تلقائياً بدل ما نكتب <code>std::cout</code> كل مرة".</span></div>
+    </div>
+
+    <div class="code-line-row">
+      <div class="code-snippet"><span class="kw">int</span> <span class="fn">main</span>()</div>
+      <div class="arrow-note green"><span class="arrow-icon">⟵</span> <span><strong>بوابة الدخول:</strong> نظام التشغيل (OS) أول ما يشغل البرنامج بيدور على دالة <code>main()</code> يبدأ منها. وكلمة <code>int</code> معناها إنها هترجع رقم صحيح للنظام.</span></div>
+    </div>
+
+    <div class="code-line-row">
+      <div class="code-snippet">{</div>
+      <div class="arrow-note"><span class="arrow-icon">⟵</span> <span>بداية جسم الدالة (Function Body) — أي سطر كود تنفيذي لازم يتكتب جوه القوسين دول <code>{ }</code>.</span></div>
+    </div>
+
+    <div class="code-line-row">
+      <div class="code-snippet">    cout <span class="op">&lt;&lt;</span> <span class="str">"Every age has a language\n"</span>;</div>
+      <div class="arrow-note"><span class="arrow-icon">⟵</span> <span><code>cout</code> هو كائن الشاشة! والمعامل <code>&lt;&lt;</code> اسمه <strong>Insertion Operator</strong> بيزق النص ناحية الشاشة، والـ <code>\n</code> تنزل سطر جديد.</span></div>
+    </div>
+
+    <div class="code-line-row">
+      <div class="code-snippet">    <span class="kw">return</span> <span class="num">0</span>;</div>
+      <div class="arrow-note pink"><span class="arrow-icon">⟵</span> <span><strong>إشارة النجاح للـ OS:</strong> رقم <code>0</code> معناه البرنامج خلص سليم 100%. وكل جملة Statement لازم تنتهي بفاصلة منقوطة <code>;</code>!</span></div>
+    </div>
+
+    <div class="code-line-row">
+      <div class="code-snippet">}</div>
+      <div class="arrow-note"><span class="arrow-icon">⟵</span> <span>نهاية الدالة — وهنا أي متغيرات محلية حجزناها جوه بتتمسح من الـ Stack فوراً.</span></div>
+    </div>
+  </div>
+
+  <!-- Diagram: Compiler vs Linker (Page 93-94 in PDF) -->
+  <div class="diagram-board">
+    <div class="diagram-title">⚙️ رسمة إجابة سؤال الصيد: الفرق بين الـ Header File (<code>.H</code>) والـ Library File (<code>.LIB</code>) — ص 93-94</div>
+    <div class="flow-boxes">
+      <div class="flow-step">
+        <span class="step-tag">1. myprog.cpp</span>
+        <div class="step-desc">كودك + <code>#include &lt;cmath&gt;</code> (الـ Header فيه شكل الدالة بس)</div>
+      </div>
+      <div class="flow-arrow">➔</div>
+      <div class="flow-step" style="background:#eff6ff; border-color:#1d4ed8;">
+        <span class="step-tag">2. Compiler</span>
+        <div class="step-desc">يترجم كودك لـ <code>myprog.obj</code> ويسيب مكان فاضي لكود <code>sqrt</code></div>
+      </div>
+      <div class="flow-arrow">➔</div>
+      <div class="flow-step" style="background:#fef9c3; border-color:#ca8a04;">
+        <span class="step-tag">3. Linker + .LIB</span>
+        <div class="step-desc">الـ Linker يسحب كود <code>sqrt()</code> الحقيقي من الـ Library ويربطهم ببعض</div>
+      </div>
+      <div class="flow-arrow">➔</div>
+      <div class="flow-step" style="background:#dcfce7; border-color:#15803d;">
+        <span class="step-tag">4. myprog.exe</span>
+        <div class="step-desc">البرنامج التنفيذي الجاهز يشتغل على جهازك! 🚀</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-num-tag">صفحة 1 من 3 — كشكول نوتس الفصل 2 (Lafore)</div>
+</div>
+
+<!-- ======================= PAGE 2: MEMORY BOXES, I/O STREAMS, CASTING & INCREMENT ======================= -->
+<div class="notebook-page page-break">
+  <div class="spiral-holes">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="sec-title">🧠 ثالثاً: المتغيرات جوه الـ RAM وفخ الـ Overflow (صفحة 64 - 82 في الـ PDF)</div>
+
+  <div class="diagram-board">
+    <div class="diagram-title">📦 شكل الصناديق في الميموري (RAM Layout في نظام 32/64-bit) — احفظ الـ 4 دول زي اسمك:</div>
+    <div class="ram-grid">
+      <div class="ram-cell">
+        <span class="type-name">char / bool</span>
+        <span class="byte-size">1 Byte (8 Bits)</span>
+        <div class="note-ar">الـ <code>char</code> بيشيل حرف ASCII (من -128 لـ 127) مثل <code>'A' = 65</code>، والـ <code>bool</code> بيشيل <code>true (1)</code> أو <code>false (0)</code></div>
+      </div>
+      <div class="ram-cell">
+        <span class="type-name">short</span>
+        <span class="byte-size">2 Bytes (16 Bits)</span>
+        <div class="note-ar">من <code>-32,768</code> إلى <code>32,767</code> (صغير جداً، ولو <code>unsigned short</code> بيشيل من 0 لـ 65,535)</div>
+      </div>
+      <div class="ram-cell" style="background:#fef9c3; border-color:#ca8a04;">
+        <span class="type-name">int / long</span>
+        <span class="byte-size">4 Bytes (32 Bits)</span>
+        <div class="note-ar">بيشيل من <strong>-2.14 مليار لـ +2.14 مليار</strong>. لو المسألة أكبر استخدم <code>long long</code> (8 بايت)!</div>
+      </div>
+      <div class="ram-cell" style="background:#dcfce7; border-color:#15803d;">
+        <span class="type-name">double</span>
+        <span class="byte-size">8 Bytes (64 Bits)</span>
+        <div class="note-ar">دقة <strong>15 رقم عشري</strong>! (أدق بكتير من <code>float</code> أبو 4 بايت اللي دقته 7 أرقام بس وبيحطوله حرف <code>F</code> زي <code>3.14F</code>)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Note Trap: Signed vs Unsigned Overflow (signtest.cpp page 81-82) -->
+  <div class="sticky-row">
+    <div class="sticky-note pink">
+      <div class="pin-label">⚠️ فخ خطير في الكتاب (مثال <code>signtest.cpp</code> ص 81) وفي LeetCode!</div>
+      <p>
+        في صفحة 82، الكاتب عرّف <code>int signedVar = 1500000000;</code> وضربها في <code>2</code> قبل ما يقسم على <code>3</code>.<br>
+        حاصل الضرب <strong>3 مليار</strong> عدّى سقف الـ <code>int</code> (2.14 مليار)! فالعداد "لف من ورا" (Signed Overflow) وطلع رقم سالب غريب: <code>-431,655,765</code>!<br>
+        <span class="hl-yellow">الخلاصة ليك:</span> لما تضرب رقمين كبار، استخدم <code>unsigned int</code> (لحد 4.29 مليار) أو الأضمن دايماً: <code>long long</code>!
+      </p>
+    </div>
+
+    <div class="sticky-note green">
+      <div class="pin-label">💡 تريكة اتجاه الأسهم في <code>cout</code> و <code>cin</code> (مثال <code>fahren.cpp</code> ص 72)</div>
+      <p>
+        بص دايماً على <strong>راس السهم رايحة فين:</strong><br>
+        • <code>cout &lt;&lt; x;</code> ⬅️ السهم رايح <strong>لـ <code>cout</code> (الشاشة)</strong>، يعني بنخرج الداتا للشاشة (Insertion).<br>
+        • <code>cin &gt;&gt; x;</code> ⬅️ السهم رايح <strong>للمتغير <code>x</code></strong>، يعني بنسحب من الكيبورد ونصب جوه المتغير <code>x</code> (Extraction).<br>
+        • وتقدر تعمل <strong>Cascading</strong>: <code>cin &gt;&gt; a &gt;&gt; slash &gt;&gt; b;</code> (مفتاح حل تمرين الكسور رقم 9!).
+      </p>
+    </div>
+  </div>
+
+  <!-- 4. Type Conversion, Operators & Prefix/Postfix -->
+  <div class="sec-title">⚡ رابعاً: التحويلات، تنسيق الجداول، ومعركة <code>++x</code> ضد <code>x++</code> (صفحة 78 - 91)</div>
+
+  <div class="vs-grid">
+    <div class="vs-card">
+      <h4><span>1. تحويل تلقائي (Implicit)</span> <span style="font-size:0.74rem; background:#dbeafe; padding:1px 7px; border-radius:5px;">mixed.cpp ص 82</span></h4>
+      <p>لما تجمع <code>int count = 7;</code> مع <code>float avg = 155.5F;</code>، الكومبايلر بيعمل <strong>Promotion</strong>: بيرقي الصغير (<code>int</code>) للكبير (<code>float</code>) أوتوماتيك عشان يحمي الكسر من الضياع.</p>
+    </div>
+
+    <div class="vs-card">
+      <h4><span>2. تحويل صريح (Explicit Cast)</span> <span style="font-size:0.74rem; background:#fce7f3; padding:1px 7px; border-radius:5px;">cast.cpp ص 85</span></h4>
+      <p>بدل طريقة C القديمة <code>(int)x</code>، في C++ الحديثة بنكتب:<br>
+      <code>static_cast&lt;int&gt;(decpounds)</code><br>
+      لأنها أوضح، آمنة، وسهل تعملها Search في أي مشروع كبير.</p>
+    </div>
+
+    <div class="vs-card" style="border-color:#047857; background:#f0fdf4;">
+      <h4 style="color:#047857;"><span>3. Prefix Increment: <code>++count</code></span> <span>زوّد الأول ثم استخدم!</span></h4>
+      <p>
+        لو <code>count = 10</code> وكتبت: <code>cout &lt;&lt; ++count;</code><br>
+        <strong>اللي بيحصل:</strong> هيزود <code>count</code> يبقى <code>11</code> الأول، وبعدين يطبع <code>11</code> على الشاشة.
+      </p>
+    </div>
+
+    <div class="vs-card" style="border-color:#b45309; background:#fffbeb;">
+      <h4 style="color:#b45309;"><span>4. Postfix Increment: <code>count++</code></span> <span>استخدم الأول ثم زوّد!</span></h4>
+      <p>
+        لو <code>count = 10</code> وكتبت: <code>cout &lt;&lt; count++;</code><br>
+        <strong>اللي بيحصل:</strong> هيطبع القيمة القديمة <code>10</code> الأول، وبعد ما السطر يخلص يخليها <code>11</code> في الميموري!
+      </p>
+    </div>
+  </div>
+
+  <!-- Code Anatomy: setw & iomanip (width2.cpp page 79) -->
+  <div class="code-anatomy-card">
+    <div class="code-anatomy-header">
+      <div class="code-dots"><span style="background:#ef4444;"></span><span style="background:#f59e0b;"></span><span style="background:#10b981;"></span></div>
+      <span>📄 width2.cpp + تمرين 8 — إزاي تنسق الجداول بـ setw و setfill (صفحة 79 و 98)</span>
+    </div>
+    <div class="code-line-row">
+      <div class="code-snippet"><span class="kw">#include &lt;iomanip&gt;</span></div>
+      <div class="arrow-note blue"><span class="arrow-icon">⟵</span> <span>لازم تستدعي المكتبة دي عشان تستخدم <code>setw()</code> أو <code>setfill()</code>!</span></div>
+    </div>
+    <div class="code-line-row">
+      <div class="code-snippet">cout <span class="op">&lt;&lt;</span> <span class="fn">setw</span>(<span class="num">8</span>) <span class="op">&lt;&lt;</span> <span class="str">"Portcity"</span> <span class="op">&lt;&lt;</span> <span class="fn">setw</span>(<span class="num">12</span>) <span class="op">&lt;&lt;</span> pop1 <span class="op">&lt;&lt;</span> endl;</div>
+      <div class="arrow-note"><span class="arrow-icon">⟵</span> <span><code>setw(12)</code> بتحجز 12 خانة للقيمة الجاية بس (تأثيرها مؤقت للقيمة اللي بعدها فوراً مش السطر كله!).</span></div>
+    </div>
+    <div class="code-line-row">
+      <div class="code-snippet">cout <span class="op">&lt;&lt;</span> <span class="fn">setfill</span>(<span class="str">'.'</span>) <span class="op">&lt;&lt;</span> <span class="fn">setw</span>(<span class="num">12</span>) <span class="op">&lt;&lt;</span> pop1;</div>
+      <div class="arrow-note green"><span class="arrow-icon">⟵</span> <span><strong>مفتاح تمرين 8:</strong> <code>setfill('.')</code> بتملى الخانات الفاضية نقط بدل المسافات فتطلع: <code>Portcity.....2425785</code></span></div>
+    </div>
+  </div>
+
+  <div class="page-num-tag">صفحة 2 من 3 — كشكول نوتس الفصل 2 (Lafore)</div>
+</div>
+
+<!-- ======================= PAGE 3: CHEAT SHEET, EXERCISES GAME PLAN & QUIZ ======================= -->
+<div class="notebook-page page-break">
+  <div class="spiral-holes">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="sec-title">📋 خامساً: ملخص صفحة واحدة (Cheat Sheet) تراجع منه الفصل في دقيقتين</div>
+
+  <table class="notebook-table">
+    <thead>
+      <tr>
+        <th>الأداة / الرمز</th>
+        <th>الكود في C++</th>
+        <th>معناها بالبلدي وتأثيرها</th>
+        <th>ملاحظة / فخ تخلّي بالك منه ⚠️</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Escape Sequences</strong></td>
+        <td class="mono-cell">\n , \t , \" , \\ , \xB2</td>
+        <td>سطر جديد <code>\n</code>، مسافة جدولية <code>\t</code> (8 مسافات)، تنصيص، أو رمز بـ Hex</td>
+        <td>بتتكتب جوه الـ String أو الـ <code>char</code> وبتتحسب <strong>حرف واحد بس (1 Byte)</strong> في الميموري!</td>
+      </tr>
+      <tr>
+        <td><strong>سطر جديد + تفريغ</strong></td>
+        <td class="mono-cell">endl vs "\n"</td>
+        <td>الاتنين بينزلوا سطر جديد، بس <code>endl</code> بيعمل <code>flush</code> للـ Output Buffer</td>
+        <td>في <strong>LeetCode</strong> استخدم <code>"\n"</code> بدل <code>endl</code> لو بتطبع آلاف السطور عشان متاخدش Time Limit Exceeded!</td>
+      </tr>
+      <tr>
+        <td><strong>الثوابت</strong></td>
+        <td class="mono-cell">const float PI = 3.14159F;</td>
+        <td>بيقفل المتغير بالقفل؛ لو حاولت تغير قيمته بعدين الكومبايلر هيرفض</td>
+        <td>أفضل وأأمن مليون مرة من <code>#define</code> القديمة لأن ليها Data Type و Scope واضحين.</td>
+      </tr>
+      <tr>
+        <td><strong>قسمة الأعداد الصحيحة</strong></td>
+        <td class="mono-cell">int x = 9 / 5; // x = 1!</td>
+        <td>طالما الرقمين <code>int</code>، الكسر بيطير تماماً حتى لو خزنت الناتج في <code>float</code>!</td>
+        <td><strong>فخ تمرين 7 (الحرارة):</strong> لو كتبت <code>c * (9/5) + 32</code> هتطلع غلط! لازم تكتب <code>c * 9.0 / 5.0 + 32</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>باقي القسمة (Modulo)</strong></td>
+        <td class="mono-cell">11 % 3 // الناتج 2</td>
+        <td>بترجع الباقي من القسمة الصحيحة (شغالة مع الـ Integers بس مش الكسور)</td>
+        <td>أساسية في LeetCode عشان تعرف الرقم زوجي <code>n % 2 == 0</code> أو تفصل آخر خانة من رقم <code>n % 10</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>دمج العمليات الحسابية</strong></td>
+        <td class="mono-cell">total += 5; // total = total + 5</td>
+        <td>اختصار نظيف للجمع أو الضرب أو الطرح في نفس المتغير (<code>+=, -=, *=, /=, %=</code>)</td>
+        <td>مطلوبة منك مباشرة في سؤال المراجعة 21 وتمرين 3 في نهاية الفصل.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 6. Exercises Game Plan -->
+  <div class="sec-title">🧩 سادساً: مفتاح حل تمارين نهاية الفصل الثاني (صفحة 97 - 99 في الـ PDF)</div>
+
+  <div class="exercise-grid">
+    <div class="exercise-card">
+      <div class="ex-num"><span>⭐ تمرين 1 و 5 و 6 و 7 (التحويلات والدوال الجاهزة)</span> <span>سهل جداً</span></div>
+      <p>في <strong>تمرين 5</strong> استدعِ <code>#include &lt;cctype&gt;</code> واطبع <code>islower(ch)</code> مباشرة من غير <code>if</code>! وفي <strong>تمرين 7</strong> اكتب <code>9.0 / 5.0</code> عشان الكسر ميطيرش.</p>
+    </div>
+
+    <div class="exercise-card">
+      <div class="ex-num"><span>⭐ تمرين 2 و 8 و 11 (تنسيق الجداول بـ setw)</span> <span>متوسط</span></div>
+      <p>في <strong>تمرين 8</strong> حط <code>setfill('.')</code> قبل <code>setw(12)</code>. وفي <strong>تمرين 11</strong> عشان تخلي محاذاة الكلام للشمال استخدم <code>setiosflags(ios::left)</code>.</p>
+    </div>
+
+    <div class="exercise-card">
+      <div class="ex-num"><span>⭐ تمرين 3 (الثوابت و += و --)</span> <span>سؤال كلاسيكي</span></div>
+      <p>عرّف <code>const int START = 10;</code> وحطه في متغير <code>int n = START;</code> واطبعه (10)، بعدين <code>n += 10;</code> واطبعه (20)، بعدين اطبع <code>--n</code> عشان يطبع (19) فوراً!</p>
+    </div>
+
+    <div class="exercise-card">
+      <div class="ex-num"><span>🔥 تمرين 9 و 12 (جمع الكسور وفصل الجزء العشري)</span> <span>أجمل تمارين!</span></div>
+      <p>في <strong>تمرين 9</strong> اقرأ الكسر بـ <code>cin &gt;&gt; a &gt;&gt; slash &gt;&gt; b;</code>. وفي <strong>تمرين 12</strong> افصل الرقم الصحيح بـ <code>pounds = static_cast&lt;int&gt;(decpounds);</code> والباقي العشري <code>decfrac = decpounds - pounds;</code>.</p>
+    </div>
+  </div>
+
+  <!-- 7. Self-Quiz + Learn in Public -->
+  <div class="sticky-row">
+    <div class="sticky-note">
+      <div class="pin-label">🎯 اختبر نفسك في 30 ثانية (بعد ما تخلص قراءة):</div>
+      <p>
+        <strong>1.</strong> لو <code>var1 = 20</code>، السطرين دول هيطبعوا إيه بالظبط؟ (سؤال 23 ص 97):<br>
+        <code>cout &lt;&lt; var1--;</code> ثم <code>cout &lt;&lt; ++var1;</code><br>
+        <span style="font-size:0.78rem; color:#475569;">(الإجابة: الأول هيطبع <strong>20</strong> وبعدين ينقصها لـ 19، والتاني هيزود الـ 19 لـ <strong>20</strong> الأول وبعدين يطبع <strong>20</strong>!).</span><br>
+        <strong>2.</strong> ليه مينفعش نسمي متغير <code>2ndValue</code> أو <code>my var</code>؟ <span style="font-size:0.78rem; color:#475569;">(لأن الاسم مينفعش يبدأ برقم أو يحتوي مسافة؛ مسموح حروف وأرقام و <code>_</code> فقط).</span>
+      </p>
+    </div>
+
+    <div class="sticky-note green">
+      <div class="pin-label">📣 كبسولة الشهرة (بوست جاهز لـ LinkedIn — Learn in Public):</div>
+      <p>
+        <strong>عنوان البوست:</strong> <em>"ليه <code>1,500,000,000 * 2</code> في C++ طلعتلي رقم سالب؟ وليه <code>9 / 5</code> بتطلع <code>1</code> مش <code>1.8</code>؟ 🤯"</em><br>
+        اشرح في 5 سطور فكرة الـ <strong>Signed 32-bit Integer Overflow</strong> والـ <strong>Integer Division Truncation</strong> مع لقطة شاشة من كودك لحل تمارين الفصل الثاني من كتاب Robert Lafore!
+      </p>
+    </div>
+  </div>
+
+  <div class="page-num-tag">صفحة 3 من 3 — كشكول نوتس الفصل 2 (Lafore)</div>
+</div>
+
+</body>
+</html>

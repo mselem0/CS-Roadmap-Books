@@ -1,0 +1,406 @@
+{
+  "cherno": [
+    {
+      "id": "18c3MTX0PK0",
+      "title": "Welcome to C++"
+    },
+    {
+      "id": "1OsGXuNA5cc",
+      "title": "How to Setup C++ on Windows"
+    },
+    {
+      "id": "1E_kBSka_ec",
+      "title": "How to Setup C++ on Mac"
+    },
+    {
+      "id": "LKLuvoY6U0I",
+      "title": "How to Setup C++ on Linux"
+    },
+    {
+      "id": "SfGuIVzE_Os",
+      "title": "How C++ Works"
+    },
+    {
+      "id": "3tIqpEmWMLI",
+      "title": "How the C++ Compiler Works"
+    },
+    {
+      "id": "H4s55GgAg0I",
+      "title": "How the C++ Linker Works"
+    },
+    {
+      "id": "zB9RI8_wExo",
+      "title": "Variables in C++"
+    },
+    {
+      "id": "V9zuox47zr0",
+      "title": "Functions in C++"
+    },
+    {
+      "id": "9RJTQmK0YPI",
+      "title": "C++ Header Files"
+    },
+    {
+      "id": "0ebzPwixrJA",
+      "title": "How to DEBUG C++ in VISUAL STUDIO"
+    },
+    {
+      "id": "qEgCT87KOfc",
+      "title": "CONDITIONS and BRANCHES in C++ (if statements)"
+    },
+    {
+      "id": "qeH9Xv_90KM",
+      "title": "BEST Visual Studio Setup for C++ Projects!"
+    },
+    {
+      "id": "_1AwR-un4Hk",
+      "title": "Loops in C++ (for loops, while loops)"
+    },
+    {
+      "id": "a3IZ8WaIFAA",
+      "title": "Control Flow in C++ (continue, break, return)"
+    },
+    {
+      "id": "DTxHyVn0ODg",
+      "title": "POINTERS in C++"
+    },
+    {
+      "id": "IzoFn3dfsPA",
+      "title": "REFERENCES in C++"
+    },
+    {
+      "id": "2BP8NhxjrO0",
+      "title": "CLASSES in C++"
+    },
+    {
+      "id": "fLgTtaqqJp0",
+      "title": "CLASSES vs STRUCTS in C++"
+    },
+    {
+      "id": "3dHBFBw13E0",
+      "title": "How to Write a C++ Class"
+    },
+    {
+      "id": "f3FVU-iwNuA",
+      "title": "Static in C++"
+    },
+    {
+      "id": "V-BFlMrBtqQ",
+      "title": "Static for Classes and Structs in C++"
+    },
+    {
+      "id": "x55jfOd5PEE",
+      "title": "ENUMS in C++"
+    },
+    {
+      "id": "FXhALMsHwEY",
+      "title": "Constructors in C++"
+    },
+    {
+      "id": "D8cWquReFqw",
+      "title": "Destructors in C++"
+    },
+    {
+      "id": "X8nYM8wdNRE",
+      "title": "Inheritance in C++"
+    },
+    {
+      "id": "oIV2KchSyGQ",
+      "title": "Virtual Functions in C++"
+    },
+    {
+      "id": "UWAdd13EfM8",
+      "title": "Interfaces in C++ (Pure Virtual Functions)"
+    },
+    {
+      "id": "6OVQ8nh3KP0",
+      "title": "Visibility in C++"
+    },
+    {
+      "id": "ENDaJi08jCU",
+      "title": "Arrays in C++"
+    },
+    {
+      "id": "ijIxcB9qjaU",
+      "title": "How Strings Work in C++ (and how to use them)"
+    },
+    {
+      "id": "FeHZHF0f2dw",
+      "title": "String Literals in C++"
+    },
+    {
+      "id": "4fJBrditnJU",
+      "title": "CONST in C++"
+    },
+    {
+      "id": "bP9z3H3cVMY",
+      "title": "The Mutable Keyword in C++"
+    },
+    {
+      "id": "1nfuYMXjZsA",
+      "title": "Member Initializer Lists in C++ (Constructor Initializer List)"
+    },
+    {
+      "id": "ezqsL-st8qg",
+      "title": "Ternary Operators in C++ (Conditional Assignment)"
+    },
+    {
+      "id": "Ks97R1knQDY",
+      "title": "How to CREATE/INSTANTIATE OBJECTS in C++"
+    },
+    {
+      "id": "NUZdUSqsCs4",
+      "title": "The NEW Keyword in C++"
+    },
+    {
+      "id": "Rr1NX1lH3oE",
+      "title": "Implicit Conversion and the Explicit Keyword in C++"
+    },
+    {
+      "id": "mS9755gF66w",
+      "title": "OPERATORS and OPERATOR OVERLOADING in C++"
+    },
+    {
+      "id": "Z_hPJ_EhceI",
+      "title": "The \\"
+    },
+    {
+      "id": "iNuTwvD6ciI",
+      "title": "Object Lifetime in C++ (Stack/Scope Lifetimes)"
+    },
+    {
+      "id": "UOB7-B2MfwA",
+      "title": "SMART POINTERS in C++ (std::unique_ptr, std::shared_ptr, std::weak_ptr)"
+    },
+    {
+      "id": "BvR1Pgzzr38",
+      "title": "Copying and Copy Constructors in C++"
+    },
+    {
+      "id": "4p3grlSpWYA",
+      "title": "The Arrow Operator in C++"
+    },
+    {
+      "id": "PocJ5jXv8No",
+      "title": "Dynamic Arrays in C++ (std::vector)"
+    },
+    {
+      "id": "HcESuwmlHEY",
+      "title": "Optimizing the usage of std::vector in C++"
+    },
+    {
+      "id": "f7mtWD9GdJ4",
+      "title": "Local Static in C++"
+    },
+    {
+      "id": "or1dAmUO8k0",
+      "title": "Using Libraries in C++ (Static Linking)"
+    },
+    {
+      "id": "pLy69V2F_8M",
+      "title": "Using Dynamic Libraries in C++"
+    },
+    {
+      "id": "Wt4dxDNmDA8",
+      "title": "Making and Working with Libraries in C++ (Multiple Projects in Visual Studio)"
+    },
+    {
+      "id": "3cm0VckC8q0",
+      "title": "How to Deal with Multiple Return Values in C++"
+    },
+    {
+      "id": "I-hZkUa9mIs",
+      "title": "Templates in C++"
+    },
+    {
+      "id": "wJ1L2nSIV1s",
+      "title": "Stack vs Heap Memory in C++"
+    },
+    {
+      "id": "j3mYki1SrKE",
+      "title": "Macros in C++"
+    },
+    {
+      "id": "2vOPEuiGXVo",
+      "title": "The \\"
+    },
+    {
+      "id": "Hw42GkHPyvk",
+      "title": "Static Arrays in C++ (std::array)"
+    },
+    {
+      "id": "p4sDgQ-jao4",
+      "title": "Function Pointers in C++"
+    },
+    {
+      "id": "mWgmBBz0y8c",
+      "title": "Lambdas in C++"
+    },
+    {
+      "id": "4NYC-VU-svE",
+      "title": "Why I don't \\"
+    },
+    {
+      "id": "ts1Eek5w7ZA",
+      "title": "Namespaces in C++"
+    },
+    {
+      "id": "wXBcwHwIt_I",
+      "title": "Threads in C++"
+    },
+    {
+      "id": "oEx5vGNFrLk",
+      "title": "Timing in C++"
+    },
+    {
+      "id": "gNgUMA_Ur0U",
+      "title": "Multidimensional Arrays in C++ (2D arrays)"
+    },
+    {
+      "id": "x0uUKWJzSO4",
+      "title": "Sorting in C++"
+    },
+    {
+      "id": "8egZ_5GA9Bc",
+      "title": "Type Punning in C++"
+    },
+    {
+      "id": "6uqU9Y578n4",
+      "title": "Unions in C++"
+    },
+    {
+      "id": "jELbKhGkEi0",
+      "title": "Virtual Destructors in C++"
+    },
+    {
+      "id": "pWZS1MtxI-A",
+      "title": "Casting in C++"
+    },
+    {
+      "id": "9ncNA6Co2Nk",
+      "title": "Conditional and Action Breakpoints in C++"
+    },
+    {
+      "id": "CWglkNBUmD4",
+      "title": "Safety in modern C++ and how to teach it"
+    },
+    {
+      "id": "eSI4wctZUto",
+      "title": "Precompiled Headers in C++"
+    },
+    {
+      "id": "CiHfz6pTolQ",
+      "title": "Dynamic Casting in C++"
+    },
+    {
+      "id": "YG4jexlSAjc",
+      "title": "BENCHMARKING in C++ (how to measure performance)"
+    },
+    {
+      "id": "eUsTO5BO3WI",
+      "title": "STRUCTURED BINDINGS in C++"
+    },
+    {
+      "id": "UAAiwObNhQ0",
+      "title": "How to Deal with OPTIONAL Data in C++"
+    },
+    {
+      "id": "qCc_Vqg3hJk",
+      "title": "Multiple TYPES of Data in a SINGLE VARIABLE in C++?"
+    },
+    {
+      "id": "7nPrUBNGRAk",
+      "title": "How to store ANY data in C++"
+    },
+    {
+      "id": "5HWCsmE9DrE",
+      "title": "How to make C++ run FASTER (with std::async)"
+    },
+    {
+      "id": "ZO68JEgoPeg",
+      "title": "How to make your STRINGS FASTER in C++!"
+    },
+    {
+      "id": "xlAH4dbMVnU",
+      "title": "VISUAL BENCHMARKING in C++ (how to measure performance visually)"
+    },
+    {
+      "id": "PPup1yeU45I",
+      "title": "SINGLETONS in C++"
+    },
+    {
+      "id": "S7oVXMzTo4w",
+      "title": "Small String Optimization in C++"
+    },
+    {
+      "id": "sLlGEUO_EGE",
+      "title": "Track MEMORY ALLOCATIONS the Easy Way in C++"
+    },
+    {
+      "id": "fbYknr-HPYE",
+      "title": "lvalues and rvalues in C++"
+    },
+    {
+      "id": "FHPtchw-eHA",
+      "title": "Continuous Integration in C++"
+    },
+    {
+      "id": "vYW6TOwFK2M",
+      "title": "Static Analysis in C++"
+    },
+    {
+      "id": "qYxTP7wrCho",
+      "title": "Argument Evaluation Order in C++"
+    },
+    {
+      "id": "ehMg6zvXuMY",
+      "title": "Move Semantics in C++"
+    },
+    {
+      "id": "OWNeCTd7yQE",
+      "title": "std::move and the Move Assignment Operator in C++"
+    },
+    {
+      "id": "TzB5ZeKQIHM",
+      "title": "ARRAY - Making DATA STRUCTURES in C++"
+    },
+    {
+      "id": "ryRf4Jh_YC0",
+      "title": "VECTOR/DYNAMIC ARRAY -  Making DATA STRUCTURES in C++"
+    },
+    {
+      "id": "SgcHcbQ0RCQ",
+      "title": "ITERATORS in C++"
+    },
+    {
+      "id": "F9eDv-YIOQ0",
+      "title": "Writing an ITERATOR in C++"
+    },
+    {
+      "id": "_zQqN5OYCCM",
+      "title": "How to REALLY learn C++"
+    },
+    {
+      "id": "KXwRt7og0gI",
+      "title": "Intro to Binary and Bitwise Operators in C++"
+    },
+    {
+      "id": "HoQhw6_1NAA",
+      "title": "Bitwise AND (\\u0026), OR (|), XOR (^) and NOT (~) in C++"
+    },
+    {
+      "id": "kQsHF7C-FUY",
+      "title": "I did a C++ University Assignment"
+    },
+    {
+      "id": "vWXrFetSH8w",
+      "title": "BEST WAY to make Desktop Applications in C++"
+    },
+    {
+      "id": "KiB0vRi2wlc",
+      "title": "Maps in C++ (std::map and std::unordered_map)"
+    }
+  ],
+  "mycodeschool": [],
+  "okhravi": []
+}

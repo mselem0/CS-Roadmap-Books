@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My CS Library | مكتبتي الهندسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-page: #f6f5f2;
+            --bg-card: #ffffff;
+            --bg-subtle: #f1f0ec;
+            --text-main: #18181b;
+            --text-muted: #71717a;
+            --border-light: rgba(0, 0, 0, 0.07);
+            --blue: #007aff;
+            --blue-soft: #e8f2ff;
+            --green: #2fb344;
+            --green-soft: #e6f7ea;
+            --orange: #f59f00;
+            --orange-soft: #fff4e0;
+            --red: #e03131;
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+            --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.09);
+            --shadow-cover: 0 8px 18px rgba(0, 0, 0, 0.16);
+            --radius-xl: 20px;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #0f1014;
+            --bg-card: #181a20;
+            --bg-subtle: #22252e;
+            --text-main: #f4f4f5;
+            --text-muted: #9ca3af;
+            --border-light: rgba(255, 255, 255, 0.08);
+            --blue: #3b82f6;
+            --blue-soft: rgba(59, 130, 246, 0.18);
+            --green: #22c55e;
+            --green-soft: rgba(34, 197, 94, 0.18);
+            --orange: #f59e0b;
+            --orange-soft: rgba(245, 158, 11, 0.18);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+            --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
+            --shadow-cover: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            padding: 1.5rem 1.25rem 4rem;
+            max-width: 1080px;
+            margin: 0 auto;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        /* 1. Top Navigation Bar (Matches Mockup) */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.75rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .app-logo {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .center-tabs {
+            background: rgba(120, 120, 128, 0.12);
+            padding: 4px;
+            border-radius: 999px;
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .tab-pill {
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            padding: 0.45rem 1.15rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .tab-pill.active {
+            background: var(--bg-card);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            color: var(--blue);
+        }
+
+        .right-pills {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .streak-pill {
+            background: var(--orange-soft);
+            color: var(--orange);
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.84rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .circle-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+            color: var(--text-main);
+            display: inline-grid;
+            place-content: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        /* Views */
+        .view-pane { display: none; }
+        .view-pane.active { display: block; }
+
+        /* 2. Hero Currently Reading Card (Matches Mockup) */
+        .hero-reading-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem 1.75rem;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        @media (max-width: 680px) {
+            .hero-reading-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.25rem;
+            }
+        }
+
+        .hero-cover-wrap {
+            width: 122px;
+            height: 165px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-cover);
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .hero-cover-wrap:hover {
+            transform: scale(1.03);
+        }
+
+        .hero-cover-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 0.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-book-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 0.2rem;
+            line-height: 1.3;
+        }
+
+        .hero-progress-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.45rem;
+        }
+
+        .hero-bar-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 0.7rem;
+        }
+
+        .hero-bar-fill {
+            height: 100%;
+            background: var(--green);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .hero-today-line {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.9rem;
+            background: var(--bg-subtle);
+            padding: 0.55rem 0.85rem;
+            border-radius: var(--radius-md);
+        }
+
+        .hero-today-line span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 0.15rem;
+        }
+
+        .hero-btn-row {
+            display: flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 680px) {
+            .hero-btn-row { justify-content: center; }
+            .hero-eyebrow { justify-content: center; }
+        }
+
+        .btn-action {
+            border: none;
+            padding: 0.55rem 1.15rem;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn-action:hover { transform: translateY(-1px); opacity: 0.94; }
+        .btn-blue { background: var(--blue); color: #fff; }
+        .btn-green { background: var(--green); color: #fff; }
+        .btn-subtle { background: var(--bg-subtle); color: var(--text-main); }
+
+        /* 3. Clean 4-Column Book Shelf Grid (Matches Mockup) */
+        .books-shelf-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 920px) {
+            .books-shelf-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 660px) {
+            .books-shelf-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+        }
+
+        .shelf-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.15rem 1rem 1rem;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            position: relative;
+        }
+
+        .shelf-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .shelf-card.active-book {
+            border: 2px solid var(--blue);
+        }
+
+        .cover-stage {
+            height: 155px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.9rem;
+        }
+
+        .book-cover-img {
+            width: 108px;
+            height: 146px;
+            border-radius: 7px;
+            object-fit: cover;
+            box-shadow: var(--shadow-cover);
+        }
+
+        /* Stylized CSS Cover for Modern C++ & Competitive Programmer's Handbook */
+        .stylized-cover {
+            width: 108px;
+            height: 146px;
+            border-radius: 7px;
+            box-shadow: var(--shadow-cover);
+            padding: 0.7rem 0.55rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+            direction: ltr;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stylized-cover.cpp20 {
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+            border: 1px solid #e2e8f0;
+            color: #0f172a;
+        }
+
+        .stylized-cover.cph {
+            background: linear-gradient(145deg, #18181b 0%, #27272a 100%);
+            color: #ffffff;
+            border-bottom: 4px solid #f59f00;
+        }
+
+        .step-pill {
+            align-self: flex-start;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.16rem 0.55rem;
+            border-radius: 999px;
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            margin-bottom: 0.35rem;
+        }
+
+        .step-pill.in-progress {
+            background: var(--blue-soft);
+            color: var(--blue);
+        }
+
+        .step-pill.completed {
+            background: var(--green-soft);
+            color: var(--green);
+        }
+
+        .shelf-book-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 0.15rem;
+        }
+
+        .shelf-book-author {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-bottom: 0.65rem;
+            flex: 1;
+        }
+
+        .mini-card-bar {
+            width: 100%;
+            height: 5px;
+            background: var(--bg-subtle);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .mini-card-bar-fill {
+            height: 100%;
+            background: var(--green);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* 4. Clean Modal for Book Chapters & Details */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-sheet {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            max-width: 580px;
+            width: 100%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+
+        .modal-head {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .modal-body {
+            padding: 1.1rem 1.5rem 1.5rem;
+            overflow-y: auto;
+        }
+
+        .ch-check-row {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.65rem 0.5rem;
+            border-bottom: 1px solid var(--border-light);
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .ch-check-row:last-child { border-bottom: none; }
+
+        .ch-check-row input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--green);
+            cursor: pointer;
+        }
+
+        /* View 2: Calendar & Weeks Clean View */
+        .cal-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 1.25rem 1.5rem;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border-light);
+            margin-bottom: 1.25rem;
+        }
+
+        .cal-grid-clean {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            max-width: 460px;
+            margin: 0.75rem auto 0;
+        }
+
+        .cal-cell-clean {
+            aspect-ratio: 1;
+            border-radius: 9px;
+            background: var(--bg-subtle);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cal-cell-clean.done { background: var(--green); color: #fff; }
+        .cal-cell-clean.current { border: 2px solid var(--blue); color: var(--blue); }
+
+        .week-accordion {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            margin-bottom: 0.7rem;
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+        }
+
+        .week-acc-head {
+            padding: 0.9rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .week-acc-body {
+            display: none;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .week-accordion.open .week-acc-body { display: block; }
+
+        .day-row-clean {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.75rem 1.2rem;
+            border-bottom: 1px solid var(--border-light);
+            cursor: pointer;
+        }
+        .day-row-clean:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Minimal Top Bar (Matches Mockup) -->
+    <nav class="top-nav">
+        <div class="app-logo">
+            <span>My CS Library</span>
+        </div>
+
+        <div class="center-tabs">
+            <button class="tab-pill active" onclick="switchPane('library', this)">📚 المكتبة</button>
+            <button class="tab-pill" onclick="switchPane('schedule', this)">📅 ورد اليوم والتقويم</button>
+            <button class="tab-pill" onclick="switchPane('leetcode', this)">🏆 LeetCode</button>
+        </div>
+
+        <div class="right-pills">
+            <div class="streak-pill" id="streak-pill">🔥 0 Days</div>
+            <button class="circle-btn" onclick="toggleDark()" title="الوضع الليلي"><i class="fas fa-moon"></i></button>
+            <button class="circle-btn" onclick="exportBackup()" title="حفظ التقدم"><i class="fas fa-download"></i></button>
+        </div>
+    </nav>
+
+    <!-- PANE 1: THE VISUAL BOOK LIBRARY (Matches Approved Mockup) -->
+    <main id="pane-library" class="view-pane active">
+        <!-- Hero "Currently Reading" Card -->
+        <section class="hero-reading-card" id="hero-reading-box"></section>
+
+        <!-- Clean 4-Column Book Shelf Grid -->
+        <section class="books-shelf-grid" id="books-shelf-grid"></section>
+    </main>
+
+    <!-- PANE 2: CALENDAR & DAILY SCHEDULE -->
+    <section id="pane-schedule" class="view-pane">
+        <div class="cal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                <div>
+                    <strong style="font-size:1rem;">🗓️ تقويم الالتزام اليومي (168 يوماً)</strong>
+                    <div style="font-size:0.78rem; color:var(--text-muted);">اضغط على أي يوم في التقويم أو اختر تاريخ البداية</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <input type="date" id="start-date-picker" onchange="setStartDate(this.value)" style="padding:0.35rem 0.6rem; border-radius:8px; border:1px solid var(--border-light); background:var(--bg-subtle); color:var(--text-main); font-weight:700;">
+                    <button class="btn-action btn-subtle" style="padding:0.3rem 0.65rem;" onclick="moveCalMonth(-1)">▶</button>
+                    <span id="cal-month-name" style="font-weight:800; font-size:0.88rem; min-width:90px; text-align:center;"></span>
+                    <button class="btn-action btn-subtle" style="padding:0.3rem 0.65rem;" onclick="moveCalMonth(1)">◀</button>
+                </div>
+            </div>
+            <div class="cal-grid-clean" id="cal-grid-clean"></div>
+        </div>
+
+        <div id="weeks-clean-container"></div>
+    </section>
+
+    <!-- PANE 3: LEETCODE & BOOK EXERCISES -->
+    <section id="pane-leetcode" class="view-pane">
+        <div class="cal-card" id="leetcode-list-container"></div>
+    </section>
+
+    <!-- BOOK CHAPTERS MODAL -->
+    <div class="modal-backdrop" id="book-modal" onclick="closeBookModal(event)">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-head" id="modal-head-box"></div>
+            <div class="modal-body" id="modal-body-box"></div>
+        </div>
+    </div>
+
+<script>
+const shelfBooks = [
+    {
+        id: "book_lafore",
+        step: 1,
+        shortTitle: "OOP in C++",
+        fullTitle: "Object-Oriented Programming in C++ (4th Ed)",
+        author: "Robert Lafore",
+        coverType: "img",
+        coverImg: "covers/lafore.jpg",
+        path: "1-C++/2-ObjectOrientedProgramminginC4thEdition.pdf",
+        weeks: [1, 2, 3],
+        desc: "البداية الممتعة لتأسيس C++ والـ Pointers والـ OOP مع حل التمارين البرمجية في نهاية كل فصل.",
+        chapters: [
+            "Ch 2: C++ Programming Basics + Exercises",
+            "Ch 3: Loops and Decisions + Exercises",
+            "Ch 4: Structures & Enumerations + Exercises",
+            "Ch 5: Functions & Reference Arguments + Exercises",
+            "Ch 6: Objects and Classes + Exercises",
+            "Ch 7: Arrays and Strings + Exercises",
+            "Ch 8: Operator Overloading + Exercises",
+            "Ch 9: Inheritance + Exercises",
+            "Ch 10: Pointers & Dynamic Memory + Exercises",
+            "Ch 11: Virtual Functions & Polymorphism + Exercises",
+            "Ch 14: Templates and Exceptions + Exercises"
+        ]
+    },
+    {
+        id: "book_modern_cpp",
+        step: 2,
+        shortTitle: "Modern C++20",
+        fullTitle: "Modern C++ Tutorial (C++11/14/17/20)",
+        author: "Changkun Ou",
+        coverType: "cpp20",
+        path: "1-C++/Modern_CPP_Tutorial_C++11_14_17_20.pdf",
+        weeks: [4],
+        desc: "إتقان ميزات C++ الحديثة (auto, Lambdas, Move Semantics, Smart Pointers) في 100 صفحة مركزة.",
+        chapters: [
+            "Ch 1: Towards Modern C++",
+            "Ch 2: Usability Enhancements (auto, constexpr, Templates)",
+            "Ch 3: Runtime Enhancements (Lambdas, rvalue, std::move)",
+            "Ch 4: Modern Containers (array, unordered_map, tuple)",
+            "Ch 5: Smart Pointers (unique_ptr, shared_ptr, weak_ptr)",
+            "Ch 7: Parallelism and Concurrency"
+        ]
+    },
+    {
+        id: "book_deitel",
+        step: 3,
+        shortTitle: "C++ STL Mastery",
+        fullTitle: "C++ How to Program (10th Ed — STL Chapters)",
+        author: "Paul & Harvey Deitel",
+        coverType: "img",
+        coverImg: "covers/deitel.jpg",
+        path: "1-C++/Paul Deitel, Harvey Deitel - C++ How to Program-Deitel (2017).pdf",
+        weeks: [5],
+        desc: "نقرأ منه فقط أقوى فصلين للـ Problem Solving: الفصل 15 (STL Containers) والفصل 16 (STL Algorithms).",
+        chapters: [
+            "Ch 15: STL Sequence Containers (vector, list, deque)",
+            "Ch 15: STL Associative Containers (set, map, unordered_map)",
+            "Ch 15: STL Container Adapters (stack, queue, priority_queue)",
+            "Ch 16: Standard Library Algorithms (sort, binary_search, lower_bound)"
+        ]
+    },
+    {
+        id: "book_weiss",
+        step: 4,
+        shortTitle: "Data Structures in C++",
+        fullTitle: "Data Structures & Algorithm Analysis in C++ (4th Ed)",
+        author: "Mark Allen Weiss",
+        coverType: "img",
+        coverImg: "covers/weiss.jpg",
+        path: "2-Data Structure/1-DataStructures.pdf",
+        weeks: [6, 7, 8, 9],
+        desc: "العمود الفقري لهياكل البيانات بـ Modern C++ وتحليل التعقيد Big-O.",
+        chapters: [
+            "Ch 2: Algorithm Analysis (Big-O)",
+            "Ch 3: Lists, Stacks, and Queues",
+            "Ch 4: Trees (Binary Trees, BST, AVL, B-Trees)",
+            "Ch 5: Hashing (Separate Chaining, Probing, Cuckoo)",
+            "Ch 6: Priority Queues (Binary Heaps)",
+            "Ch 7: Sorting Algorithms",
+            "Ch 8: The Disjoint Sets Class (Union-Find)",
+            "Ch 10: Algorithm Design Techniques"
+        ]
+    },
+    {
+        id: "book_laaksonen",
+        step: 5,
+        shortTitle: "Competitive Programmer's Handbook",
+        fullTitle: "Competitive Programmer's Handbook (C++)",
+        author: "Antti Laaksonen",
+        coverType: "cph",
+        path: "3-Algorithms/Competitive_Programmers_Handbook_Antti_Laaksonen.pdf",
+        weeks: [10, 11, 12, 13],
+        desc: "الكتاب رقم 1 عالمياً لتكتيكات فرم مسائل LeetCode والمسابقات والـ Dynamic Programming بلغة C++.",
+        chapters: [
+            "Ch 1–3: Sorting & Binary Search on the Answer",
+            "Ch 5: Complete Search, Backtracking & Meet in the Middle",
+            "Ch 6: Greedy Algorithms",
+            "Ch 7: Dynamic Programming (Knapsack, LIS, Grid Paths, Edit Distance)",
+            "Ch 8: Amortized Analysis (Two Pointers, Sliding Window, Monotonic Stack)",
+            "Ch 9: Range Queries (Prefix Sums, Fenwick Tree, Segment Tree)",
+            "Ch 10: Bit Manipulation & Bitmask DP",
+            "Ch 11–16: Graph Algorithms in Competitive Programming"
+        ]
+    },
+    {
+        id: "book_ctci",
+        step: 6,
+        shortTitle: "Cracking the Coding Interview",
+        fullTitle: "Cracking the Coding Interview (6th Ed)",
+        author: "Gayle Laakmann McDowell",
+        coverType: "img",
+        coverImg: "covers/ctci.jpg",
+        path: "3-Algorithms/Cracking_the_Coding_Interview_6th_Edition.pdf",
+        weeks: [5, 7, 8, 12],
+        desc: "189 مسألة مقابلات حقيقية من شركات الـ Big Tech مع استراتيجية التفكير والحل.",
+        chapters: [
+            "Ch 1: Arrays and Strings Problems",
+            "Ch 2: Linked Lists Problems",
+            "Ch 3: Stacks and Queues Problems",
+            "Ch 4: Trees and Graphs Problems",
+            "Ch 8: Recursion and Dynamic Programming Problems",
+            "Ch 10: Sorting and Searching Problems"
+        ]
+    },
+    {
+        id: "book_sedgewick_5",
+        step: 7,
+        shortTitle: "Graph Algorithms in C++",
+        fullTitle: "Algorithms in C++, Part 5: Graph Algorithms",
+        author: "Robert Sedgewick",
+        coverType: "img",
+        coverImg: "covers/sedgewick5.jpg",
+        path: "3-Algorithms/2-Noor-Book.com  algorithms in c part 5 graph algorithms.pdf",
+        weeks: [14, 15],
+        desc: "المرجع المتخصص لخوارزميات الرسوم البيانية (DFS, BFS, DAGs, MST, Shortest Paths).",
+        chapters: [
+            "Ch 17: Graph Properties, Types & Representations",
+            "Ch 18: Graph Search (DFS & BFS)",
+            "Ch 19: Digraphs and DAGs (Topological Sort & SCC)",
+            "Ch 20: Minimum Spanning Trees (Prim & Kruskal)",
+            "Ch 21: Shortest Paths (Dijkstra, Bellman-Ford, Floyd-Warshall)"
+        ]
+    },
+    {
+        id: "book_headfirst_dp",
+        step: 8,
+        shortTitle: "Head First Design Patterns",
+        fullTitle: "Head First Design Patterns (Visual Edition)",
+        author: "Eric Freeman & Elisabeth Robson",
+        coverType: "img",
+        coverImg: "covers/headfirst_dp.jpg",
+        path: "4-Design Pattern/Head_First_Design_Patterns.pdf",
+        weeks: [16, 17, 18],
+        desc: "أمتع كتاب في العالم لشرح أنماط التصميم بالرسوم والأمثلة الحية بدون ملل.",
+        chapters: [
+            "Ch 1: Strategy Pattern",
+            "Ch 2: Observer Pattern",
+            "Ch 3: Decorator Pattern",
+            "Ch 4: Factory Method & Abstract Factory",
+            "Ch 5: Singleton Pattern",
+            "Ch 6: Command Pattern",
+            "Ch 7: Adapter and Facade Patterns",
+            "Ch 8: Template Method Pattern",
+            "Ch 9: Iterator and Composite Patterns",
+            "Ch 10–11: State & Proxy Patterns",
+            "Ch 12: Compound Patterns (MVC)"
+        ]
+    },
+    {
+        id: "book_sql",
+        step: 9,
+        shortTitle: "Learning SQL",
+        fullTitle: "Learning SQL (2nd Edition)",
+        author: "Alan Beaulieu",
+        coverType: "img",
+        coverImg: "covers/sql.jpg",
+        path: "mysql/Alan_Beaulieu-Learning_SQL-EN.pdf",
+        weeks: [19, 20],
+        desc: "إتقان قواعد البيانات العلائقية واستعلامات SQL + حل شيت LeetCode SQL 50.",
+        chapters: [
+            "Ch 1–3: Relational Model, Creating Tables & Query Primer",
+            "Ch 4–5: Filtering & Inner Joins",
+            "Ch 6–8: Sets, Manipulation & Grouping/Aggregates",
+            "Ch 9–11: Subqueries, Outer Joins & CASE Logic",
+            "Ch 12–13: Transactions (ACID) & B-Tree Indexes"
+        ]
+    },
+    {
+        id: "book_cleancode",
+        step: 10,
+        shortTitle: "Clean Code",
+        fullTitle: "Clean Code: Agile Software Craftsmanship",
+        author: "Robert C. Martin (Uncle Bob)",
+        coverType: "img",
+        coverImg: "covers/cleancode.jpg",
+        path: "Extra/Clean.Code.A.Handbook.of.Agile.Software.Craftsmanship.pdf",
+        weeks: [21, 22],
+        desc: "كيف تكتب كوداً نظيفاً وقابلاً للصيانة كمهندس برمجيات محترف.",
+        chapters: [
+            "Ch 1–3: Clean Code, Meaningful Names & Small Functions",
+            "Ch 4–6: Comments, Formatting & Objects vs Data Structures",
+            "Ch 7–9: Error Handling, Boundaries & Clean Unit Tests",
+            "Ch 10–11: Classes (Cohesion) & Systems",
+            "Ch 17: Code Smells and Heuristics"
+        ]
+    },
+    {
+        id: "book_codecomplete",
+        step: 11,
+        shortTitle: "Code Complete 2",
+        fullTitle: "Code Complete (2nd Ed — Selected Chapters)",
+        author: "Steve McConnell",
+        coverType: "img",
+        coverImg: "covers/codecomplete.jpg",
+        path: "Extra/Code Complete 2nd.pdf",
+        weeks: [21, 22],
+        desc: "أهم الفصول الهندسية العملية: البرمجة الدفاعية، الجداول الذكية، الـ Debugging، والـ Refactoring.",
+        chapters: [
+            "Writing Secure Code Ch 5: Buffer Overruns in C++",
+            "Code Complete Ch 8: Defensive Programming",
+            "Code Complete Ch 18: Table-Driven Methods",
+            "Code Complete Ch 23–24: Scientific Debugging & Refactoring",
+            "Legacy Code Ch 1–4: The Seam Model"
+        ]
+    },
+    {
+        id: "book_sysdesign",
+        step: 12,
+        shortTitle: "System Design Interview",
+        fullTitle: "System Design Interview: An Insider's Guide",
+        author: "Alex Xu",
+        coverType: "img",
+        coverImg: "covers/sysdesign.jpg",
+        path: "Extra/System_Design_Interview_Alex_Xu.pdf",
+        weeks: [23, 24],
+        desc: "تصميم الأنظمة العملاقة التي تخدم ملايين المستخدمين (Scaling, Caching, Sharding, Rate Limiter, Chat, YouTube).",
+        chapters: [
+            "Ch 1–3: Scaling from Zero to Millions & Estimation Framework",
+            "Ch 4–5: Rate Limiter & Consistent Hashing",
+            "Ch 6–8: Distributed Key-Value Store, Snowflake ID & URL Shortener",
+            "Ch 9–11: Web Crawler, Notification System & News Feed",
+            "Ch 12–15: Chat System, Autocomplete, YouTube & Google Drive"
+        ]
+    }
+];
+
+const psPatterns = [
+    { id: "ps_1", cat: "تمارين الكتب", title: "1. تمارين كتاب Robert Lafore (الفصول 2 إلى 5: الأساسيات والدوال)", count: "40 تمرين من الكتاب", bookRef: "Lafore Ch 2–5 Exercises", url: "1-C++/2-ObjectOrientedProgramminginC4thEdition.pdf" },
+    { id: "ps_2", cat: "تمارين الكتب", title: "2. تمارين كتاب Robert Lafore (الفصول 6 إلى 11: الـ OOP والمؤشرات)", count: "50 تمرين من الكتاب", bookRef: "Lafore Ch 6–11 Exercises", url: "1-C++/2-ObjectOrientedProgramminginC4thEdition.pdf" },
+    { id: "ps_3", cat: "LeetCode & CTCI", title: "3. Arrays & Hashing (Two Sum, Group Anagrams, Top K Frequent, Product Except Self)", count: "12 مسألة", bookRef: "Deitel Ch 15 & CTCI Ch 1", url: "https://leetcode.com/problemset/" },
+    { id: "ps_4", cat: "LeetCode & Laaksonen", title: "4. Two Pointers (Valid Palindrome, 3Sum, Container With Most Water, Trapping Rain)", count: "8 مسائل", bookRef: "Laaksonen Ch 8", url: "https://leetcode.com/problemset/" },
+    { id: "ps_5", cat: "LeetCode & Laaksonen", title: "5. Sliding Window (Best Time Stock, Longest Substring, Min Window Substring)", count: "8 مسائل", bookRef: "Laaksonen Ch 8", url: "https://leetcode.com/problemset/" },
+    { id: "ps_6", cat: "LeetCode & Weiss", title: "6. Stack & Monotonic Stack (Valid Parentheses, Min Stack, Daily Temps, Histogram)", count: "10 مسائل", bookRef: "Weiss Ch 3 & CTCI Ch 3", url: "https://leetcode.com/problemset/" },
+    { id: "ps_7", cat: "LeetCode & Weiss", title: "7. Linked Lists (Reverse, Merge, Fast/Slow Cycle, Copy Random, LRU Cache)", count: "12 مسألة", bookRef: "Weiss Ch 3 & CTCI Ch 2", url: "https://leetcode.com/problemset/" },
+    { id: "ps_8", cat: "LeetCode & Weiss", title: "8. Binary Trees & BST (DFS/BFS Traversals, Invert, Diameter, Validate BST, LCA)", count: "15 مسألة", bookRef: "Weiss Ch 4 & CTCI Ch 4", url: "https://leetcode.com/problemset/" },
+    { id: "ps_9", cat: "LeetCode & Weiss", title: "9. Heaps / Priority Queue & Tries (Kth Largest, Task Scheduler, Median Stream, Trie)", count: "10 مسائل", bookRef: "Weiss Ch 6", url: "https://leetcode.com/problemset/" },
+    { id: "ps_10", cat: "LeetCode & Laaksonen", title: "10. Sorting, Intervals & Binary Search on Answer (Rotated Array, Koko Bananas, Merge Intervals)", count: "14 مسألة", bookRef: "Laaksonen Ch 3 & Weiss Ch 7", url: "https://leetcode.com/problemset/" },
+    { id: "ps_11", cat: "LeetCode & Laaksonen", title: "11. Complete Search & Backtracking (Subsets, Permutations, Combination Sum, N-Queens)", count: "10 مسائل", bookRef: "Laaksonen Ch 5 & Weiss Ch 10", url: "https://leetcode.com/problemset/" },
+    { id: "ps_12", cat: "LeetCode & Laaksonen", title: "12. Greedy Algorithms (Jump Game, Gas Station, Partition Labels, Scheduling)", count: "8 مسائل", bookRef: "Laaksonen Ch 6 & Weiss Ch 10", url: "https://leetcode.com/problemset/" },
+    { id: "ps_13", cat: "LeetCode & Laaksonen", title: "13. 1-D Dynamic Programming (Climbing Stairs, House Robber, Coin Change, Word Break, LIS)", count: "12 مسألة", bookRef: "Laaksonen Ch 7 & CTCI Ch 8", url: "https://leetcode.com/problemset/" },
+    { id: "ps_14", cat: "LeetCode & Laaksonen", title: "14. 2-D Dynamic Programming (Unique Paths, LCS, Edit Distance, Knapsack, Burst Balloons)", count: "12 مسألة", bookRef: "Laaksonen Ch 7 & Weiss Ch 10", url: "https://leetcode.com/problemset/" },
+    { id: "ps_15", cat: "LeetCode & Laaksonen", title: "15. Range Queries & Bit Manipulation (Prefix Sum, Fenwick/Segment Tree, Bitmasks)", count: "10 مسائل", bookRef: "Laaksonen Ch 9–10", url: "https://leetcode.com/problemset/" },
+    { id: "ps_16", cat: "LeetCode & Sedgewick", title: "16. Graphs: BFS, DFS, Topological Sort & Union-Find (Islands, Course Schedule, DSU)", count: "14 مسألة", bookRef: "Laaksonen Ch 11–12 & Sedgewick P5", url: "https://leetcode.com/problemset/" },
+    { id: "ps_17", cat: "LeetCode & Sedgewick", title: "17. Advanced Graphs: Shortest Paths & MST (Dijkstra, Bellman-Ford, Prim, Kruskal)", count: "8 مسائل", bookRef: "Laaksonen Ch 13–15 & Sedgewick P5", url: "https://leetcode.com/problemset/" },
+    { id: "ps_18", cat: "SQL & System Design", title: "18. تمارين كتاب Learning SQL + شيت LeetCode SQL 50 بالكامل", count: "50 مسألة SQL", bookRef: "Learning SQL Ch 1–13", url: "https://leetcode.com/studyplan/top-sql-50/" },
+    { id: "ps_19", cat: "SQL & System Design", title: "19. تصميم 10 أنظمة عملاقة من كتاب Alex Xu (URL Shortener, Rate Limiter, Chat, News Feed)", count: "10 أنظمة", bookRef: "System Design Interview Ch 1–15", url: "Extra/System_Design_Interview_Alex_Xu.pdf" }
+];
+const weeklyBlueprint = [
+    // PHASE 1: C++ & OOP with Robert Lafore (Weeks 1-3)
+    {
+        week: 1, phase: 1, phaseName: "المرحلة 1: تأسيس C++ والبرمجة الكائنية (Robert Lafore)",
+        book: "Robert Lafore — OOP in C++ (Ch 2–5)", bookPath: "1-C++/2-ObjectOrientedProgramminginC4thEdition.pdf",
+        altNote: "التطبيق من تمارين نهاية كل فصل في الكتاب نفسه",
+        days: [
+            { r: "Lafore Ch 2: C++ Programming Basics (Variables, I/O, Operators, Type Conversion)", p: "حل أسئلة المراجعة + التمارين 1 إلى 8 في نهاية الفصل الثاني من كتاب Lafore" },
+            { r: "Lafore Ch 3: Loops and Decisions (for, while, do, if/else, switch, Logical Operators)", p: "حل التمارين 1 إلى 7 في نهاية الفصل الثالث (بناء آلة حاسبة وبرامج تكرارية)" },
+            { r: "Lafore Ch 3 (تكملة): Nested Loops & Control Statements", p: "حل التمارين 8 إلى 12 في نهاية الفصل الثالث من كتاب Lafore" },
+            { r: "Lafore Ch 4: Structures & Enumerations (Grouping Data, Nested Structures)", p: "حل التمارين 1 إلى 10 في نهاية الفصل الرابع من كتاب Lafore" },
+            { r: "Lafore Ch 5: Functions (Passing Arguments by Value & by Reference, Overloading)", p: "حل التمارين 1 إلى 6 في نهاية الفصل الخامس من كتاب Lafore" },
+            { r: "Lafore Ch 5 (تكملة): Recursion, Inline Functions, Storage Classes & Scope", p: "حل التمارين 7 إلى 12 في نهاية الفصل الخامس من كتاب Lafore" },
+            { r: "🔄 يوم المراجعة الأسبوعي (1): مراجعة الفصول 2–5 وتنظيم الكود على GitHub", p: "نشر أول بوست Learn in Public عن رحلتك في قراءة أمهات كتب علوم الحاسب", review: true }
+        ]
+    },
+    {
+        week: 2, phase: 1, phaseName: "المرحلة 1: تأسيس C++ والبرمجة الكائنية (Robert Lafore)",
+        book: "Robert Lafore — OOP in C++ (Ch 6–9)", bookPath: "1-C++/2-ObjectOrientedProgramminginC4thEdition.pdf",
+        altNote: "الدخول الفعلي في عالم الـ OOP (Classes, Arrays, Overloading, Inheritance)",
+        days: [
+            { r: "Lafore Ch 6: Objects and Classes (Constructors, Destructors, Objects as Arguments, static)", p: "حل التمارين 1 إلى 8 في نهاية الفصل السادس من كتاب Lafore" },
+            { r: "Lafore Ch 7: Arrays and Strings (Arrays of Objects, C-Strings, std::string class)", p: "حل التمارين 1 إلى 10 في نهاية الفصل السابع من كتاب Lafore" },
+            { r: "Lafore Ch 8: Operator Overloading (Unary & Binary Operators, Data Conversion)", p: "حل التمارين 1 إلى 6 في نهاية الفصل الثامن من كتاب Lafore" },
+            { r: "Lafore Ch 8 (تكملة): Pitfalls of Operator Overloading & Explicit Keyword", p: "حل التمارين 7 إلى 10 في نهاية الفصل الثامن من كتاب Lafore" },
+            { r: "Lafore Ch 9: Inheritance (Derived Classes, Protected Access, Overriding Functions)", p: "حل التمارين 1 إلى 6 في نهاية الفصل التاسع من كتاب Lafore" },
+            { r: "Lafore Ch 9 (تكملة): Class Hierarchies, Multiple Inheritance & Composition (Aggregation)", p: "حل التمارين 7 إلى 11 في نهاية الفصل التاسع من كتاب Lafore" },
+            { r: "🔄 يوم المراجعة الأسبوعي (2): تثبيت مفاهيم الـ Classes والـ Inheritance", p: "نشر شرح مبسط: متى نستخدم الـ Inheritance ومتى نستخدم الـ Composition؟", review: true }
+        ]
+    },
+    {
+        week: 3, phase: 1, phaseName: "المرحلة 1: تأسيس C++ والبرمجة الكائنية (Robert Lafore)",
+        book: "Robert Lafore (Ch 10–11) & Writing Secure Code (Ch 5)", bookPath: "1-C++/2-ObjectOrientedProgramminginC4thEdition.pdf",
+        altNote: "أهم أسبوع لفهم الذاكرة والمؤشرات والـ Virtual Functions تحت الغطاء",
+        days: [
+            { r: "Lafore Ch 10: Pointers (Addresses, Pointer Variables, Pointers and Arrays, Pointer Arithmetic)", p: "حل التمارين 1 إلى 5 في نهاية الفصل العاشر من كتاب Lafore" },
+            { r: "Lafore Ch 10 (تكملة): Memory Management (new and delete), Pointers to Objects & Linked List Intro", p: "حل التمارين 6 إلى 11 في نهاية الفصل العاشر من كتاب Lafore" },
+            { r: "Writing Secure Code Ch 5: Public Enemy #1: The Buffer Overrun (Stack & Heap Overruns in C++)", p: "تجربة عملية لكتابة كود مؤشرات آمن يمنع تجاوز حدود الذاكرة" },
+            { r: "Lafore Ch 11: Virtual Functions (Polymorphism, Late Binding, Abstract Classes & Pure Virtual)", p: "حل التمارين 1 إلى 5 في نهاية الفصل الحادي عشر من كتاب Lafore" },
+            { r: "Lafore Ch 11 (تكملة): Friend Functions, Static Functions, this Pointer & dynamic_cast", p: "حل التمارين 6 إلى 10 في نهاية الفصل الحادي عشر من كتاب Lafore" },
+            { r: "Lafore Ch 14: Templates and Exceptions (Function Templates & Class Templates)", p: "حل التمارين 1 إلى 8 في نهاية الفصل الرابع عشر من كتاب Lafore" },
+            { r: "🔄 يوم المراجعة الأسبوعي (3): إتمام كتاب Lafore الأساسي بالكامل!", p: "نشر شرح بالرسم لكيفية عمل المؤشرات والـ Virtual Table (vtable) في الذاكرة", review: true }
+        ]
+    },
+
+    // PHASE 2: Modern C++ (11/14/17/20) & STL Mastery (Weeks 4-5)
+    {
+        week: 4, phase: 2, phaseName: "المرحلة 2: Modern C++ (11/14/17/20) ومكتبة الـ STL",
+        book: "Modern C++ Tutorial (Changkun Ou)", bookPath: "1-C++/Modern_CPP_Tutorial_C++11_14_17_20.pdf",
+        altNote: "الانتقال من C++ الكلاسيكية إلى C++ الحديثة (C++14/17/20)",
+        days: [
+            { r: "Modern C++ Tutorial Ch 1 & Ch 2 (nullptr, constexpr, if-init, Structured Bindings, auto, decltype)", p: "تحديث أكوادك السابقة لتعمل بمعايير Modern C++17" },
+            { r: "Modern C++ Tutorial Ch 2 (Modern Templates: Variadic Templates, Fold Expressions)", p: "كتابة دوال وكلاسات قياسية باستخدام Variadic Templates" },
+            { r: "Modern C++ Tutorial Ch 3 (Lambda Expressions, Generic Lambdas & Function Wrappers)", p: "استخدام الـ Lambdas في الترتيب المخصص (Custom Sorting) لـ LeetCode" },
+            { r: "Modern C++ Tutorial Ch 3 (rvalue References, Move Semantics & Perfect Forwarding)", p: "تطبيق Move Constructor و std::move عملياً ومقارنة الأداء مع النسخ العادي" },
+            { r: "Modern C++ Tutorial Ch 4 & Ch 5 (Smart Pointers: unique_ptr, shared_ptr, weak_ptr)", p: "إعادة بناء Linked List باستخدام std::unique_ptr بدون أي تسريب للذاكرة (Memory Leak)" },
+            { r: "Modern C++ Tutorial Ch 7 (Parallelism & Concurrency: std::thread, std::mutex, std::future)", p: "كتابة برنامج متعدد الخيوط (Multi-threaded) بـ C++ الحديثة" },
+            { r: "🔄 يوم المراجعة الأسبوعي (4): إتمام كتاب Modern C++ Tutorial بالكامل!", p: "نشر ملخص لأهم 7 ميزات في Modern C++ يجب على كل مهندس معرفتها", review: true }
+        ]
+    },
+    {
+        week: 5, phase: 2, phaseName: "المرحلة 2: Modern C++ (11/14/17/20) ومكتبة الـ STL",
+        book: "Deitel C++ (Ch 15–16) & Cracking the Coding Interview (Ch 1)", bookPath: "1-C++/Paul Deitel, Harvey Deitel - C++ How to Program-Deitel (2017).pdf",
+        altNote: "إتقان الـ STL والدخول القوي على LeetCode & CTCI",
+        days: [
+            { r: "Deitel Ch 15 (STL Sequence Containers: vector, list, deque & Iterators)", p: "LeetCode (Arrays): Two Sum, Contains Duplicate, Valid Anagram, Concatenation of Array" },
+            { r: "Deitel Ch 15 (STL Associative Containers: set, multiset, map, unordered_map, unordered_set)", p: "LeetCode (Hashing): Group Anagrams, Top K Frequent Elements, Longest Consecutive Sequence" },
+            { r: "Deitel Ch 15 (STL Container Adapters: stack, queue, priority_queue)", p: "LeetCode (Arrays/Prefix): Product of Array Except Self, Valid Sudoku, Encode/Decode Strings" },
+            { r: "Deitel Ch 16 (STL Algorithms: sort, binary_search, lower_bound, upper_bound, accumulate)", p: "حل 5 مسائل باستخدام دوال الـ STL Algorithms مباشرة" },
+            { r: "Cracking the Coding Interview (CTCI) Ch 1: Arrays and Strings (Hash Tables, ArrayList, StringBuilder)", p: "حل مسائل CTCI Ch 1 (Is Unique, Check Permutation, URLify, Palindrome Permutation, One Away)" },
+            { r: "تكملة مسائل CTCI Ch 1 (String Compression, Rotate Matrix, Zero Matrix, String Rotation)", p: "تطبيق الحلول بـ C++ بأفضل تعقيد زمني ومكاني O(1) Space" },
+            { r: "🔄 يوم المراجعة الأسبوعي (5): إتقان الـ STL وأول 20 مسألة مقابلات!", p: "نشر Cheat Sheet شامل لتعقيد دوال C++ STL (vector vs map vs unordered_map)", review: true }
+        ]
+    },
+
+    // PHASE 3: Data Structures with Weiss & CTCI (Weeks 6-9)
+    {
+        week: 6, phase: 3, phaseName: "المرحلة 3: هياكل البيانات بعمق (Mark Allen Weiss & CTCI)",
+        book: "Mark Allen Weiss (Ch 2–3) & Antti Laaksonen (Ch 8)", bookPath: "2-Data Structure/1-DataStructures.pdf",
+        altNote: "التركيز: تحليل التعقيد، Two Pointers، Sliding Window، والـ Stacks",
+        days: [
+            { r: "Weiss Ch 2 (Algorithm Analysis: Asymptotic Notation, Max Subsequence Sum O(N), Logarithms)", p: "حل تمارين تحليل التعقيد في نهاية الفصل الثاني من كتاب Weiss" },
+            { r: "Antti Laaksonen Ch 8 (Amortized Analysis: Two Pointers Method & Subarray Sum)", p: "LeetCode (Two Pointers): Valid Palindrome, Two Sum II, 3Sum, Container With Most Water, Trapping Rain Water" },
+            { r: "Antti Laaksonen Ch 8 (Sliding Window Technique & Minimum Queue)", p: "LeetCode (Sliding Window): Best Time to Buy/Sell Stock, Longest Substring Without Repeating, Longest Repeating Char" },
+            { r: "تعميق نمط الـ Sliding Window المتغير والثابت", p: "LeetCode (Sliding Window): Permutation in String, Minimum Window Substring, Sliding Window Maximum" },
+            { r: "Weiss Ch 3 (The Stack ADT & Queue ADT: Implementations, Balancing Symbols, Postfix Expressions)", p: "LeetCode (Stack): Valid Parentheses, Min Stack, Evaluate Reverse Polish Notation" },
+            { r: "Antti Laaksonen Ch 8 (Nearest Smaller Elements / Monotonic Stack) & CTCI Ch 3 (Stacks & Queues)", p: "LeetCode (Monotonic Stack): Daily Temperatures, Car Fleet, Largest Rectangle in Histogram + مسائل CTCI Ch 3" },
+            { r: "🔄 يوم المراجعة الأسبوعي (6): إتقان Two Pointers, Sliding Window, Monotonic Stack", p: "نشر مقال: كيف تميز بين مسائل الـ Sliding Window والـ Two Pointers والـ Monotonic Stack؟", review: true }
+        ]
+    },
+    {
+        week: 7, phase: 3, phaseName: "المرحلة 3: هياكل البيانات بعمق (Mark Allen Weiss & CTCI)",
+        book: "Mark Allen Weiss (Ch 3) & CTCI (Ch 2: Linked Lists)", bookPath: "2-Data Structure/1-DataStructures.pdf",
+        altNote: "التركيز الكامل على القوائم المترابطة (Singly, Doubly, Fast/Slow Pointers, LRU)",
+        days: [
+            { r: "Weiss Ch 3 (Vector and List in STL, Implementing Vector & Doubly Linked List with Iterators)", p: "بناء كلاس Doubly Linked List كامل من الصفر كما في كتاب Weiss" },
+            { r: "CTCI Ch 2: Linked Lists (Creating, Deleting, The 'Runner' Fast/Slow Pointer Technique)", p: "حل مسائل CTCI Ch 2 (Remove Dups, Return Kth to Last, Delete Middle Node, Partition)" },
+            { r: "تكملة CTCI Ch 2 (Sum Lists, Palindrome, Intersection, Loop Detection)", p: "LeetCode (Linked List): Reverse Linked List, Merge Two Sorted Lists, Linked List Cycle" },
+            { r: "تطبيقات تلاعب المؤشرات المتقدمة في القوائم المترابطة", p: "LeetCode (Linked List): Reorder List, Remove Nth Node From End, Copy List with Random Pointer" },
+            { r: "دمج القوائم المترابطة مع الـ Hash Tables لبناء أنظمة التخزين المؤقت (Caching)", p: "LeetCode (Linked List): LRU Cache & LFU Cache" },
+            { r: "مسائل المستوى المتقدم (Hard) على القوائم المترابطة", p: "LeetCode (Linked List): Find the Duplicate Number (Floyd's Cycle), Merge K Sorted Lists, Reverse Nodes in k-Group" },
+            { r: "🔄 يوم المراجعة الأسبوعي (7): إتقان الـ Linked Lists بالكامل", p: "نشر شرح هندسي بالرسم لكيفية بناء الـ LRU Cache في O(1) باستخدام Doubly Linked List + HashMap", review: true }
+        ]
+    },
+    {
+        week: 8, phase: 3, phaseName: "المرحلة 3: هياكل البيانات بعمق (Mark Allen Weiss & CTCI)",
+        book: "Mark Allen Weiss (Ch 4: Trees) & CTCI (Ch 4)", bookPath: "2-Data Structure/1-DataStructures.pdf",
+        altNote: "التركيز: الأشجار الثنائية، الـ BST، أشجار الـ AVL، والـ B-Trees",
+        days: [
+            { r: "Weiss Ch 4 (Section 4.1–4.2: Tree Preliminaries, Binary Trees, Expression Trees, Traversals)", p: "LeetCode (Trees): Invert Binary Tree, Maximum Depth, Diameter of Binary Tree, Balanced Binary Tree" },
+            { r: "Weiss Ch 4 (Section 4.3: The Search Tree ADT — Binary Search Trees BST Insert/Remove/Min/Max)", p: "LeetCode (Trees): Same Tree, Subtree of Another Tree, Lowest Common Ancestor of a BST" },
+            { r: "تعميق خوارزميات الـ BFS (Level Order) والـ DFS على الأشجار", p: "LeetCode (Trees): Binary Tree Level Order Traversal, Binary Tree Right Side View, Count Good Nodes" },
+            { r: "Weiss Ch 4 (Section 4.4: AVL Trees — Single and Double Rotations for Self-Balancing)", p: "LeetCode (BST): Validate Binary Search Tree, Kth Smallest Element in a BST, Construct Tree from Preorder & Inorder" },
+            { r: "Weiss Ch 4 (Section 4.5–4.7: Splay Trees, B-Trees for Databases & STL Sets/Maps)", p: "LeetCode (Hard Trees): Binary Tree Maximum Path Sum, Serialize and Deserialize Binary Tree" },
+            { r: "CTCI Ch 4 (Trees Problems: Minimal Tree, List of Depths, Check Balanced, First Common Ancestor, Paths with Sum)", p: "حل أهم 6 مسائل أشجار في كتاب Cracking the Coding Interview" },
+            { r: "🔄 يوم المراجعة الأسبوعي (8): إتقان كافة أنواع الأشجار (Binary, BST, AVL, B-Tree)", p: "نشر مقارنة هندسية: لماذا تستخدم قواعد البيانات أشجار B-Tree بينما تستخدم C++ std::map أشجار Red-Black؟", review: true }
+        ]
+    },
+    {
+        week: 9, phase: 3, phaseName: "المرحلة 3: هياكل البيانات بعمق (Mark Allen Weiss & CTCI)",
+        book: "Mark Allen Weiss (Ch 5–6) & Antti Laaksonen (Ch 9)", bookPath: "2-Data Structure/1-DataStructures.pdf",
+        altNote: "التركيز: الـ Hashing المتقدم، الـ Priority Queues (Heaps)، الـ Tries، والـ Segment Trees",
+        days: [
+            { r: "Weiss Ch 5 (Hashing: Hash Functions, Separate Chaining, Linear/Quadratic Probing, Rehashing)", p: "بناء Hash Table كامل بـ C++ + حل مسألة Design HashMap و Design Twitter" },
+            { r: "Weiss Ch 5 (Advanced Hashing: Perfect Hashing, Cuckoo Hashing, Hopscotch & Universal Hashing)", p: "حل تمارين نهاية الفصل الخامس في كتاب Weiss" },
+            { r: "Weiss Ch 6 (Priority Queues / Heaps: Binary Heap, Percolate Up/Down, buildHeap in O(N) Proof)", p: "LeetCode (Heaps): Kth Largest Element in a Stream, Last Stone Weight, K Closest Points to Origin" },
+            { r: "تطبيقات الـ Two Heaps والجدولة الزمنية", p: "LeetCode (Heaps): Kth Largest in Array, Task Scheduler, Find Median from Data Stream" },
+            { r: "هياكل أشجار البادئات (Tries / Prefix Trees) وتطبيقات البحث النصي", p: "LeetCode (Tries): Implement Trie, Design Add and Search Words, Word Search II" },
+            { r: "Antti Laaksonen Ch 9 (Range Queries: Prefix Sums, Fenwick Tree / Binary Indexed Tree, Segment Tree)", p: "LeetCode: Range Sum Query - Mutable (تطبيق Fenwick Tree / Segment Tree بـ C++)" },
+            { r: "🔄 يوم المراجعة الأسبوعي (9): إتمام المرحلة 3 وجميع هياكل البيانات الأساسية والمتقدمة!", p: "نشر شرح مبسط لهيكل الـ Fenwick Tree والـ Trie مع الكود على GitHub", review: true }
+        ]
+    },
+
+    // PHASE 4: Algorithms & Competitive Problem Solving with Laaksonen & Weiss (Weeks 10-13)
+    {
+        week: 10, phase: 4, phaseName: "المرحلة 4: الخوارزميات وتكتيكات المسابقات و LeetCode",
+        book: "Antti Laaksonen (Ch 3) & Mark Allen Weiss (Ch 7)", bookPath: "3-Algorithms/Competitive_Programmers_Handbook_Antti_Laaksonen.pdf",
+        altNote: "التركيز: خوارزميات الترتيب، الفترات (Intervals)، والبحث الثنائي المتقدم (Binary Search on Answer)",
+        days: [
+            { r: "Weiss Ch 7 (Sorting: Insertion Sort, Shellsort, Heapsort, Mergesort)", p: "CTCI Ch 10 (Sorting & Searching): Sorted Merge, Group Anagrams, Sparse Search" },
+            { r: "Weiss Ch 7 (Quicksort: Partitioning, Median-of-Three Pivot, Quickselect O(N) for Kth Element)", p: "تطبيق Quickselect بـ C++ + حل مسائل الترتيب" },
+            { r: "Antti Laaksonen Ch 3 (Sorting in C++, Sweep Line Algorithms, Scheduling Events & Intervals)", p: "LeetCode (Intervals): Insert Interval, Merge Intervals, Non-overlapping Intervals, Meeting Rooms I & II" },
+            { r: "Antti Laaksonen Ch 3 (Section 3.3: Binary Search, Finding Optimal Solutions / Binary Search on Answer)", p: "LeetCode (Binary Search): Binary Search, Search a 2D Matrix, Koko Eating Bananas" },
+            { r: "تعميق البحث الثنائي في المصفوفات المدورة والدوال الرتيبة", p: "LeetCode (Binary Search): Find Min in Rotated Sorted Array, Search in Rotated Sorted Array, Time Based Key-Value" },
+            { r: "مسائل المستوى المتقدم في البحث الثنائي", p: "LeetCode (Hard): Median of Two Sorted Arrays, Split Array Largest Sum" },
+            { r: "🔄 يوم المراجعة الأسبوعي (10) + المشاركة في مسابقة LeetCode Weekly Contest", p: "نشر دليل شامل لتقنية 'Binary Search on the Answer' من كتاب Antti Laaksonen", review: true }
+        ]
+    },
+    {
+        week: 11, phase: 4, phaseName: "المرحلة 4: الخوارزميات وتكتيكات المسابقات و LeetCode",
+        book: "Antti Laaksonen (Ch 5–6) & Weiss (Ch 10)", bookPath: "3-Algorithms/Competitive_Programmers_Handbook_Antti_Laaksonen.pdf",
+        altNote: "التركيز: البحث الشامل (Backtracking)، تقنية Meet in the Middle، والخوارزميات الجشعة (Greedy)",
+        days: [
+            { r: "Antti Laaksonen Ch 5 (Complete Search: Generating Subsets & Generating Permutations in C++)", p: "LeetCode (Backtracking): Subsets, Subsets II, Permutations" },
+            { r: "Antti Laaksonen Ch 5 (Backtracking: N-Queens Problem & Pruning the Search Tree)", p: "LeetCode (Backtracking): Combination Sum, Combination Sum II, Word Search" },
+            { r: "Antti Laaksonen Ch 5 (Meet in the Middle Technique O(2^(N/2)))", p: "LeetCode (Backtracking): Palindrome Partitioning, Letter Combinations of Phone Number, N-Queens" },
+            { r: "Antti Laaksonen Ch 6 (Greedy Algorithms: Coin Problem, Scheduling, Tasks & Deadlines, Huffman Coding)", p: "LeetCode (Greedy): Maximum Subarray, Jump Game, Jump Game II" },
+            { r: "Weiss Ch 10 (Section 10.1–10.2: Greedy Algorithms & Divide and Conquer Master Theorem)", p: "LeetCode (Greedy): Gas Station, Hand of Straights, Merge Triplets, Partition Labels, Valid Parenthesis String" },
+            { r: "Antti Laaksonen Ch 10 (Bit Manipulation: Bit Operations, Representing Sets as Bits, Bit Optimizations)", p: "LeetCode (Bit Manipulation): Single Number, Number of 1 Bits, Counting Bits, Reverse Bits, Sum of Two Integers" },
+            { r: "🔄 يوم المراجعة الأسبوعي (11) + مسابقة LeetCode الأسبوعية", p: "نشر شرح لتقنية Pruning و Meet in the Middle في مسائل البحث الشامل", review: true }
+        ]
+    },
+    {
+        week: 12, phase: 4, phaseName: "المرحلة 4: الخوارزميات وتكتيكات المسابقات و LeetCode",
+        book: "Antti Laaksonen (Ch 7: Dynamic Programming) & CTCI (Ch 8)", bookPath: "3-Algorithms/Competitive_Programmers_Handbook_Antti_Laaksonen.pdf",
+        altNote: "أقوى شرح في العالم للـ Dynamic Programming بلغة C++",
+        days: [
+            { r: "Antti Laaksonen Ch 7 (Dynamic Programming: Coin Problem, Memoization vs Iterative, Counting Solutions)", p: "LeetCode (1-D DP): Climbing Stairs, Min Cost Climbing Stairs, Coin Change, Coin Change II" },
+            { r: "CTCI Ch 8 (Recursion and Dynamic Programming: Triple Step, Robot in a Grid, Magic Index, Power Set)", p: "LeetCode (1-D DP): House Robber, House Robber II, Decode Ways" },
+            { r: "Antti Laaksonen Ch 7 (Longest Increasing Subsequence LIS in O(N^2) and O(N log N))", p: "LeetCode (1-D DP): Longest Increasing Subsequence, Maximum Product Subarray, Word Break" },
+            { r: "أنماط الـ DP على السلاسل النصية والمتناظرات (Palindromes)", p: "LeetCode (1-D DP): Longest Palindromic Substring, Palindromic Substrings" },
+            { r: "Antti Laaksonen Ch 7 (Knapsack Problems: 0/1 Knapsack & Subset Sums in O(N*W))", p: "LeetCode (Knapsack DP): Partition Equal Subset Sum, Target Sum, Last Stone Weight II" },
+            { r: "Antti Laaksonen Ch 10 (Section 10.3: Dynamic Programming on Bitmasks — O(N * 2^N))", p: "حل مسألتين على الـ Bitmask DP (Traveling Salesperson / Partition to K Equal Sum Subsets)" },
+            { r: "🔄 يوم المراجعة الأسبوعي (12) + مسابقة LeetCode الأسبوعية", p: "نشر الدليل الذهبي للـ Dynamic Programming من كتاب Antti Laaksonen", review: true }
+        ]
+    },
+    {
+        week: 13, phase: 4, phaseName: "المرحلة 4: الخوارزميات وتكتيكات المسابقات و LeetCode",
+        book: "Antti Laaksonen (Ch 7) & Mark Allen Weiss (Ch 10)", bookPath: "3-Algorithms/Competitive_Programmers_Handbook_Antti_Laaksonen.pdf",
+        altNote: "التركيز: الـ 2-D Dynamic Programming، المسافة التحريرية (Edit Distance)، ومسائل الشبكات",
+        days: [
+            { r: "Antti Laaksonen Ch 7 (Paths in a Grid & 2-D Table Transitions)", p: "LeetCode (2-D DP): Unique Paths, Unique Paths II, Minimum Path Sum" },
+            { r: "Antti Laaksonen Ch 7 (Edit Distance / Levenshtein Distance & String Alignment)", p: "LeetCode (2-D DP): Longest Common Subsequence (LCS), Edit Distance, Distinct Subsequences" },
+            { r: "أنماط الـ State Machine DP في مسائل الأسهم", p: "LeetCode (2-D DP): Best Time to Buy and Sell Stock with Cooldown, Interleaving String" },
+            { r: "أنماط الـ DP على المصفوفات والشبكات الموجهة (DAG Memoization)", p: "LeetCode (2-D DP): Longest Increasing Path in a Matrix, Maximal Square" },
+            { r: "Weiss Ch 10 (Section 10.3: Ordering Matrix Multiplications / Interval DP)", p: "LeetCode (Hard 2-D DP): Burst Balloons, Regular Expression Matching" },
+            { r: "مراجعة شاملة لأهم 24 مسألة Dynamic Programming (1D & 2D)", p: "إعادة حل المسائل الحمراء والصفراء في قسم الـ DP غيباً" },
+            { r: "🔄 يوم المراجعة الأسبوعي (13) + مسابقة LeetCode الأسبوعية", p: "نشر خريطة الأنماط الـ 6 للـ Dynamic Programming مع كود C++ لكل نمط", review: true }
+        ]
+    },
+
+    // PHASE 5: Graph Algorithms with Laaksonen & Sedgewick Part 5 (Weeks 14-15)
+    {
+        week: 14, phase: 5, phaseName: "المرحلة 5: خوارزميات الرسوم البيانية (Graphs Mastery)",
+        book: "Antti Laaksonen (Ch 11–12, 15–16) & Sedgewick Part 5", bookPath: "3-Algorithms/Competitive_Programmers_Handbook_Antti_Laaksonen.pdf",
+        altNote: "التركيز: تمثيل الـ Graphs، الـ DFS، الـ BFS، الـ Topological Sort، والـ Union-Find",
+        days: [
+            { r: "Laaksonen Ch 11 & Sedgewick Ch 17 (Graph Basics: Adjacency List, Matrix, Edge List, Degrees, Coloring)", p: "LeetCode (Graphs): Number of Islands, Max Area of Island, Clone Graph" },
+            { r: "Laaksonen Ch 12 & Sedgewick Ch 18 (Graph Traversal: DFS, BFS, Connectivity, Cycle Detection, Bipartite Check)", p: "LeetCode (Graphs): Rotting Oranges, Walls and Gates, Pacific Atlantic Water Flow, Surrounded Regions" },
+            { r: "Laaksonen Ch 16 & Sedgewick Ch 19 (Directed Graphs: Topological Sorting, Dynamic Programming on DAGs)", p: "LeetCode (Topo Sort): Course Schedule, Course Schedule II, Alien Dictionary" },
+            { r: "Laaksonen Ch 15 & Weiss Ch 8 (Union-Find Structure: Path Compression & Union by Rank)", p: "LeetCode (Union-Find): Redundant Connection, Number of Connected Components, Graph Valid Tree, Accounts Merge" },
+            { r: "Laaksonen Ch 14 (Tree Algorithms: Tree Traversal DP, Finding Diameter, All Longest Paths)", p: "LeetCode: Word Ladder, Minimum Height Trees" },
+            { r: "Laaksonen Ch 17 (Strong Connectivity: Kosaraju's Algorithm & 2-SAT Problem)", p: "كتابة قوالب الـ Graphs القياسية (DFS, BFS, TopoSort, DSU) في مكتبتك الخاصة بـ C++" },
+            { r: "🔄 يوم المراجعة الأسبوعي (14) + مسابقة LeetCode الأسبوعية", p: "نشر القالب الشامل لخوارزميات الـ Graphs بـ C++ على GitHub", review: true }
+        ]
+    },
+    {
+        week: 15, phase: 5, phaseName: "المرحلة 5: خوارزميات الرسوم البيانية (Graphs Mastery)",
+        book: "Antti Laaksonen (Ch 13, 15) & Sedgewick Part 5 (Ch 20–21)", bookPath: "3-Algorithms/2-Noor-Book.com  algorithms in c part 5 graph algorithms.pdf",
+        altNote: "التركيز: أقصر المسارات (Dijkstra, Bellman-Ford, Floyd-Warshall) وأشجار التغطية الصغرى (MST)",
+        days: [
+            { r: "Laaksonen Ch 13 & Sedgewick Ch 21 (Shortest Paths: Dijkstra's Algorithm with Priority Queue)", p: "LeetCode (Shortest Path): Network Delay Time, Path With Minimum Effort, Swim in Rising Water" },
+            { r: "Laaksonen Ch 13 & Sedgewick Ch 21 (Bellman-Ford Algorithm, Negative Cycles & SPFA)", p: "LeetCode (Shortest Path): Cheapest Flights Within K Stops" },
+            { r: "Laaksonen Ch 13 (Floyd-Warshall All-Pairs Shortest Path O(V^3))", p: "LeetCode: Find the City With the Smallest Number of Neighbors at a Threshold Distance, Evaluate Division" },
+            { r: "Laaksonen Ch 15 & Sedgewick Ch 20 (Minimum Spanning Trees: Kruskal's & Prim's Algorithms)", p: "LeetCode (MST): Min Cost to Connect All Points, Optimize Water Distribution" },
+            { r: "Laaksonen Ch 19 (Paths and Circuits: Eulerian & Hamiltonian Paths, De Bruijn Sequences)", p: "LeetCode (Hard Graph): Reconstruct Itinerary (Hierholzer's Eulerian Path)" },
+            { r: "Laaksonen Ch 20 (Flows and Cuts: Ford-Fulkerson, Max-Flow Min-Cut, Bipartite Matching)", p: "مراجعة شاملة لكافة خوارزميات الـ Graphs وحل مسألتين إضافيتين" },
+            { r: "🔄 يوم المراجعة الأسبوعي (15): إتمام كتاب Antti Laaksonen و Sedgewick Graphs!", p: "نشر شجرة قرار: أي خوارزمية Graph تختار في المقابلات؟ (BFS vs Dijkstra vs Bellman-Ford vs MST)", review: true }
+        ]
+    },
+
+    // PHASE 6: Modern Design Patterns with Head First Design Patterns (Weeks 16-18)
+    {
+        week: 16, phase: 6, phaseName: "المرحلة 6: أنماط التصميم الحديثة (Head First Design Patterns)",
+        book: "Head First Design Patterns (Ch 1–4)", bookPath: "4-Design Pattern/Head_First_Design_Patterns.pdf",
+        altNote: "الكتاب الجديد الممتع بدلاً من كتاب GoF القديم (مع كتابة الأمثلة بـ C++ الحديثة)",
+        days: [
+            { r: "Head First Design Patterns Ch 1: Welcome to Design Patterns (Strategy Pattern & OO Principles)", p: "تحويل مشروع بطة المحاكاة (SimUDuck) في الفصل الأول إلى كود Modern C++ باستخدام Strategy" },
+            { r: "Head First Design Patterns Ch 2: Keeping your Objects in the Know (Observer Pattern)", p: "بناء محطة الطقس (Weather Station) بـ C++ باستخدام Observer Pattern + حل مسألتين LeetCode" },
+            { r: "Head First Design Patterns Ch 3: Decorating Objects (Decorator Pattern & Open-Closed Principle)", p: "بناء نظام المقهى (Starbuzz Coffee) بـ C++ باستخدام Decorator Pattern + مسألتين LeetCode" },
+            { r: "Head First Design Patterns Ch 4 (Part 1): Baking with OO Goodness (Simple Factory & Factory Method)", p: "بناء مصنع البيتزا (Pizza Store) بـ C++ باستخدام Factory Method" },
+            { r: "Head First Design Patterns Ch 4 (Part 2): Abstract Factory Pattern & Dependency Inversion Principle", p: "تطوير مصنع المكونات باستخدام Abstract Factory + حل مسألتين LeetCode" },
+            { r: "مراجعة وتطبيق عملي للأنماط الأربعة (Strategy, Observer, Decorator, Factory)", p: "رفع تطبيقات الـ C++ للأنماط الأربعة على GitHub" },
+            { r: "🔄 يوم المراجعة الأسبوعي (16) + مسابقة LeetCode الأسبوعية", p: "نشر شرح مصور للـ Strategy & Observer Patterns وأهميتهما في الأنظمة الحقيقية", review: true }
+        ]
+    },
+    {
+        week: 17, phase: 6, phaseName: "المرحلة 6: أنماط التصميم الحديثة (Head First Design Patterns)",
+        book: "Head First Design Patterns (Ch 5–8)", bookPath: "4-Design Pattern/Head_First_Design_Patterns.pdf",
+        altNote: "التركيز: Singleton, Command, Adapter, Facade, Template Method",
+        days: [
+            { r: "Head First Design Patterns Ch 5: One of a Kind Objects (Singleton Pattern & Multithreading Safety)", p: "كتابة Thread-Safe Meyer's Singleton في Modern C++ + مسألتين LeetCode" },
+            { r: "Head First Design Patterns Ch 6: Encapsulating Invocation (Command Pattern & Undo/Redo)", p: "بناء نظام الريموت الذكي (Home Automation Remote with Undo) بـ C++" },
+            { r: "Head First Design Patterns Ch 7 (Part 1): Being Adaptive (Adapter Pattern — Object vs Class Adapters)", p: "تطبيق Adapter Pattern لربط واجهتين غير متوافقتين بـ C++" },
+            { r: "Head First Design Patterns Ch 7 (Part 2): Facade Pattern & Principle of Least Knowledge (Law of Demeter)", p: "بناء واجهة المسرح المنزلي (Home Theater Facade) بـ C++ + مسألتين LeetCode" },
+            { r: "Head First Design Patterns Ch 8: Encapsulating Algorithms (Template Method Pattern)", p: "تطبيق Template Method Pattern ومقارنته مع الـ Strategy Pattern" },
+            { r: "مراجعة شاملة لمبادئ التصميم الكائني (SOLID & OO Principles) المشروحة في الفصول 1–8", p: "حل مسألتين Medium/Hard على LeetCode للمحافظة على اللياقة الذهنية" },
+            { r: "🔄 يوم المراجعة الأسبوعي (17) + مسابقة LeetCode الأسبوعية", p: "نشر شرح: كيف تبني نظام Undo/Redo احترافي باستخدام Command Pattern؟", review: true }
+        ]
+    },
+    {
+        week: 18, phase: 6, phaseName: "المرحلة 6: أنماط التصميم الحديثة (Head First Design Patterns)",
+        book: "Head First Design Patterns (Ch 9–12)", bookPath: "4-Design Pattern/Head_First_Design_Patterns.pdf",
+        altNote: "التركيز: Iterator, Composite, State, Proxy, Compound Patterns (MVC)",
+        days: [
+            { r: "Head First Design Patterns Ch 9 (Part 1): Well-Managed Collections (Iterator Pattern)", p: "بناء Iterator مخصص بـ C++ + مسألتين LeetCode (Flatten Nested List Iterator)" },
+            { r: "Head First Design Patterns Ch 9 (Part 2): Composite Pattern (Tree Structures of Menus/UI)", p: "بناء شجرة القوائم المتداخلة باستخدام Composite Pattern بـ C++" },
+            { r: "Head First Design Patterns Ch 10: The State of Things (State Pattern / Finite State Machines)", p: "بناء ماكينة البيع الذكية (Gumball Machine State Engine) بـ C++" },
+            { r: "Head First Design Patterns Ch 11: Controlling Object Access (Proxy Pattern: Virtual, Remote, Protection)", p: "تطبيق Virtual & Smart Proxy بـ C++ + مسألتين LeetCode" },
+            { r: "Head First Design Patterns Ch 12: Patterns of Patterns (Compound Patterns & MVC Architecture)", p: "دمج عدة أنماط معاً في تطبيق مصغر متكامل" },
+            { r: "Head First Design Patterns Ch 13–14: Patterns in the Real World & Appendix (Builder, Prototype, Flyweight, Chain of Responsibility)", p: "تطبيق Builder Pattern بـ C++ وإنهاء كتاب Head First Design Patterns بالكامل! 🎉" },
+            { r: "🔄 يوم المراجعة الأسبوعي (18) + مسابقة LeetCode الأسبوعية", p: "نشر الدليل المرجعي الشامل لأنماط التصميم بـ C++ على GitHub", review: true }
+        ]
+    },
+
+    // PHASE 7: Databases & SQL with Alan Beaulieu (Weeks 19-20)
+    {
+        week: 19, phase: 7, phaseName: "المرحلة 7: قواعد البيانات العلائقية ولغة SQL",
+        book: "Alan Beaulieu — Learning SQL (Ch 1–7)", bookPath: "mysql/Alan_Beaulieu-Learning_SQL-EN.pdf",
+        altNote: "حل تمارين نهاية كل فصل في الكتاب + النصف الأول من شيت LeetCode SQL 50",
+        days: [
+            { r: "Learning SQL Ch 1 & Ch 2 (Relational Model, Creating & Populating MySQL Database)", p: "حل تمارين الكتاب + LeetCode SQL 50: المسائل 1 إلى 5" },
+            { r: "Learning SQL Ch 3 (Query Primer: SELECT, FROM, WHERE, GROUP BY, ORDER BY) + تمارين الفصل", p: "LeetCode SQL 50 (Basic Joins): المسائل 6 إلى 10" },
+            { r: "Learning SQL Ch 4 (Filtering: Conditions, NULLs, Ranges, Wildcards) + تمارين الفصل", p: "LeetCode SQL 50 (Basic Joins): المسائل 11 إلى 15" },
+            { r: "Learning SQL Ch 5 (Querying Multiple Tables: Inner Joins & Self-Joins) + تمارين الفصل", p: "LeetCode SQL 50 (Basic Aggregate Functions): المسائل 16 إلى 20" },
+            { r: "Learning SQL Ch 6 (Working with Sets: UNION, INTERSECT, EXCEPT) + تمارين الفصل", p: "LeetCode SQL 50 (Basic Aggregate Functions): المسائل 21 إلى 24" },
+            { r: "Learning SQL Ch 7 (Data Generation, Conversion & String/Date Manipulation) + تمارين الفصل", p: "LeetCode SQL 50: المسائل 25 إلى 28" },
+            { r: "🔄 يوم المراجعة الأسبوعي (19) + مسابقة LeetCode الأسبوعية", p: "نشر شرح بصري للـ SQL Joins والـ Self-Join وكيف ينفذها محرك قواعد البيانات", review: true }
+        ]
+    },
+    {
+        week: 20, phase: 7, phaseName: "المرحلة 7: قواعد البيانات العلائقية ولغة SQL",
+        book: "Alan Beaulieu — Learning SQL (Ch 8–15)", bookPath: "mysql/Alan_Beaulieu-Learning_SQL-EN.pdf",
+        altNote: "التركيز: التجميع، الاستعلامات الفرعية، الـ ACID Transactions، والـ B-Tree Indexes",
+        days: [
+            { r: "Learning SQL Ch 8 (Grouping and Aggregates: GROUP BY, HAVING, Rollups) + تمارين الفصل", p: "LeetCode SQL 50 (Sorting & Grouping): المسائل 29 إلى 34" },
+            { r: "Learning SQL Ch 9 (Subqueries: Noncorrelated & Correlated Subqueries, EXISTS) + تمارين الفصل", p: "LeetCode SQL 50 (Advanced Select & Joins): المسائل 35 إلى 39" },
+            { r: "Learning SQL Ch 10 (Outer Joins, Cross Joins) & Ch 11 (Conditional Logic CASE) + تمارين الفصول", p: "LeetCode SQL 50 (Subqueries): المسائل 40 إلى 44" },
+            { r: "Learning SQL Ch 12 (Transactions: ACID Properties, Locking, Granularity, Savepoints)", p: "LeetCode SQL 50 (Subqueries): المسائل 45 إلى 47 (بما فيها Department Top Three Salaries)" },
+            { r: "Learning SQL Ch 13 (Indexes and Constraints: B-Tree, Bitmap, Composite Indexes)", p: "LeetCode SQL 50: المسائل 48 إلى 50 (إتمام شيت SQL 50 بالكامل! 🎉)" },
+            { r: "Learning SQL Ch 14 (Views) & Ch 15 (Metadata)", p: "تصميم قاعدة بيانات متكاملة مع فهارسها (Indexes) لمشروعك" },
+            { r: "🔄 يوم المراجعة الأسبوعي (20): إتمام كتاب Learning SQL وشيت SQL 50!", p: "نشر مقال: متى يبطئ الـ Index قاعدة البيانات ومتى يسرعها 1000 ضعف؟", review: true }
+        ]
+    },
+
+    // PHASE 8: Clean Code & System Design Mastery (Weeks 21-24)
+    {
+        week: 21, phase: 8, phaseName: "المرحلة 8: الكود النظيف وتصميم الأنظمة العملاقة (Clean Code & System Design)",
+        book: "Robert C. Martin — Clean Code (Ch 1–7)", bookPath: "Extra/Clean.Code.A.Handbook.of.Agile.Software.Craftsmanship.pdf",
+        altNote: "الارتقاء بجودة الكود من مستوى الهواة إلى مستوى كبار المهندسين",
+        days: [
+            { r: "Clean Code Ch 1 (Clean Code) & Ch 2 (Meaningful Names)", p: "مراجعة وتنظيف أسماء المتغيرات والدوال في مستودعك + حل مسألتين LeetCode" },
+            { r: "Clean Code Ch 3 (Functions: Small, Do One Thing, Command Query Separation)", p: "تفكيك الدوال الطويلة في مشاريعك إلى دوال صغيرة نقية + مسألتين LeetCode" },
+            { r: "Clean Code Ch 4 (Comments) & Ch 5 (Formatting)", p: "ضبط تنسيق الكود الآلي (.clang-format) + مسألتين LeetCode" },
+            { r: "Clean Code Ch 6 (Objects and Data Structures: Law of Demeter)", p: "مراجعة حدود الكائنات وهياكل البيانات في كودك" },
+            { r: "Clean Code Ch 7 (Error Handling: Exceptions, Don't Return Null)", p: "تطبيق معالجة أخطاء احترافية بـ C++ الحديثة" },
+            { r: "Code Complete Ch 8 (Defensive Programming) & Ch 18 (Table-Driven Methods)", p: "تطبيق الجداول الذكية (Table-Driven Methods) بدلاً من الشروط المعقدة" },
+            { r: "🔄 يوم المراجعة الأسبوعي (21) + مسابقة LeetCode الأسبوعية", p: "نشر مقارنة عملية بالصور: كود قبل وبعد تطبيق قواعد Clean Code", review: true }
+        ]
+    },
+    {
+        week: 22, phase: 8, phaseName: "المرحلة 8: الكود النظيف وتصميم الأنظمة العملاقة (Clean Code & System Design)",
+        book: "Clean Code (Ch 8–17) & Code Complete (Ch 23–24)", bookPath: "Extra/Clean.Code.A.Handbook.of.Agile.Software.Craftsmanship.pdf",
+        altNote: "التركيز: الاختبارات البرمجية (Unit Testing)، تصميم الكلاسات، والـ Refactoring",
+        days: [
+            { r: "Clean Code Ch 8 (Boundaries) & Ch 9 (Unit Tests: TDD & F.I.R.S.T Rules)", p: "كتابة Unit Tests للمكتبات التي بنيتها بـ C++" },
+            { r: "Clean Code Ch 10 (Classes: Cohesion & Single Responsibility Principle)", p: "إعادة هيكلة الكلاسات الكبيرة إلى وحدات متماسكة" },
+            { r: "Clean Code Ch 11 (Systems: Separation of Construction from Use)", p: "حل مسألتين Medium/Hard على LeetCode" },
+            { r: "Clean Code Ch 17 (Smells and Heuristics — قائمة الفحص الهندسية)", p: "عمل Code Review شامل لمشروعك بناءً على الفصل 17" },
+            { r: "Code Complete Ch 23 (Scientific Debugging) & Ch 24 (Refactoring)", p: "تطبيق تقنيات الـ Refactoring الآمن" },
+            { r: "Working Effectively with Legacy Code (Ch 1–4: The Seam Model)", p: "فهم كيفية تعديل الأنظمة الضخمة القائمة في الشركات بدون كسرها" },
+            { r: "🔄 يوم المراجعة الأسبوعي (22): إتمام كتاب Clean Code ومختارات Code Complete!", p: "نشر قائمة (Checklist) مراجعة الكود النظيف لأي مهندس برمجيات", review: true }
+        ]
+    },
+    {
+        week: 23, phase: 8, phaseName: "المرحلة 8: الكود النظيف وتصميم الأنظمة العملاقة (Clean Code & System Design)",
+        book: "Alex Xu — System Design Interview (Ch 1–8)", bookPath: "Extra/System_Design_Interview_Alex_Xu.pdf",
+        altNote: "الكتاب الجديد المضاف: تعلم كيف تصمم الأنظمة التي تخدم ملايين المستخدمين!",
+        days: [
+            { r: "System Design Interview Ch 1: Scale From Zero to Millions of Users (Load Balancer, DB Replication, CDN, Cache, Sharding)", p: "رسم معمارية نظام كامل يتوسع من مستخدم واحد إلى 10 مليون مستخدم" },
+            { r: "System Design Interview Ch 2 (Back-of-the-Envelope Estimation) & Ch 3 (4-Step Framework for System Design)", p: "التدرب على حسابات الـ QPS والـ Storage والـ Bandwidth لأي نظام في 5 دقائق" },
+            { r: "System Design Interview Ch 4: Design A Rate Limiter (Token Bucket, Leaky Bucket, Sliding Window Counter)", p: "برمجة مصغرة لـ Token Bucket / Sliding Window Rate Limiter بـ C++" },
+            { r: "System Design Interview Ch 5: Design Consistent Hashing (Virtual Nodes & Ring Partitioning)", p: "برمجة حلقة Consistent Hashing بـ C++ باستخدام std::map::lower_bound" },
+            { r: "System Design Interview Ch 6: Design A Key-Value Store (CAP Theorem, Quorum, Gossip, SSTable, LSM-Tree)", p: "فهم كيف تعمل قواعد البيانات الموزعة مثل DynamoDB و Cassandra" },
+            { r: "System Design Interview Ch 7 (Design Unique ID Generator: Snowflake) & Ch 8 (Design A URL Shortener)", p: "تصميم نظام اختصار روابط ومولد معرفات موزع (Snowflake ID)" },
+            { r: "🔄 يوم المراجعة الأسبوعي (23) + مسابقة LeetCode الأسبوعية", p: "نشر شرح معماري بالرسم: كيف يخدم النظام 10 مليون مستخدم؟ (Load Balancing, Caching, Sharding)", review: true }
+        ]
+    },
+    {
+        week: 24, phase: 8, phaseName: "المرحلة 8: الكود النظيف وتصميم الأنظمة العملاقة (Clean Code & System Design)",
+        book: "Alex Xu — System Design Interview (Ch 9–15)", bookPath: "Extra/System_Design_Interview_Alex_Xu.pdf",
+        altNote: "الأسبوع الختامي: تصميم أنظمة الشركات الكبرى (Chat, News Feed, YouTube, Google Drive)",
+        days: [
+            { r: "System Design Interview Ch 9: Design A Web Crawler & Ch 10: Design A Notification System", p: "تصميم معمارية نظام إشعارات ضخم (Push, SMS, Email with Message Queues)" },
+            { r: "System Design Interview Ch 11: Design A News Feed System (Fanout on Write vs Fanout on Read)", p: "تحليل كيف يصمم فيسبوك وتويتر الـ Timeline للمشاهير والمستخدمين" },
+            { r: "System Design Interview Ch 12: Design A Chat System (WebSockets, Presence, 1-on-1 & Group Chat like WhatsApp/Discord)", p: "رسم وتوثيق معمارية تطبيق محادثة فوري" },
+            { r: "System Design Interview Ch 13: Design A Search Autocomplete System (Trie + Caching + Analytics)", p: "ربط ما تعلمته عن الـ Trie في DSA بتصميم محرك الاقتراحات التلقائية" },
+            { r: "System Design Interview Ch 14: Design YouTube & Ch 15: Design Google Drive (Chunking, Differential Sync, CDN)", p: "إتمام كتاب System Design Interview بالكامل! 🎉" },
+            { r: "تجميع وتنسيق مستودعك الشامل على GitHub (C++ + DSA + LeetCode + Design Patterns + SQL + System Design)", p: "مراجعة نهائية شاملة والاستعداد التام لأقوى الفرص الهندسية" },
+            { r: "🎓 اليوم 168: التخرج من الخطة الذهبية الكاملة!", p: "نشر المقال الختامي الكبير لرحلتك الكاملة مع رابط مستودعك المرجعي على GitHub", review: true }
+        ]
+    }
+];
+
+// Build flat 168 days
+const allPlanDays = [];
+let dIdx = 1;
+weeklyBlueprint.forEach(wb => {
+    wb.days.forEach((d, i) => {
+        allPlanDays.push({
+            dayNum: dIdx,
+            id: `day_${dIdx}`,
+            week: wb.week,
+            dayInWeek: i + 1,
+            phase: wb.phase,
+            phaseName: wb.phaseName,
+            book: wb.book,
+            bookPath: wb.bookPath,
+            reading: d.r,
+            problemTask: d.p
+        });
+        dIdx++;
+    });
+});
+
+const STORAGE_KEY = "cs_books_master_tracker_v2";
+let appState = {
+    startDate: new Date().toISOString().slice(0, 10),
+    theme: "light",
+    completedDays: {},
+    completedChapters: {},
+    patternStatus: {}
+};
+
+function loadState() {
+    try {
+        const s = localStorage.getItem(STORAGE_KEY);
+        if (s) appState = Object.assign({}, appState, JSON.parse(s));
+    } catch (e) {}
+}
+
+function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+}
+
+function renderCoverHtml(book, isHero = false) {
+    if (book.coverType === "img") {
+        return `<img src="${book.coverImg}" alt="${book.shortTitle}" class="${isHero ? '' : 'book-cover-img'}">`;
+    } else if (book.coverType === "cpp20") {
+        return `
+            <div class="stylized-cover cpp20" style="${isHero ? 'width:100%;height:100%;' : ''}">
+                <div style="font-size:0.55rem; color:#64748b; font-weight:700;">C++11 / 14 / 17 / 20</div>
+                <div>
+                    <div style="font-size:0.85rem; font-weight:800; color:#0f172a; line-height:1.15;">Modern</div>
+                    <div style="font-size:1.25rem; font-weight:800; color:#dc2626; line-height:1.1;">C++20</div>
+                </div>
+                <div style="font-size:0.55rem; color:#475569; font-weight:700;">Changkun Ou</div>
+            </div>
+        `;
+    } else {
+        return `
+            <div class="stylized-cover cph" style="${isHero ? 'width:100%;height:100%;' : ''}">
+                <div style="font-size:0.52rem; color:#fbbf24; font-weight:700;">CSES FINLAND</div>
+                <div>
+                    <div style="font-size:0.74rem; font-weight:800; line-height:1.2;">Competitive Programmer's Handbook</div>
+                </div>
+                <div style="font-size:0.55rem; color:#a1a1aa;">Antti Laaksonen</div>
+            </div>
+        `;
+    }
+}
+
+function getCurrentDay() {
+    return allPlanDays.find(d => !appState.completedDays[d.id]) || allPlanDays[allPlanDays.length - 1];
+}
+
+function getActiveBook(curDay) {
+    return shelfBooks.find(b => b.weeks.includes(curDay.week)) || shelfBooks[0];
+}
+
+function getBookProgress(book) {
+    const totalCh = book.chapters.length;
+    let doneCh = 0;
+    book.chapters.forEach((_, idx) => {
+        if (appState.completedChapters[`${book.id}_${idx}`]) doneCh++;
+    });
+    const bookDays = allPlanDays.filter(d => book.weeks.includes(d.week));
+    const doneBookDays = bookDays.filter(d => appState.completedDays[d.id]).length;
+    const chPct = totalCh > 0 ? Math.round((doneCh / totalCh) * 100) : 0;
+    const dayPct = bookDays.length > 0 ? Math.round((doneBookDays / bookDays.length) * 100) : 0;
+    const pct = Math.max(chPct, dayPct);
+    const curChNum = Math.min(totalCh, Math.max(1, Math.ceil((pct / 100) * totalCh) || 1));
+    return { totalCh, doneCh, pct, curChNum };
+}
+
+function renderLibraryView() {
+    let streak = 0;
+    for (let i = 1; i <= allPlanDays.length; i++) {
+        if (appState.completedDays[`day_${i}`]) streak++;
+        else break;
+    }
+    document.getElementById("streak-pill").innerText = `🔥 ${streak} Days`;
+
+    const curDay = getCurrentDay();
+    const activeBook = getActiveBook(curDay);
+    const prog = getBookProgress(activeBook);
+
+    const heroBox = document.getElementById("hero-reading-box");
+    heroBox.innerHTML = `
+        <div class="hero-cover-wrap" onclick="openBookModal('${activeBook.id}')">
+            ${renderCoverHtml(activeBook, true)}
+        </div>
+        <div class="hero-details">
+            <div class="hero-eyebrow">
+                <span>Currently Reading • تقرأ حالياً (Step ${activeBook.step} of 12)</span>
+            </div>
+            <div class="hero-book-title">${activeBook.shortTitle} — ${activeBook.author}</div>
+            <div class="hero-progress-meta">Chapter ${prog.curChNum} of ${prog.totalCh} • ${prog.pct}% Completed (اليوم ${curDay.dayNum} من 168)</div>
+            <div class="hero-bar-track">
+                <div class="hero-bar-fill" style="width:${prog.pct}%;"></div>
+            </div>
+            <div class="hero-today-line">
+                📖 اليوم ${curDay.dayNum}: ${curDay.reading}
+                <span>🧩 التطبيق: ${curDay.problemTask}</span>
+            </div>
+            <div class="hero-btn-row">
+                <a href="${encodeURI(curDay.bookPath)}" target="_blank" class="btn-action btn-blue">
+                    <i class="fas fa-file-pdf"></i> Open PDF
+                </a>
+                <a href="My-Study-Notes/Lafore_Ch2_Notes.pdf" target="_blank" class="btn-action" style="background:#f59e0b; color:#fff;">
+                    📓 كشكول نوتس الفصل 2 (PDF)
+                </a>
+                <button class="btn-action btn-green" onclick="markTodayDone('${curDay.id}')">
+                    Mark Today Done ✓
+                </button>
+                <button class="btn-action btn-subtle" onclick="openBookModal('${activeBook.id}')">
+                    فصول الكتاب (${prog.totalCh})
+                </button>
+            </div>
+        </div>
+    `;
+
+    const grid = document.getElementById("books-shelf-grid");
+    grid.innerHTML = "";
+
+    shelfBooks.forEach(b => {
+        const p = getBookProgress(b);
+        const isCurrent = b.id === activeBook.id;
+        let stepBadgeText = `Step ${b.step}`;
+        let stepClass = "";
+        if (p.pct >= 100) {
+            stepBadgeText = `Step ${b.step} • Completed ✓`;
+            stepClass = "completed";
+        } else if (isCurrent || p.pct > 0) {
+            stepBadgeText = `Step ${b.step} • In Progress`;
+            stepClass = "in-progress";
+        }
+
+        const card = document.createElement("div");
+        card.className = `shelf-card ${isCurrent ? 'active-book' : ''}`;
+        card.onclick = () => openBookModal(b.id);
+
+        card.innerHTML = `
+            <div class="cover-stage">
+                ${renderCoverHtml(b, false)}
+            </div>
+            <span class="step-pill ${stepClass}">${stepBadgeText}</span>
+            <div class="shelf-book-title">${b.shortTitle}</div>
+            <div class="shelf-book-author">${b.author}</div>
+            <div class="mini-card-bar">
+                <div class="mini-card-bar-fill" style="width:${p.pct}%;"></div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function openBookModal(bookId) {
+    const book = shelfBooks.find(b => b.id === bookId);
+    if (!book) return;
+    const prog = getBookProgress(book);
+
+    document.getElementById("modal-head-box").innerHTML = `
+        <div>
+            <span class="step-pill in-progress">Step ${book.step}</span>
+            <h3 style="font-size:1.15rem; font-weight:800; margin-top:0.2rem;">${book.fullTitle}</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.2rem;">${book.desc}</p>
+        </div>
+        <button class="circle-btn" onclick="closeBookModal()">✕</button>
+    `;
+
+    const chListHtml = book.chapters.map((ch, idx) => {
+        const k = `${book.id}_${idx}`;
+        const isDone = !!appState.completedChapters[k];
+        const hasNotebook = (book.id === "book_lafore" && idx === 0);
+        const generatorUrl = `http://127.0.0.1:8768/?book=${encodeURIComponent(book.id)}&chapter=${idx}`;
+        const generatorBtn = `<a href="${generatorUrl}" target="_blank" rel="noopener" class="btn-action btn-subtle" style="padding:0.25rem 0.65rem; font-size:0.72rem;" onclick="event.stopPropagation()">🤖 ${hasNotebook ? 'نوتس بالتصميم المعتمد' : 'اطلب كشكول نوتس'}</a>`;
+        const noteBtn = hasNotebook
+            ? `<div style="display:flex; gap:0.35rem; flex-wrap:wrap; justify-content:flex-end;"><a href="My-Study-Notes/Lafore_Ch2_Notes.pdf" target="_blank" rel="noopener" class="btn-action" style="background:#f59e0b; color:#fff; padding:0.25rem 0.65rem; font-size:0.74rem;" onclick="event.stopPropagation()">📓 فتح النوتس PDF</a>${generatorBtn}</div>`
+            : generatorBtn;
+        return `
+            <div class="ch-check-row" style="justify-content:space-between;">
+                <label style="display:flex; align-items:center; gap:0.65rem; cursor:pointer; flex:1;">
+                    <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleChapter('${book.id}', ${idx})">
+                    <span style="${isDone ? 'text-decoration:line-through; color:var(--text-muted);' : ''}">${ch}</span>
+                </label>
+                ${noteBtn}
+            </div>
+        `;
+    }).join("");
+
+    document.getElementById("modal-body-box").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+            <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">الفصول المطلوبة (${prog.pct}% مكتمل)</span>
+            <a href="${encodeURI(book.path)}" target="_blank" class="btn-action btn-blue" style="padding:0.4rem 0.9rem; font-size:0.8rem;">
+                <i class="fas fa-file-pdf"></i> فتح الكتاب PDF
+            </a>
+        </div>
+        <div>${chListHtml}</div>
+    `;
+
+    document.getElementById("book-modal").classList.add("open");
+}
+
+function closeBookModal(e) {
+    document.getElementById("book-modal").classList.remove("open");
+}
+
+
+function toggleChapter(bookId, idx) {
+    const k = `${bookId}_${idx}`;
+    appState.completedChapters[k] = !appState.completedChapters[k];
+    saveState();
+    openBookModal(bookId);
+    renderLibraryView();
+}
+
+function markTodayDone(dayId) {
+    appState.completedDays[dayId] = true;
+    saveState();
+    renderAll();
+}
+
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let openWeeks = {};
+
+function getDateForDay(dayNum) {
+    const p = appState.startDate.split("-").map(Number);
+    const dt = new Date(p[0], p[1] - 1, p[2]);
+    dt.setDate(dt.getDate() + (dayNum - 1));
+    return dt;
+}
+
+function fmtYMD(dt) {
+    return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+}
+
+function renderSchedulePane() {
+    document.getElementById("start-date-picker").value = appState.startDate;
+    const months = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    document.getElementById("cal-month-name").innerText = `${months[calMonth]} ${calYear}`;
+
+    const grid = document.getElementById("cal-grid-clean");
+    grid.innerHTML = "";
+    ["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"].forEach(w => {
+        const h = document.createElement("div");
+        h.style.textAlign = "center";
+        h.style.fontSize = "0.72rem";
+        h.style.color = "var(--text-muted)";
+        h.style.fontWeight = "700";
+        h.innerText = w;
+        grid.appendChild(h);
+    });
+
+    const firstDay = new Date(calYear, calMonth, 1).getDay();
+    const daysInM = new Date(calYear, calMonth + 1, 0).getDate();
+    const mapDate = {};
+    allPlanDays.forEach(d => { mapDate[fmtYMD(getDateForDay(d.dayNum))] = d; });
+    const curDay = getCurrentDay();
+
+    for (let i = 0; i < firstDay; i++) {
+        const e = document.createElement("div");
+        grid.appendChild(e);
+    }
+
+    for (let d = 1; d <= daysInM; d++) {
+        const ymd = fmtYMD(new Date(calYear, calMonth, d));
+        const pDay = mapDate[ymd];
+        const cell = document.createElement("div");
+        cell.className = "cal-cell-clean";
+        if (pDay) {
+            if (appState.completedDays[pDay.id]) cell.classList.add("done");
+            else if (pDay.dayNum === curDay.dayNum) cell.classList.add("current");
+            cell.innerHTML = `<span>${d}</span><span style="font-size:0.55rem;opacity:0.75;">D${pDay.dayNum}</span>`;
+            cell.onclick = () => {
+                openWeeks[pDay.week] = true;
+                renderSchedulePane();
+                const el = document.getElementById(`sched_day_${pDay.dayNum}`);
+                if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+            };
+        } else {
+            cell.innerHTML = `<span style="opacity:0.35;">${d}</span>`;
+        }
+        grid.appendChild(cell);
+    }
+
+    const wCont = document.getElementById("weeks-clean-container");
+    wCont.innerHTML = "";
+    if (Object.keys(openWeeks).length === 0) openWeeks[curDay.week] = true;
+
+    weeklyBlueprint.forEach(wb => {
+        const wDays = allPlanDays.filter(d => d.week === wb.week);
+        const doneCount = wDays.filter(d => appState.completedDays[d.id]).length;
+        const isOpen = !!openWeeks[wb.week];
+
+        const acc = document.createElement("div");
+        acc.className = `week-accordion ${isOpen ? 'open' : ''}`;
+
+        const rows = wDays.map(d => {
+            const isD = !!appState.completedDays[d.id];
+            return `
+                <div class="day-row-clean" id="sched_day_${d.dayNum}" onclick="toggleDayDone('${d.id}')">
+                    <input type="checkbox" ${isD ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--green);cursor:pointer;">
+                    <div style="flex:1;">
+                        <div style="font-size:0.86rem;font-weight:700;${isD ? 'text-decoration:line-through;color:var(--text-muted);' : ''}">
+                            اليوم ${d.dayNum}: ${d.reading}
+                        </div>
+                        <div style="font-size:0.76rem;color:var(--text-muted);">🧩 ${d.problemTask}</div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        acc.innerHTML = `
+            <div class="week-acc-head" onclick="toggleWeek(${wb.week})">
+                <span>الأسبوع ${wb.week}: ${wb.book}</span>
+                <span style="font-size:0.78rem;color:var(--blue);">${doneCount}/7 مكتمل ▾</span>
+            </div>
+            <div class="week-acc-body">${rows}</div>
+        `;
+        wCont.appendChild(acc);
+    });
+}
+
+function toggleWeek(w) {
+    openWeeks[w] = !openWeeks[w];
+    renderSchedulePane();
+}
+
+function toggleDayDone(dayId) {
+    appState.completedDays[dayId] = !appState.completedDays[dayId];
+    saveState();
+    renderAll();
+}
+
+function setStartDate(val) {
+    if (!val) return;
+    appState.startDate = val;
+    const p = val.split("-").map(Number);
+    calYear = p[0];
+    calMonth = p[1] - 1;
+    saveState();
+    renderAll();
+}
+
+function moveCalMonth(delta) {
+    calMonth += delta;
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    else if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderSchedulePane();
+}
+
+function renderLeetcodePane() {
+    const box = document.getElementById("leetcode-list-container");
+    box.innerHTML = `<h3 style="font-size:1.05rem;font-weight:800;margin-bottom:0.75rem;">🏆 محطات التمارين و أنماط LeetCode المربوطة بالكتب</h3>` +
+        psPatterns.map(p => {
+            const isD = appState.patternStatus[p.id] === "mastered";
+            return `
+                <div class="day-row-clean" onclick="togglePattern('${p.id}')">
+                    <input type="checkbox" ${isD ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--green);">
+                    <div style="flex:1;">
+                        <div style="font-size:0.88rem;font-weight:700;${isD ? 'text-decoration:line-through;color:var(--text-muted);' : ''}">${p.title}</div>
+                        <div style="font-size:0.76rem;color:var(--text-muted);">📘 ${p.bookRef} • ${p.count}</div>
+                    </div>
+                    <a href="${encodeURI(p.url)}" target="_blank" class="btn-action btn-subtle" style="padding:0.3rem 0.7rem;font-size:0.75rem;" onclick="event.stopPropagation()">فتح ↗</a>
+                </div>
+            `;
+        }).join("");
+}
+
+function togglePattern(id) {
+    appState.patternStatus[id] = appState.patternStatus[id] === "mastered" ? "" : "mastered";
+    saveState();
+    renderLeetcodePane();
+}
+
+function switchPane(name, btn) {
+    document.querySelectorAll(".tab-pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
+    document.getElementById(`pane-${name}`).classList.add("active");
+}
+
+function toggleDark() {
+    appState.theme = appState.theme === "dark" ? "light" : "dark";
+    applyDark();
+    saveState();
+}
+
+function applyDark() {
+    if (appState.theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
+}
+
+function exportBackup() {
+    const s = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+    const a = document.createElement("a");
+    a.href = s;
+    a.download = "my_cs_library_backup.json";
+    a.click();
+}
+
+function renderAll() {
+    renderLibraryView();
+    renderSchedulePane();
+    renderLeetcodePane();
+}
+
+loadState();
+const sp = appState.startDate.split("-").map(Number);
+calYear = sp[0];
+calMonth = sp[1] - 1;
+applyDark();
+renderAll();
+</script>
+</body>
+</html>

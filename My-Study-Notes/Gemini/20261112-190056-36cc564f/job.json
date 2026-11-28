@@ -1,0 +1,11 @@
+{
+  "id": "20261112-190056-36cc564f",
+  "book_id": "book_lafore",
+  "chapter_index": 1,
+  "start": 101,
+  "end": 156,
+  "state": "error",
+  "count": 0,
+  "total": 0,
+  "message": "Google رفض الطلب (HTTP 503). راجع الموديل أو الرصيد؛ لم نكرر الطلب تلقائيًا."
+}

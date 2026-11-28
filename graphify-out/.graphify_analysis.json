@@ -1,0 +1,84 @@
+{
+  "communities": {
+    "0": [
+      "agents_skills_chapter_notebook_maker_scripts_build_approved_example",
+      "agents_skills_chapter_notebook_maker_scripts_build_approved_example_main",
+      "agents_skills_chapter_notebook_maker_scripts_build_approved_example_rationale_2",
+      "argparse",
+      "pil",
+      "reportlab_lib_colors",
+      "reportlab_lib_pagesizes",
+      "reportlab_pdfgen",
+      "shutil"
+    ],
+    "1": [
+      "agents_skills_chapter_notebook_maker_scripts_render_pdf",
+      "agents_skills_chapter_notebook_maker_scripts_render_pdf_rationale_2",
+      "agents_skills_chapter_notebook_maker_scripts_render_pdf_render_html_to_pdf",
+      "os",
+      "pathlib",
+      "subprocess"
+    ],
+    "2": [
+      "agents_skills_chapter_notebook_maker_scripts_extract_chapter",
+      "agents_skills_chapter_notebook_maker_scripts_extract_chapter_main",
+      "agents_skills_chapter_notebook_maker_scripts_extract_chapter_rationale_2",
+      "pypdf",
+      "sys"
+    ]
+  },
+  "cohesion": {
+    "0": 0.2777777777777778,
+    "1": 0.4,
+    "2": 0.5
+  },
+  "gods": [
+    {
+      "id": "agents_skills_chapter_notebook_maker_scripts_build_approved_example_main",
+      "label": "main()",
+      "degree": 3
+    },
+    {
+      "id": "agents_skills_chapter_notebook_maker_scripts_extract_chapter_main",
+      "label": "main()",
+      "degree": 3
+    },
+    {
+      "id": "agents_skills_chapter_notebook_maker_scripts_render_pdf_render_html_to_pdf",
+      "label": "render_html_to_pdf()",
+      "degree": 2
+    },
+    {
+      "id": "agents_skills_chapter_notebook_maker_scripts_build_approved_example_rationale_2",
+      "label": "Build the approved one-page design example. Requires Pillow and reportlab.",
+      "degree": 1
+    },
+    {
+      "id": "agents_skills_chapter_notebook_maker_scripts_extract_chapter_rationale_2",
+      "label": "Extract text, headings, code snippets, and exercises from a specific PDF\u2026",
+      "degree": 1
+    },
+    {
+      "id": "agents_skills_chapter_notebook_maker_scripts_render_pdf_rationale_2",
+      "label": "Render a student notebook HTML file into a high-resolution, print-ready A4 PDF\u2026",
+      "degree": 1
+    }
+  ],
+  "surprises": [
+    {
+      "source": "main()",
+      "target": "argparse",
+      "source_files": [
+        ".agents/skills/chapter-notebook-maker/scripts/extract_chapter.py",
+        ""
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 2 \u2192 community 0"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

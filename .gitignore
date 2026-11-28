@@ -1,3 +1,7 @@
 # Generated study volumes contain pages from copyrighted books — keep local only
 Study-Volumes/
 tools/study-pdf/**/__pycache__/
+tracker-data/
+app/node_modules/
+app/dist/
+My-Study-Notes/Exports/

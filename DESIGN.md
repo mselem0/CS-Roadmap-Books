@@ -1,0 +1,2 @@
+# Study workspace
+Operate mode. Arabic RTL, warm paper canvas (#f6f5f2), white working surfaces, deep ink (#202a29), forest green (#215849), muted ink (#596663), restrained orange for attention. Preserve library access in the archive. A right navigation rail and broad reading workspace on desktop; wrapping navigation on mobile. System Arabic fallback with locally available typography, no network font dependency. Clear headings, semantic native controls, visible focus and reduced motion. Progress is labeled by its evidence, never inferred from reading time.

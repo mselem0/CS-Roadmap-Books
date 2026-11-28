@@ -1,0 +1,90 @@
+- generic [active] [ref=f14e1]:
+  - link "انتقل للمحتوى" [ref=f14e2] [cursor=pointer]:
+    - /url: "#main"
+  - complementary [ref=f14e3]:
+    - link "مكتبتي الهندسية" [ref=f14e4] [cursor=pointer]:
+      - /url: "#today"
+    - navigation "التنقل الرئيسي" [ref=f14e5]:
+      - button "المكتبة وخطتي" [ref=f14e6] [cursor=pointer]
+      - button "جدول المذاكرة" [ref=f14e7] [cursor=pointer]
+      - button "LeetCode" [ref=f14e8] [cursor=pointer]
+      - button "المصادر" [ref=f14e9] [cursor=pointer]
+      - button "تقدمي" [ref=f14e10] [cursor=pointer]
+  - main [ref=f14e11]:
+    - generic [ref=f14e13]:
+      - button "تبديل المظهر" [ref=f14e14] [cursor=pointer]: فاتح / داكن
+      - button "تصدير التقدم" [ref=f14e15] [cursor=pointer]
+    - generic [ref=f14e16]:
+      - generic [ref=f14e17]:
+        - img "مرجع المرحلة الحالية" [ref=f14e19]
+        - generic [ref=f14e20]:
+          - paragraph [ref=f14e21]: تدرس حاليًا · أساسيات البرمجة وC++
+          - heading "تهيئة بيئة العمل" [level=1] [ref=f14e22]
+          - paragraph [ref=f14e23]: ثبّت مترجمًا وبيئة تحرير؛ تعرّف دورة الترجمة والربط ورسائل الأخطاء.
+          - generic [ref=f14e24]: "التطبيق: أنشئ مستودع Git، واكتب وشغّل برامجًا صغيرة من الطرفية.المطلوب تسليمه: مستودع مرتب يحوي برنامج ترحيب وتعليمات تشغيل."
+          - generic [ref=f14e25]:
+            - link "LearnCpp.com ↗" [ref=f14e26] [cursor=pointer]:
+              - /url: https://www.learncpp.com/
+            - link "Pro Git Book ↗" [ref=f14e27] [cursor=pointer]:
+              - /url: https://git-scm.com/book/en/v2
+          - generic [ref=f14e28]:
+            - button "أنجزت التطبيق ✓" [ref=f14e29] [cursor=pointer]
+            - button "تفاصيل المرحلة" [ref=f14e30] [cursor=pointer]
+            - button "سجّل وقت المذاكرة" [ref=f14e31] [cursor=pointer]
+      - generic [ref=f14e32]:
+        - generic [ref=f14e33]:
+          - strong [ref=f14e34]: 0 / 62
+          - generic [ref=f14e35]: وحدات مطبّقة
+        - generic [ref=f14e36]:
+          - strong [ref=f14e37]: 0 / 8
+          - generic [ref=f14e38]: مراحل اجتزتها
+        - generic [ref=f14e39]:
+          - strong [ref=f14e40]: "0"
+          - generic [ref=f14e41]: مسائل حُلّت مستقلًا
+        - generic [ref=f14e42]:
+          - strong [ref=f14e43]: "0"
+          - generic [ref=f14e44]: ساعات فعلية مسجّلة
+      - generic [ref=f14e45]:
+        - heading "مراحل خطتك" [level=2] [ref=f14e46]
+        - generic [ref=f14e47]: ٨ مراحل · ١٢٠٠ ساعة · حسب إيقاعك
+      - generic [ref=f14e48]:
+        - button "المرحلة 1 · تدرس حاليًا أساسيات البرمجة وC++ 160 ساعة · 0 من 10 وحدات" [ref=f14e49] [cursor=pointer]:
+          - generic [ref=f14e51]: المرحلة 1 · تدرس حاليًا
+          - heading "أساسيات البرمجة وC++" [level=3] [ref=f14e52]
+          - paragraph [ref=f14e53]: 160 ساعة · 0 من 10 وحدات
+        - button "المرحلة 2 هياكل البيانات والخوارزميات الأساسية 180 ساعة · 0 من 9 وحدات" [ref=f14e55] [cursor=pointer]:
+          - generic [ref=f14e57]: المرحلة 2
+          - heading "هياكل البيانات والخوارزميات الأساسية" [level=3] [ref=f14e58]
+          - paragraph [ref=f14e59]: 180 ساعة · 0 من 9 وحدات
+        - button "المرحلة 3 الخوارزميات وحل المسائل 160 ساعة · 0 من 8 وحدات" [ref=f14e61] [cursor=pointer]:
+          - generic [ref=f14e63]: المرحلة 3
+          - heading "الخوارزميات وحل المسائل" [level=3] [ref=f14e64]
+          - paragraph [ref=f14e65]: 160 ساعة · 0 من 8 وحدات
+        - button "المرحلة 4 أنظمة التشغيل والشبكات وقواعد البيانات 160 ساعة · 0 من 8 وحدات" [ref=f14e67] [cursor=pointer]:
+          - generic [ref=f14e69]: المرحلة 4
+          - heading "أنظمة التشغيل والشبكات وقواعد البيانات" [level=3] [ref=f14e70]
+          - paragraph [ref=f14e71]: 160 ساعة · 0 من 8 وحدات
+        - button "المرحلة 5 Python وتطوير واجهات خلفية 140 ساعة · 0 من 7 وحدات" [ref=f14e73] [cursor=pointer]:
+          - generic [ref=f14e75]: المرحلة 5
+          - heading "Python وتطوير واجهات خلفية" [level=3] [ref=f14e76]
+          - paragraph [ref=f14e77]: 140 ساعة · 0 من 7 وحدات
+        - button "المرحلة 6 مشروع إنتاجي متكامل 200 ساعة · 0 من 10 وحدات" [ref=f14e79] [cursor=pointer]:
+          - generic [ref=f14e81]: المرحلة 6
+          - heading "مشروع إنتاجي متكامل" [level=3] [ref=f14e82]
+          - paragraph [ref=f14e83]: 200 ساعة · 0 من 10 وحدات
+        - button "المرحلة 7 تصميم البرمجيات والأنماط 100 ساعة · 0 من 5 وحدات" [ref=f14e85] [cursor=pointer]:
+          - generic [ref=f14e87]: المرحلة 7
+          - heading "تصميم البرمجيات والأنماط" [level=3] [ref=f14e88]
+          - paragraph [ref=f14e89]: 100 ساعة · 0 من 5 وحدات
+        - button "المرحلة 8 الاستعداد للمقابلات والمسار المهني 100 ساعة · 0 من 5 وحدات" [ref=f14e91] [cursor=pointer]:
+          - generic [ref=f14e93]: المرحلة 8
+          - heading "الاستعداد للمقابلات والمسار المهني" [level=3] [ref=f14e94]
+          - paragraph [ref=f14e95]: 100 ساعة · 0 من 5 وحدات
+      - generic [ref=f14e97]:
+        - generic [ref=f14e98]: لا توجد مسائل مستحقة للمراجعة الآن
+        - button "دفتر المسائل" [ref=f14e99] [cursor=pointer]
+        - link "المكتبة القديمة ↗" [ref=f14e100] [cursor=pointer]:
+          - /url: مكتبتي_تراكينج_الكتب_القديمة.html
+      - group [ref=f14e101]:
+        - generic "إزاي أمشي على الخطة؟" [ref=f14e102] [cursor=pointer]
+    - generic [ref=f14e103]: محفوظ على هذا المتصفح فقط. صدّر نسخة احتياطية بانتظام؛ استخدم نفس عنوان الصفحة للعودة إلى بياناتك.

@@ -1,0 +1,50 @@
+- main [ref=e2]:
+  - link "← المكتبة" [ref=e3] [cursor=pointer]:
+    - /url: مكتبتي_تراكينج_الكتب.html
+  - generic [ref=e4]:
+    - text: كشكولك، بنفس مرجع التصميم
+    - heading "نفهم الفصل، ونكتبه بإيد طالب شاطر." [level=1] [ref=e5]
+    - paragraph [ref=e6]: Gemini بيقرأ صفحات الفصل وبيستخدم تصميمك المعتمد كمرجع. نبدأ بصفحة معاينة، وبعد مراجعتها نكمل الباقي.
+  - region [ref=e7]:
+    - heading "مصدر النوتس" [level=2] [ref=e8]
+    - generic [ref=e9]:
+      - generic [ref=e10]:
+        - text: الكتاب
+        - combobox "الكتاب" [ref=e11]:
+          - option "Object-Oriented Programming in C++ (4th Ed)" [selected]
+          - option "Modern C++ Tutorial (C++11/14/17/20)"
+          - option "C++ How to Program (10th Ed — STL Chapters)"
+          - option "Data Structures & Algorithm Analysis in C++ (4th Ed)"
+          - option "Competitive Programmer's Handbook (C++)"
+          - option "Cracking the Coding Interview (6th Ed)"
+          - 'option "Algorithms in C++, Part 5: Graph Algorithms"'
+          - option "Head First Design Patterns (Visual Edition)"
+          - option "Learning SQL (2nd Edition)"
+          - 'option "Clean Code: Agile Software Craftsmanship"'
+          - option "Code Complete (2nd Ed — Selected Chapters)"
+          - 'option "System Design Interview: An Insider''s Guide"'
+      - generic [ref=e12]:
+        - text: الفصل
+        - combobox "الفصل" [ref=e13]:
+          - 'option "Ch 2: C++ Programming Basics + Exercises" [selected]'
+          - 'option "Ch 3: Loops and Decisions + Exercises"'
+          - 'option "Ch 4: Structures & Enumerations + Exercises"'
+          - 'option "Ch 5: Functions & Reference Arguments + Exercises"'
+          - 'option "Ch 6: Objects and Classes + Exercises"'
+          - 'option "Ch 7: Arrays and Strings + Exercises"'
+          - 'option "Ch 8: Operator Overloading + Exercises"'
+          - 'option "Ch 9: Inheritance + Exercises"'
+          - 'option "Ch 10: Pointers & Dynamic Memory + Exercises"'
+          - 'option "Ch 11: Virtual Functions & Polymorphism + Exercises"'
+          - 'option "Ch 14: Templates and Exceptions + Exercises"'
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - text: بداية صفحات ملف PDF
+          - spinbutton "بداية صفحات ملف PDF" [ref=e16]
+        - generic [ref=e17]:
+          - text: نهاية صفحات ملف PDF
+          - spinbutton "نهاية صفحات ملف PDF" [ref=e18]
+      - paragraph [ref=e19]: بحدد نطاق الفصل من فهرس PDF…
+      - paragraph [ref=e20]: الطلب يرسل نص الصفحات المختارة وصورة مرجع التصميم إلى Google باستخدام مفتاح WhatsFolder. كل صفحة صورة لها تكلفة حسب حسابك. جودة النتيجة محتاجة مراجعتك.
+      - button "ولّد أول صفحة للمعاينة" [disabled] [ref=e21]
+  - generic [ref=e22]: المفتاح محفوظ محليًا ومش بيتبعت للمتصفح. النوتس بتتحفظ داخل My-Study-Notes/Gemini.

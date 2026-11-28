@@ -1,0 +1,99 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]: My CS Library
+    - generic [ref=e5]:
+      - button "📚 المكتبة" [ref=e6] [cursor=pointer]
+      - button "📅 ورد اليوم والتقويم" [ref=e7] [cursor=pointer]
+      - button "🏆 LeetCode" [ref=e8] [cursor=pointer]
+    - generic [ref=e9]:
+      - generic [ref=e10]: 🔥 0 Days
+      - button "" [ref=e11] [cursor=pointer]
+      - button "" [ref=e13] [cursor=pointer]
+  - main [ref=e15]:
+    - generic [ref=e16]:
+      - img "OOP in C++" [ref=e18] [cursor=pointer]
+      - generic [ref=e19]:
+        - generic [ref=e20]: Currently Reading • تقرأ حالياً (Step 1 of 12)
+        - generic [ref=e22]: OOP in C++ — Robert Lafore
+        - generic [ref=e23]: Chapter 1 of 11 • 0% Completed (اليوم 1 من 168)
+        - generic [ref=e25]:
+          - text: "📖 اليوم 1: Lafore Ch 2: C++ Programming Basics (Variables, I/O, Operators, Type Conversion)"
+          - generic [ref=e26]: "🧩 التطبيق: حل أسئلة المراجعة + التمارين 1 إلى 8 في نهاية الفصل الثاني من كتاب Lafore"
+        - generic [ref=e27]:
+          - link " Open PDF" [ref=e28] [cursor=pointer]:
+            - /url: 1-C++/2-ObjectOrientedProgramminginC4thEdition.pdf
+            - generic [ref=e29]: 
+            - text: Open PDF
+          - link "📓 كشكول نوتس الفصل 2 (PDF)" [ref=e30] [cursor=pointer]:
+            - /url: My-Study-Notes/Lafore_Ch2_Notes.pdf
+          - button "Mark Today Done ✓" [ref=e31] [cursor=pointer]
+          - button "فصول الكتاب (11)" [ref=e32] [cursor=pointer]
+    - generic [ref=e33]:
+      - generic [ref=e34] [cursor=pointer]:
+        - img "OOP in C++" [ref=e36]
+        - generic [ref=e37]: Step 1 • In Progress
+        - generic [ref=e38]: OOP in C++
+        - generic [ref=e39]: Robert Lafore
+      - generic [ref=e41] [cursor=pointer]:
+        - generic [ref=e43]:
+          - generic [ref=e44]: C++11 / 14 / 17 / 20
+          - generic [ref=e45]:
+            - generic [ref=e46]: Modern
+            - generic [ref=e47]: C++20
+          - generic [ref=e48]: Changkun Ou
+        - generic [ref=e49]: Step 2
+        - generic [ref=e50]: Modern C++20
+        - generic [ref=e51]: Changkun Ou
+      - generic [ref=e53] [cursor=pointer]:
+        - img "C++ STL Mastery" [ref=e55]
+        - generic [ref=e56]: Step 3
+        - generic [ref=e57]: C++ STL Mastery
+        - generic [ref=e58]: Paul & Harvey Deitel
+      - generic [ref=e60] [cursor=pointer]:
+        - img "Data Structures in C++" [ref=e62]
+        - generic [ref=e63]: Step 4
+        - generic [ref=e64]: Data Structures in C++
+        - generic [ref=e65]: Mark Allen Weiss
+      - generic [ref=e67] [cursor=pointer]:
+        - generic [ref=e69]:
+          - generic [ref=e70]: CSES FINLAND
+          - generic [ref=e71]: Competitive Programmer's Handbook
+          - generic [ref=e73]: Antti Laaksonen
+        - generic [ref=e74]: Step 5
+        - generic [ref=e75]: Competitive Programmer's Handbook
+        - generic [ref=e76]: Antti Laaksonen
+      - generic [ref=e78] [cursor=pointer]:
+        - img "Cracking the Coding Interview" [ref=e80]
+        - generic [ref=e81]: Step 6
+        - generic [ref=e82]: Cracking the Coding Interview
+        - generic [ref=e83]: Gayle Laakmann McDowell
+      - generic [ref=e85] [cursor=pointer]:
+        - img "Graph Algorithms in C++" [ref=e87]
+        - generic [ref=e88]: Step 7
+        - generic [ref=e89]: Graph Algorithms in C++
+        - generic [ref=e90]: Robert Sedgewick
+      - generic [ref=e92] [cursor=pointer]:
+        - img "Head First Design Patterns" [ref=e94]
+        - generic [ref=e95]: Step 8
+        - generic [ref=e96]: Head First Design Patterns
+        - generic [ref=e97]: Eric Freeman & Elisabeth Robson
+      - generic [ref=e99] [cursor=pointer]:
+        - img "Learning SQL" [ref=e101]
+        - generic [ref=e102]: Step 9
+        - generic [ref=e103]: Learning SQL
+        - generic [ref=e104]: Alan Beaulieu
+      - generic [ref=e106] [cursor=pointer]:
+        - img "Clean Code" [ref=e108]
+        - generic [ref=e109]: Step 10
+        - generic [ref=e110]: Clean Code
+        - generic [ref=e111]: Robert C. Martin (Uncle Bob)
+      - generic [ref=e113] [cursor=pointer]:
+        - img "Code Complete 2" [ref=e115]
+        - generic [ref=e116]: Step 11
+        - generic [ref=e117]: Code Complete 2
+        - generic [ref=e118]: Steve McConnell
+      - generic [ref=e120] [cursor=pointer]:
+        - img "System Design Interview" [ref=e122]
+        - generic [ref=e123]: Step 12
+        - generic [ref=e124]: System Design Interview
+        - generic [ref=e125]: Alex Xu

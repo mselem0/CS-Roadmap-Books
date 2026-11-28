@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>كشكول النوتس — Gemini</title>
+  <link rel="stylesheet" href="notebook-generator.css">
+  <script src="notebook-generator.js" defer></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="مكتبتي_تراكينج_الكتب.html">← المكتبة</a>
+    <header><span class="eyebrow">كشكولك، بنفس مرجع التصميم</span>
+      <h1>نفهم الفصل، ونكتبه بإيد طالب شاطر.</h1>
+      <p>Gemini بيقرأ صفحات الفصل وبيستخدم تصميمك المعتمد كمرجع. نبدأ بصفحة معاينة، وبعد مراجعتها نكمل الباقي.</p>
+    </header>
+    <section class="panel" aria-labelledby="source-title">
+      <h2 id="source-title">مصدر النوتس</h2>
+      <form id="source-form">
+        <label>الكتاب<select id="book" required></select></label>
+        <label>الفصل<select id="chapter" required></select></label>
+        <div class="range"><label>بداية صفحات ملف PDF<input id="start" type="number" min="1" required></label>
+        <label>نهاية صفحات ملف PDF<input id="end" type="number" min="1" required></label></div>
+        <p id="range-help" class="muted">بحدد نطاق الفصل…</p>
+        <p class="muted">الطلب يرسل نص الصفحات المختارة وصورة مرجع التصميم إلى Google باستخدام مفتاح WhatsFolder. كل صفحة صورة لها تكلفة حسب حسابك. جودة النتيجة محتاجة مراجعتك.</p>
+        <button id="generate" class="primary" disabled>ولّد أول صفحة للمعاينة</button>
+      </form>
+    </section>
+    <section id="result" class="panel" hidden aria-labelledby="result-title">
+      <h2 id="result-title">النوتس بتتجهز</h2>
+      <p id="status" role="status" aria-live="polite"></p>
+      <progress id="progress" aria-label="الصفحات المكتملة"></progress>
+      <div id="links" class="actions" hidden>
+        <a id="pdf" target="_blank" rel="noopener">فتح PDF</a>
+        <a id="html" target="_blank" rel="noopener">النوتس والنص القابل للنسخ</a>
+      </div>
+      <img id="preview" alt="معاينة أول صفحة مولدة بمرجع التصميم المعتمد" hidden>
+      <button id="continue" class="primary" hidden>اعتمد التصميم وكمّل الفصل</button>
+      <p id="quality" class="muted" hidden>راجع العربي، ورموز الكود، واتجاه الأسهم. الاستكمال يستخدم نفس المرجع؛ التطابق بين الصفحات مش مضمون. الـPDF صور، والنص القابل للنسخ في HTML.</p>
+    </section>
+    <p id="error" role="alert" hidden></p>
+    <footer>المفتاح محفوظ محليًا ومش بيتبعت للمتصفح. النوتس بتتحفظ داخل My-Study-Notes/Gemini.</footer>
+  </main>
+</body>
+</html>

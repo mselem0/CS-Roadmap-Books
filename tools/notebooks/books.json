@@ -1,0 +1,165 @@
+[
+  {
+    "id": "book_lafore",
+    "title": "Object-Oriented Programming in C++ (4th Ed)",
+    "path": "1-C++/2-ObjectOrientedProgramminginC4thEdition.pdf",
+    "chapters": [
+      "Ch 2: C++ Programming Basics + Exercises",
+      "Ch 3: Loops and Decisions + Exercises",
+      "Ch 4: Structures & Enumerations + Exercises",
+      "Ch 5: Functions & Reference Arguments + Exercises",
+      "Ch 6: Objects and Classes + Exercises",
+      "Ch 7: Arrays and Strings + Exercises",
+      "Ch 8: Operator Overloading + Exercises",
+      "Ch 9: Inheritance + Exercises",
+      "Ch 10: Pointers & Dynamic Memory + Exercises",
+      "Ch 11: Virtual Functions & Polymorphism + Exercises",
+      "Ch 14: Templates and Exceptions + Exercises"
+    ]
+  },
+  {
+    "id": "book_modern_cpp",
+    "title": "Modern C++ Tutorial (C++11/14/17/20)",
+    "path": "1-C++/Modern_CPP_Tutorial_C++11_14_17_20.pdf",
+    "chapters": [
+      "Ch 1: Towards Modern C++",
+      "Ch 2: Usability Enhancements (auto, constexpr, Templates)",
+      "Ch 3: Runtime Enhancements (Lambdas, rvalue, std::move)",
+      "Ch 4: Modern Containers (array, unordered_map, tuple)",
+      "Ch 5: Smart Pointers (unique_ptr, shared_ptr, weak_ptr)",
+      "Ch 7: Parallelism and Concurrency"
+    ]
+  },
+  {
+    "id": "book_deitel",
+    "title": "C++ How to Program (10th Ed — STL Chapters)",
+    "path": "1-C++/Paul Deitel, Harvey Deitel - C++ How to Program-Deitel (2017).pdf",
+    "chapters": [
+      "Ch 15: STL Sequence Containers (vector, list, deque)",
+      "Ch 15: STL Associative Containers (set, map, unordered_map)",
+      "Ch 15: STL Container Adapters (stack, queue, priority_queue)",
+      "Ch 16: Standard Library Algorithms (sort, binary_search, lower_bound)"
+    ]
+  },
+  {
+    "id": "book_weiss",
+    "title": "Data Structures & Algorithm Analysis in C++ (4th Ed)",
+    "path": "2-Data Structure/1-DataStructures.pdf",
+    "chapters": [
+      "Ch 2: Algorithm Analysis (Big-O)",
+      "Ch 3: Lists, Stacks, and Queues",
+      "Ch 4: Trees (Binary Trees, BST, AVL, B-Trees)",
+      "Ch 5: Hashing (Separate Chaining, Probing, Cuckoo)",
+      "Ch 6: Priority Queues (Binary Heaps)",
+      "Ch 7: Sorting Algorithms",
+      "Ch 8: The Disjoint Sets Class (Union-Find)",
+      "Ch 10: Algorithm Design Techniques"
+    ]
+  },
+  {
+    "id": "book_laaksonen",
+    "title": "Competitive Programmer's Handbook (C++)",
+    "path": "3-Algorithms/Competitive_Programmers_Handbook_Antti_Laaksonen.pdf",
+    "chapters": [
+      "Ch 1–3: Sorting & Binary Search on the Answer",
+      "Ch 5: Complete Search, Backtracking & Meet in the Middle",
+      "Ch 6: Greedy Algorithms",
+      "Ch 7: Dynamic Programming (Knapsack, LIS, Grid Paths, Edit Distance)",
+      "Ch 8: Amortized Analysis (Two Pointers, Sliding Window, Monotonic Stack)",
+      "Ch 9: Range Queries (Prefix Sums, Fenwick Tree, Segment Tree)",
+      "Ch 10: Bit Manipulation & Bitmask DP",
+      "Ch 11–16: Graph Algorithms in Competitive Programming"
+    ]
+  },
+  {
+    "id": "book_ctci",
+    "title": "Cracking the Coding Interview (6th Ed)",
+    "path": "3-Algorithms/Cracking_the_Coding_Interview_6th_Edition.pdf",
+    "chapters": [
+      "Ch 1: Arrays and Strings Problems",
+      "Ch 2: Linked Lists Problems",
+      "Ch 3: Stacks and Queues Problems",
+      "Ch 4: Trees and Graphs Problems",
+      "Ch 8: Recursion and Dynamic Programming Problems",
+      "Ch 10: Sorting and Searching Problems"
+    ]
+  },
+  {
+    "id": "book_sedgewick_5",
+    "title": "Algorithms in C++, Part 5: Graph Algorithms",
+    "path": "3-Algorithms/2-Noor-Book.com  algorithms in c part 5 graph algorithms.pdf",
+    "chapters": [
+      "Ch 17: Graph Properties, Types & Representations",
+      "Ch 18: Graph Search (DFS & BFS)",
+      "Ch 19: Digraphs and DAGs (Topological Sort & SCC)",
+      "Ch 20: Minimum Spanning Trees (Prim & Kruskal)",
+      "Ch 21: Shortest Paths (Dijkstra, Bellman-Ford, Floyd-Warshall)"
+    ]
+  },
+  {
+    "id": "book_headfirst_dp",
+    "title": "Head First Design Patterns (Visual Edition)",
+    "path": "4-Design Pattern/Head_First_Design_Patterns.pdf",
+    "chapters": [
+      "Ch 1: Strategy Pattern",
+      "Ch 2: Observer Pattern",
+      "Ch 3: Decorator Pattern",
+      "Ch 4: Factory Method & Abstract Factory",
+      "Ch 5: Singleton Pattern",
+      "Ch 6: Command Pattern",
+      "Ch 7: Adapter and Facade Patterns",
+      "Ch 8: Template Method Pattern",
+      "Ch 9: Iterator and Composite Patterns",
+      "Ch 10–11: State & Proxy Patterns",
+      "Ch 12: Compound Patterns (MVC)"
+    ]
+  },
+  {
+    "id": "book_sql",
+    "title": "Learning SQL (2nd Edition)",
+    "path": "mysql/Alan_Beaulieu-Learning_SQL-EN.pdf",
+    "chapters": [
+      "Ch 1–3: Relational Model, Creating Tables & Query Primer",
+      "Ch 4–5: Filtering & Inner Joins",
+      "Ch 6–8: Sets, Manipulation & Grouping/Aggregates",
+      "Ch 9–11: Subqueries, Outer Joins & CASE Logic",
+      "Ch 12–13: Transactions (ACID) & B-Tree Indexes"
+    ]
+  },
+  {
+    "id": "book_cleancode",
+    "title": "Clean Code: Agile Software Craftsmanship",
+    "path": "Extra/Clean.Code.A.Handbook.of.Agile.Software.Craftsmanship.pdf",
+    "chapters": [
+      "Ch 1–3: Clean Code, Meaningful Names & Small Functions",
+      "Ch 4–6: Comments, Formatting & Objects vs Data Structures",
+      "Ch 7–9: Error Handling, Boundaries & Clean Unit Tests",
+      "Ch 10–11: Classes (Cohesion) & Systems",
+      "Ch 17: Code Smells and Heuristics"
+    ]
+  },
+  {
+    "id": "book_codecomplete",
+    "title": "Code Complete (2nd Ed — Selected Chapters)",
+    "path": "Extra/Code Complete 2nd.pdf",
+    "chapters": [
+      "Writing Secure Code Ch 5: Buffer Overruns in C++",
+      "Code Complete Ch 8: Defensive Programming",
+      "Code Complete Ch 18: Table-Driven Methods",
+      "Code Complete Ch 23–24: Scientific Debugging & Refactoring",
+      "Legacy Code Ch 1–4: The Seam Model"
+    ]
+  },
+  {
+    "id": "book_sysdesign",
+    "title": "System Design Interview: An Insider's Guide",
+    "path": "Extra/System_Design_Interview_Alex_Xu.pdf",
+    "chapters": [
+      "Ch 1–3: Scaling from Zero to Millions & Estimation Framework",
+      "Ch 4–5: Rate Limiter & Consistent Hashing",
+      "Ch 6–8: Distributed Key-Value Store, Snowflake ID & URL Shortener",
+      "Ch 9–11: Web Crawler, Notification System & News Feed",
+      "Ch 12–15: Chat System, Autocomplete, YouTube & Google Drive"
+    ]
+  }
+]
