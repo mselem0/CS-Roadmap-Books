@@ -68,6 +68,8 @@ const ICONS = {
   eyeLine: <><path d="M3 9h18M3 15h18" /><rect x="3" y="9" width="18" height="6" rx="1" fill="currentColor" fill-opacity=".18" /></>,
   text: <><path d="M5 6V4h14v2" /><path d="M12 4v16" /><path d="M8 20h8" /></>,
   translate: <><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></>,
+  more: <><circle cx="5.5" cy="12" r="1.4" /><circle cx="12" cy="12" r="1.4" /><circle cx="18.5" cy="12" r="1.4" /></>,
+  target: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r=".8" /></>,
   copy: <><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></>,
   volume: <><path d="M11 5 6 9H2v6h4l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M19 5a10 10 0 0 1 0 14" /></>,
   move: <><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20" /></>,
@@ -96,7 +98,7 @@ export function play(kind = 'soft', mood = 'up', muted = false) {
   } catch { /* no audio */ }
 }
 
-/* ---------- toasts / floats / celebration (imperative, outside the tree) ---------- */
+/* ---------- toasts (XP and celebrations are small toasts) (imperative, outside the tree) ---------- */
 function host(id) { let el = document.getElementById(id); if (!el) { el = document.createElement('div'); el.id = id; document.body.appendChild(el); } return el; }
 let toasts = [];
 function drawToasts() { render(<div class="toasts" aria-live="polite">{toasts.map(t => <div class="toast" key={t.id}><span class="big">{t.glyph}</span><div><b>{t.title}</b>{t.sub && <small>{t.sub}</small>}</div></div>)}</div>, host('toasts-host')); }
@@ -105,19 +107,12 @@ export function toast(glyph, title, sub, ms = 3600) {
   toasts = [...toasts, t].slice(-3); drawToasts();
   setTimeout(() => { toasts = toasts.filter(x => x !== t); drawToasts(); }, ms);
 }
-export function floatXp(n, at) {
+/** Small, quiet feedback: a short toast instead of a floating number. */
+export function floatXp(n) {
   if (!n) return;
-  const el = document.createElement('div');
-  el.className = 'xp-float num';
-  el.textContent = (n > 0 ? '+' : '') + AR(n) + ' XP';
-  const r = at?.getBoundingClientRect?.();
-  el.style.left = (r ? r.left + r.width / 2 - 30 : window.innerWidth / 2 - 30) + 'px';
-  el.style.top = (r ? r.top - 8 : window.innerHeight - 160) + 'px';
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 1300);
+  toast('✨', (n > 0 ? '+' : '') + AR(n) + ' XP', undefined, 1800);
 }
-export function celebrate({ glyph, title, text, cta = 'تمام' }) {
-  const el = host('celebrate-host');
-  const close = () => render(null, el);
-  render(<div class="overlay" onClick={e => e.target === e.currentTarget && close()}><div class="card celebrate" role="dialog" aria-modal="true"><span class="glyph">{glyph}</span><h2 class="display">{title}</h2><p class="muted">{text}</p><button class="btn primary lg" onClick={close} autoFocus>{cta}</button></div></div>, el);
+/** Level-ups and big wins are a toast too, not a full-screen overlay. */
+export function celebrate({ glyph, title, text }) {
+  toast(glyph, title, text, 6000);
 }

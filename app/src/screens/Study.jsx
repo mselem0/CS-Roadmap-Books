@@ -95,7 +95,6 @@ function DoneToday({ prev, next, state }) {
         <div><b class="num">+{AR(xp)}</b><span>XP</span></div>
         <div><b class="num">{mins(s.minutes || 0)}</b><span>مذاكرة</span></div>
         <div><b class="num">{AR(solved)}</b><span>مسائل</span></div>
-        <div><b class="num">🔥 {AR(g.streak.current)}</b><span>ورا بعض</span></div>
       </div>
       <div class="card next-card"><p class="eyebrow">بكره · {fmtDate(sched(state).dates[next.day])}</p><h2><Bx t={next.title} /></h2><p class="faint">{KIND[next.kind]}</p></div>
       <p class="muted">اللي ذاكرته محتاج نوم عشان يثبت. اكتب سطرين في النوتس لو لسه في دماغك حاجة.</p>
@@ -139,7 +138,7 @@ export function Study() {
             {step.id === 'solve' && <SolveStep day={day} />}
             {step.id === 'recall' && <RecallStep day={day} />}
             {step.id === 'build' && <div class="build"><p class="lede">{(day.focus || []).join(' — ')}</p>{(day.project || []).map((t, i) => <Check key={i} day={day} id={'pj' + i}><Bx t={t} /></Check>)}</div>}
-            {step.id === 'video' && <div class="video-step"><div class="card"><p class="eyebrow">موضوع فيديو الأسبوع</p><h2><Bx t={day.video} /></h2><p class="faint">الشكل: ٣٠ ثانية المشكلة ← الشرح بالرسم ← live code ← ملخص في ٣ نقط. متصرفش أكتر من ساعة ونص.</p><button class="btn" onClick={() => setUi({ screen: 'mentor', mentorTab: 'video', week: day.week })}><Icon name="mentor" size={16} />اعمل outline مع المرشد</button></div><Check day={day} id="video">🎥 سجّلت فيديو الأسبوع</Check></div>}
+            {step.id === 'video' && <div class="video-step"><div class="card"><p class="eyebrow">موضوع فيديو الأسبوع</p><h2><Bx t={day.video} /></h2><p class="faint">الشكل: ٣٠ ثانية المشكلة ← الشرح بالرسم ← live code ← ملخص في ٣ نقط. متصرفش أكتر من ساعة ونص.</p><button class="btn" onClick={() => setUi({ panelOpen: true, floatOpen: true, panel: 'ai' })}><Icon name="mentor" size={16} />اعمل outline مع المرشد</button></div><Check day={day} id="video">🎥 سجّلت فيديو الأسبوع</Check></div>}
             <div class="step-foot">{list[list.indexOf(step) + 1] && <button class="btn ghost" onClick={() => setUi({ step: list[list.indexOf(step) + 1].id, viewDay: ui.viewDay })}>الخطوة الجاية ←</button>}</div>
           </div>}
         </section>

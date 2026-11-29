@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { DEFAULT_BLOCKS } from '../game/plan.js';
 import { today } from '../game/dates.js';
+import { blankPractice } from '../game/practice.js';
 
 const LOCAL_KEY = 'rehlti-v6-local';
 const OLD_LOCAL = ['study-tracker-v5-local'];
@@ -10,8 +11,8 @@ const OLD_V4 = 'study-tracker-v4';
 
 export const blank = () => ({
   version: 6,
-  settings: { start: null, blocks: { ...DEFAULT_BLOCKS }, theme: 'paper', sound: 'soft', muted: false, early: null, pdfMode: 'single', pdfZoom: 1, pdfFilter: 'none', u: 0 },
-  timer: null, days: {}, retry: {}, activity: {}, rewards: {}, annotations: {}, seen: { badges: {}, level: 1, u: 0 },
+  settings: { start: null, blocks: { ...DEFAULT_BLOCKS }, theme: 'light', sound: 'soft', muted: true, early: null, pdfMode: 'single', pdfZoom: 1, pdfFilter: 'none', u: 0 },
+  timer: null, days: {}, retry: {}, activity: {}, rewards: {}, annotations: {}, practice: blankPractice(), seen: { badges: {}, level: 1, u: 0 },
 });
 
 let state = blank(), rev = 0, online = false, dirty = false, saving = false, saveTimer = null;
@@ -27,9 +28,15 @@ export function upgrade(x) {
   const b = blank();
   const out = { ...b, ...x, version: 6 };
   out.settings = { ...b.settings, ...(x.settings || {}) };
-  if (x.settings && 'dark' in x.settings && !x.settings.theme) out.settings.theme = x.settings.dark ? 'night' : 'paper';
+  if (x.settings && 'dark' in x.settings && !x.settings.theme) out.settings.theme = x.settings.dark ? 'dark' : 'light';
+  // Themes are now just light/dark: the old night/ink become dark, everything else (paper, sepia, unknown) becomes light.
+  out.settings.theme = ['night', 'ink', 'dark'].includes(out.settings.theme) ? 'dark' : 'light';
+  // He chose light: once, force it (themeReset marks it done) so a later explicit dark choice sticks.
+  if (!out.settings.themeReset) { out.settings.theme = 'light'; out.settings.themeReset = 1; }
   out.seen = { ...b.seen, ...(x.seen || {}) };
   out.annotations = { ...(x.annotations || {}) };
+  out.practice = { ...blankPractice(), ...(x.practice || {}) };
+  for (const k of Object.keys(blankPractice())) out.practice[k] = { ...(out.practice[k] || {}) };
   for (const r of Object.values(out.retry || {})) r.attempts ||= [];
   return out;
 }
@@ -44,6 +51,11 @@ export function merge(remote, local) {
   for (const bag of ['days', 'retry', 'rewards', 'annotations']) {
     out[bag] ||= {};
     for (const k of new Set([...Object.keys(out[bag]), ...Object.keys(local[bag] || {})])) out[bag][k] = pick(out[bag][k], local[bag]?.[k]);
+  }
+  out.practice ||= blankPractice();
+  for (const bag of Object.keys(blankPractice())) {
+    out.practice[bag] ||= {};
+    for (const k of new Set([...Object.keys(out.practice[bag]), ...Object.keys(local.practice?.[bag] || {})])) out.practice[bag][k] = pick(out.practice[bag][k], local.practice?.[bag]?.[k]);
   }
   for (const k of new Set([...Object.keys(out.activity || {}), ...Object.keys(local.activity || {})])) out.activity[k] = Math.max(out.activity?.[k] || 0, local.activity?.[k] || 0);
   return out;

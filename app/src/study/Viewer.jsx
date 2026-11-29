@@ -59,6 +59,37 @@ const FILTERS = {
   night: { label: 'ليلي', title: 'عكس هادي للمذاكرة بالليل' },
 };
 
+
+// «⋯ عرض»: view-mode, filter, ruler, stylus, crop and fullscreen live here (same handlers as before).
+function ViewMenu({ children }) {
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState({ top: 0, left: 8 });
+  const btn = useRef(null), box = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); btn.current?.focus(); } };
+    const onDown = e => { if (!box.current?.contains(e.target) && !btn.current?.contains(e.target)) setOpen(false); };
+    window.addEventListener('keydown', onKey, true);
+    document.addEventListener('pointerdown', onDown, true);
+    return () => { window.removeEventListener('keydown', onKey, true); document.removeEventListener('pointerdown', onDown, true); };
+  }, [open]);
+  const toggle = () => {
+    if (!open && btn.current) {
+      const r = btn.current.getBoundingClientRect();
+      setPos({ top: r.bottom + 6, left: Math.max(8, Math.min(r.left, window.innerWidth - 268)) });
+    }
+    setOpen(o => !o);
+  };
+  return (
+    <span class="vm-wrap">
+      <button ref={btn} class={'btn sm ghost' + (open ? ' on' : '')} onClick={toggle} aria-haspopup="true" aria-expanded={open} title="خيارات العرض">
+        <span aria-hidden="true">⋯</span><span class="v-lbl">عرض</span>
+      </button>
+      {open && <div ref={box} class="vm-menu card" role="group" aria-label="خيارات العرض" style={{ top: pos.top + 'px', left: pos.left + 'px' }}>{children}</div>}
+    </span>
+  );
+}
+
 const EMPTY_ANN = { strokes: [], notes: [], stamps: [], texts: [], bookmarked: false };
 
 function findWordAtPoint(textLayerEl, clientX, clientY) {
@@ -1729,23 +1760,10 @@ export function Viewer({ pdf, pages, page, onPage, onLastPage, onText, onCrop, o
           <button class="btn ghost icon" onClick={() => go(1)} disabled={mode === 'spread' ? (rightIdx ?? leftIdx) >= n - 1 : idx >= n - 1} aria-label="الصفحة اللي بعد">←</button>
         </div>
 
-        <div class="seg v-modes" role="group" aria-label="طريقة العرض">
-          {MODES.map(([id, label, icon]) => (
-            <button
-              key={id}
-              class={mode === id ? 'on' : ''}
-              onClick={() => setMode(id)}
-              title={`عرض: ${label}`}
-            >
-              <Icon name={icon} size={15} />
-              <span class="v-lbl">{label}</span>
-            </button>
-          ))}
-        </div>
-
         <span class="spacer" />
 
         <div class="v-group v-actions">
+          <span class="v-wide">
           <button
             class={'btn sm ' + (transState?.manual ? 'filter-on' : 'ghost')}
             onClick={e => {
@@ -1766,23 +1784,6 @@ export function Viewer({ pdf, pages, page, onPage, onLastPage, onText, onCrop, o
             <span class="v-lbl">ترجمة</span>
           </button>
           <button
-            class={'btn sm ' + (pencilOnly ? 'pencil-on' : 'ghost')}
-            onClick={() => setUi({ pdfPencilOnly: !pencilOnly })}
-            title="وضع قلم آبل: القلم يرسم والصباع يقلّب الصفحة براحته"
-            aria-label="وضع قلم آبل"
-          >
-            <Icon name="stylus" size={15} />
-            <span class="v-lbl">{pencilOnly ? `قلم آبل · ${pencilInkLabel}` : 'قلم آبل'}</span>
-          </button>
-          <button
-            class={'btn sm ' + (guide ? 'filter-on' : 'ghost')}
-            onClick={() => setUi({ pdfGuide: !guide })}
-            title="مسطرة القراءة لتتبع السطور (G)"
-            aria-label="مسطرة القراءة"
-          >
-            <Icon name="eyeLine" size={15} />
-          </button>
-          <button
             class={'btn sm ' + (curAnn.bookmarked ? 'bm-on' : 'ghost')}
             onClick={() => toggleBookmark(activeBookPage)}
             title="علّم الصفحة دي (B)"
@@ -1790,35 +1791,97 @@ export function Viewer({ pdf, pages, page, onPage, onLastPage, onText, onCrop, o
           >
             <Icon name="bookmark" size={15} />
           </button>
-          {onCrop && (
-            <button
-              class={'btn sm ' + (crop ? 'seal' : 'ghost')}
-              onClick={() => setCrop(c => !c)}
-              title="اسحب على جزء من الصفحة عشان يتحط في النوتس"
-            >
-              <Icon name="crop" size={15} />
-              <span class="v-lbl">{crop ? 'اسحب…' : 'قص للنوتس'}</span>
-            </button>
-          )}
+          </span>
+          <ViewMenu>
           <button
-            class={'btn sm ' + (filter !== 'none' ? 'filter-on' : 'ghost')}
+            class={'vm-narrow btn sm vm-item ' + (transState?.manual ? 'filter-on' : 'ghost')}
+            onClick={e => {
+              if (transState?.manual) { setTransState(null); return; }
+              const r = e.currentTarget.getBoundingClientRect();
+              lookupText('', {
+                x: r.left + r.width / 2,
+                y: r.top,
+                bottom: r.bottom,
+                bookPage: activeBookPage,
+                pagePt: [0.35, 0.12],
+              }, true);
+            }}
+            title="ترجمة فورية لأي كلمة أو جملة (أو المس أي كلمة بالصفحة)"
+            aria-label="ترجمة"
+          >
+            <Icon name="translate" size={15} />
+            <span class="vm-t">ترجمة</span>
+          </button>
+          <button
+            class={'vm-narrow btn sm vm-item ' + (curAnn.bookmarked ? 'bm-on' : 'ghost')}
+            onClick={() => toggleBookmark(activeBookPage)}
+            title="علّم الصفحة دي (B)"
+            aria-label="علامة مرجعية"
+          >
+            <Icon name="bookmark" size={15} /><span class="vm-t">علامة مرجعية</span>
+          </button>
+            <div class="vm-zoom vm-narrow">
+          <button class="btn ghost icon" onClick={() => setZoom(z => z - 0.15)} aria-label="تصغير">−</button>
+          <button class="btn ghost sm num" onClick={() => setZoom(1)} title="ارجع للحجم الطبيعي">{AR(Math.round(zoom * 100))}%</button>
+          <button class="btn ghost icon" onClick={() => setZoom(z => z + 0.15)} aria-label="تكبير">+</button>
+            </div>
+            <div class="vm-label">طريقة العرض</div>
+            <div class="seg v-modes" role="group" aria-label="طريقة العرض">
+              {MODES.map(([id, label, icon]) => (
+                <button key={id} class={mode === id ? 'on' : ''} onClick={() => setMode(id)} title={`عرض: ${label}`}>
+                  <Icon name={icon} size={15} /><span>{label}</span>
+                </button>
+              ))}
+            </div>
+          <button
+            class={'btn sm vm-item ' + (filter !== 'none' ? 'filter-on' : 'ghost')}
             onClick={cycleFilter}
             title={FILTERS[filter].title}
           >
             <Icon name="sun" size={15} />
-            <span class="v-lbl">{FILTERS[filter].label}</span>
+            <span class="vm-t">{FILTERS[filter].label}</span>
           </button>
-          <button class="btn ghost icon v-zoom" onClick={() => setZoom(z => z - 0.15)} aria-label="تصغير">−</button>
-          <button class="btn ghost sm v-zoom num v-zoom-pct" onClick={() => setZoom(1)} title="ارجع للحجم الطبيعي">{AR(Math.round(zoom * 100))}%</button>
-          <button class="btn ghost icon v-zoom" onClick={() => setZoom(z => z + 0.15)} aria-label="تكبير">+</button>
           <button
-            class={'btn ghost icon' + (zen ? ' on' : '')}
+            class={'btn sm vm-item ' + (guide ? 'filter-on' : 'ghost')}
+            onClick={() => setUi({ pdfGuide: !guide })}
+            title="مسطرة القراءة لتتبع السطور (G)"
+            aria-label="مسطرة القراءة"
+          >
+            <Icon name="eyeLine" size={15} /><span class="vm-t">مسطرة القراءة</span>
+          </button>
+          <button
+            class={'btn sm vm-item ' + (pencilOnly ? 'pencil-on' : 'ghost')}
+            onClick={() => setUi({ pdfPencilOnly: !pencilOnly })}
+            title="وضع قلم آبل: القلم يرسم والصباع يقلّب الصفحة براحته"
+            aria-label="وضع قلم آبل"
+          >
+            <Icon name="stylus" size={15} />
+            <span class="vm-t">{pencilOnly ? `قلم آبل · ${pencilInkLabel}` : 'قلم آبل'}</span>
+          </button>
+          {onCrop && (
+            <button
+              class={'btn sm vm-item ' + (crop ? 'seal' : 'ghost')}
+              onClick={() => setCrop(c => !c)}
+              title="اسحب على جزء من الصفحة عشان يتحط في النوتس"
+            >
+              <Icon name="crop" size={15} />
+              <span class="vm-t">{crop ? 'اسحب…' : 'قص للنوتس'}</span>
+            </button>
+          )}
+          <button
+            class={'btn ghost vm-item' + (zen ? ' on' : '')}
             onClick={() => setZen(z => !z)}
             title={zen ? 'اطلع من ملء الشاشة (Esc)' : 'ملء الشاشة (F)'}
             aria-label="ملء الشاشة"
           >
-            <Icon name={zen ? 'close' : 'expand'} size={15} />
+            <Icon name={zen ? 'close' : 'expand'} size={15} /><span class="vm-t">{zen ? 'اطلع من ملء الشاشة' : 'ملء الشاشة'}</span>
           </button>
+          </ViewMenu>
+          <span class="v-wide">
+          <button class="btn ghost icon v-zoom" onClick={() => setZoom(z => z - 0.15)} aria-label="تصغير">−</button>
+          <button class="btn ghost sm v-zoom num v-zoom-pct" onClick={() => setZoom(1)} title="ارجع للحجم الطبيعي">{AR(Math.round(zoom * 100))}%</button>
+          <button class="btn ghost icon v-zoom" onClick={() => setZoom(z => z + 0.15)} aria-label="تكبير">+</button>
+          </span>
           {done
             ? <span class="v-done">✓ متسجلة</span>
             : <button class="btn ghost sm v-finish" onClick={e => onLastPage(e.currentTarget)} title="علّم قراءة النهارده خلصانة"><Icon name="check" size={15} /><span class="v-lbl">خلصت</span></button>}

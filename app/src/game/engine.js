@@ -2,8 +2,9 @@
 // unlocks and user-defined real rewards. Nothing here is stored, so it can never drift.
 import { addDays, diffDays, today as todayIso } from './dates.js';
 import { dayDone, plannedDate } from './plan.js';
+import { logEntries, mockEntries, RESULTS } from './practice.js';
 
-export const XP = { read: 30, solo: 40, hint: 25, solution: 10, retrySolo: 20, recall: 5, notes: 15, quizPerPoint: 4, day: 50, video: 80, phase: 500 };
+export const XP = { read: 30, solo: 40, hint: 25, solution: 10, retrySolo: 20, recall: 5, notes: 15, quizPerPoint: 4, day: 50, video: 80, phase: 500, logFail: 10, mock: 60, story: 15, prep: 10 };
 export const NOTES_MIN_WORDS = 150;
 export const MAX_FREEZES = 2;
 
@@ -26,13 +27,9 @@ export const TITLES = [
 export const titleFor = level => [...TITLES].reverse().find(t => level >= t.from);
 
 export const UNLOCKS = [
-  { id: 'theme:paper', kind: 'theme', name: 'ورق', level: 1 },
-  { id: 'theme:night', kind: 'theme', name: 'ليل المخيّم', level: 3 },
   { id: 'sound:soft', kind: 'sound', name: 'أجراس ناعمة', level: 1 },
   { id: 'sound:wood', kind: 'sound', name: 'خشب', level: 5 },
-  { id: 'theme:sepia', kind: 'theme', name: 'سيبيا', level: 6 },
   { id: 'map:lanterns', kind: 'map', name: 'فوانيس على الطريق', level: 9 },
-  { id: 'theme:ink', kind: 'theme', name: 'حبر', level: 12 },
 ];
 
 /** Walk every plan day and retry, producing the XP ledger and raw counters. */
@@ -62,6 +59,17 @@ export function tally(plan, state) {
     c.retrySolo += n;
     add(n * XP.retrySolo, 'إعادة', null);
   }
+  // Practice layer: problems logged outside the plan, mock interviews, behavioral prep.
+  for (const e of logEntries(state)) {
+    const r = RESULTS[e.result];
+    if (!r) continue;
+    if (r.solved) { add(XP[e.result], e.result, null); c[e.result]++; c.solved++; } else add(XP.logFail, 'حاولت', null);
+    const n = (e.attempts || []).filter(a => a.level === 'solo').length;
+    c.retrySolo += n; add(n * XP.retrySolo, 'إعادة', null);
+  }
+  add(mockEntries(state).length * XP.mock, 'مقابلة تجريبية', null);
+  add(Object.values(state.practice?.stories || {}).filter(x => x?.done).length * XP.story, 'قصة STAR', null);
+  add(Object.values(state.practice?.prep || {}).filter(x => x?.done).length * XP.prep, 'تجهيز', null);
   const phaseDone = c.daysDone === plan.days.length && plan.days.length > 0;
   if (phaseDone) add(XP.phase, 'مرحلة كاملة', null);
   return { ledger, counters: c, phaseDone, xp: ledger.reduce((a, e) => a + e.xp, 0) };

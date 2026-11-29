@@ -6,11 +6,12 @@ import { act } from '../lib/game.js';
 import { AR, Bx, Icon, mmss, mins } from '../lib/ui.jsx';
 import { addDays, today } from '../game/dates.js';
 import { dayProblems } from '../game/plan.js';
+import { REVIEW_STEPS, RESULTS, applyReview, reviewQueue } from '../game/practice.js';
 import { chat, baseContext } from '../ai/api.js';
 import { mdToHtml } from '../lib/md.js';
 
 export const LEVELS = { solo: { t: 'لوحدي', i: '💪', c: 'solo' }, hint: { t: 'بـ hint', i: '💡', c: 'hint' }, solution: { t: 'شفت الحل', i: '📖', c: 'sol' } };
-const RETRY = { solution: [1, 7], hint: [3], solo: [14] };
+const RETRY = REVIEW_STEPS; // 3 then 7 days after help/failure; solved-alone plan problems come back once after 14
 export const pUrl = (src, id) => src === 'lc' ? `https://leetcode.com/problems/${id}/` : `https://codeforces.com/problemset/problem/${id.slice(0, -1)}/${id.slice(-1)}`;
 const pName = (src, id, name) => (src === 'cf' ? `CF ${id} — ` : '') + name;
 
@@ -74,18 +75,19 @@ export function ProblemCard({ day, p }) {
   );
 }
 
+/** Re-solve card for anything in the review queue: a plan problem (state.retry) or a logged one (state.practice.log). */
 export function RetryCard({ r }) {
   const solve = (level, el) => act(st => {
-    const x = st.retry[r.key];
-    x.attempts = [...(x.attempts || []), { level, at: today() }];
-    if (level === 'solo') { if (x.rest?.length) x.due = addDays(today(), x.rest.shift()); else x.cleared = today(); }
-    else { const plan = [...RETRY[level]]; x.due = addDays(today(), plan.shift()); x.rest = plan; }
-    x.level = level; touch(x);
+    const bag = r.kind === 'log' ? st.practice.log : st.retry, x = bag[r.key];
+    if (x) bag[r.key] = { ...applyReview(x, level, today()), u: Date.now() };
   }, el);
+  const url = r.url || (r.src ? pUrl(r.src, r.id) : '');
+  const title = r.src ? pName(r.src, r.id, r.name) : r.name;
+  const was = LEVELS[r.level] || RESULTS[r.level] || RESULTS.fail;
   return (
     <article class="pcard retry">
-      <div class="p-top"><a class="p-name" href={pUrl(r.src, r.id)} target="_blank" rel="noopener"><bdi dir="ltr">{pName(r.src, r.id, r.name)}</bdi> ↗</a><span class={'lvl ' + LEVELS[r.level].c}>آخر مرة: {LEVELS[r.level].t}</span></div>
-      <div class="p-act"><span class="faint">حليتها تاني إزاي؟</span>{Object.entries(LEVELS).map(([k, v]) => <button key={k} class={'btn sm lv ' + v.c} onClick={e => solve(k, e.currentTarget)}>{v.i} {v.t}</button>)}</div>
+      <div class="p-top">{url ? <a class="p-name" href={url} target="_blank" rel="noopener"><bdi dir="ltr">{title}</bdi> ↗</a> : <span class="p-name"><bdi dir="ltr">{title}</bdi></span>}<span class={'lvl ' + was.c}>آخر مرة: {was.t}</span></div>
+      <div class="p-act"><span class="faint">حليتها تاني إزاي؟</span>{Object.entries(RESULTS).map(([k, v]) => <button key={k} class={'btn sm lv ' + v.c} onClick={e => solve(k, e.currentTarget)}>{v.i} {k === 'hint' ? 'بـ hint' : v.t}</button>)}</div>
     </article>
   );
 }
@@ -103,14 +105,14 @@ export function Check({ day, id, children, sub }) {
 
 export function SolveStep({ day }) {
   const state = useStore();
-  const due = Object.entries(state.retry).filter(([, r]) => r && !r.cleared && r.due <= today()).map(([key, r]) => ({ key, ...r }));
+  const due = reviewQueue(state, today());
   return (
     <div class="solve">
       <p class="lede">حاول كل مسألة ٢٥–٤٠ دقيقة لوحدك. بعد ما تخلص، اقرا أحسن حل وقارن — ده نص التعلّم.</p>
       <div class="pgrid">{dayProblems(day).map(p => <ProblemCard key={p.key} day={day} p={p} />)}</div>
       {day.exercises && <Check day={day} id="ex" sub="التمارين اللي عليها * إجابتها في المجلد بعد صفحة المسائل">✍️ تمارين الكتاب: <Bx t={day.exercises} /></Check>}
       {day.extra && <Check day={day} id="extra">🛠️ كود بإيدك: <Bx t={day.extra} /></Check>}
-      {due.length > 0 && <><h3 class="sec">🔁 رجعتلك — ميعادها النهارده ({AR(due.length)})</h3><div class="pgrid">{due.map(r => <RetryCard key={r.key} r={r} />)}</div></>}
+      {due.length > 0 && <><h3 class="sec">🔁 رجعتلك — ميعادها النهارده ({AR(due.length)})</h3><div class="pgrid">{due.map(r => <RetryCard key={r.kind + r.key} r={r} />)}</div></>}
     </div>
   );
 }

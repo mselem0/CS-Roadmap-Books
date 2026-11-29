@@ -34,8 +34,7 @@ function Export({ list }) {
     setBusy(false);
   }
   return (
-    <div class="card export">
-      <p class="eyebrow">جمّع النوتس في PDF</p>
+    <div class="card export pop">
       <div class="seg">{[['day', 'اليوم ده'], ['week', 'الأسبوع'], ['chapter', 'فصل'], ['volume', 'المجلد كله']].map(([k, v]) => <button key={k} class={scope === k ? 'on' : ''} onClick={() => setScope(k)}>{v}</button>)}</div>
       {scope === 'chapter' && <select class="input" value={chapter} onChange={e => setChapter(e.currentTarget.value)}>{chapters.map(c => <option key={c}>{c}</option>)}</select>}
       <p class="faint">{AR(have.length)} يوم فيهم نوتس من {AR(days.length)}</p>
@@ -53,8 +52,22 @@ export function Notes() {
   const n = ui.noteDay || cur.day, day = PLAN.days.find(d => d.day === n) || cur;
   useEffect(() => { fetch(`/api/notes/${PLAN.id}`).then(r => r.ok ? r.json() : []).then(x => setList(Array.isArray(x) ? x : x.notes || [])).catch(() => {}); }, [n]);
   const words = d => list.find(x => x.day === d)?.words || 0;
+  const [menu, setMenu] = useState(null); // 'pdf' | 'help' | null
+  const toggle = k => setMenu(m => (m === k ? null : k));
   const book = PLAN.books[day.read?.[0]?.book] || '';
   return (
+    <div class="notes-wrap">
+    <div class="notes-bar">
+      <h1 class="display">نوتسي</h1><span class="spacer" />
+      <div class="pop-host">
+        <button class="btn" aria-expanded={menu === 'help'} aria-label="اختصارات" onClick={() => toggle('help')}>؟</button>
+        {menu === 'help' && <div class="card pop"><ul class="kbd-list"><li><kbd>⌘B</kbd> تقيل</li><li><kbd>⌘I</kbd> مائل</li><li><kbd>⌘E</kbd> كود في السطر</li><li><kbd>⌘⇧C</kbd> بلوك C++</li><li><kbd>⌘K</kbd> لينك</li><li>الصق صورة على طول</li></ul><p class="faint">الملفات في <code dir="ltr">My-Study-Notes/Vol1/</code></p></div>}
+      </div>
+      <div class="pop-host">
+        <button class="btn seal" aria-expanded={menu === 'pdf'} onClick={() => toggle('pdf')}>تصدير PDF</button>
+        {menu === 'pdf' && <Export list={list} />}
+      </div>
+    </div>
     <div class="notes-screen">
       <aside class="notes-list card">
         <p class="eyebrow">الأيام</p>
@@ -68,10 +81,7 @@ export function Notes() {
         <NoteEditor key={n} vol={PLAN.id} day={n} template={dayTemplate(day)} legacy={legacyTemplate(day, book)}
           onWords={w => { if ((state.days[n]?.notesWords || 0) !== w) act(st => { const d = st.days[n] ||= {}; d.notesWords = w; touch(d); }); setList(l => { const o = l.filter(x => x.day !== n); return [...o, { day: n, words: w }]; }); }} />
       </section>
-      <aside class="notes-side">
-        <Export list={list} />
-        <div class="card flat tips-card"><p class="eyebrow">اختصارات</p><ul class="kbd-list"><li><kbd>⌘B</kbd> تقيل</li><li><kbd>⌘I</kbd> مائل</li><li><kbd>⌘E</kbd> كود في السطر</li><li><kbd>⌘⇧C</kbd> بلوك C++</li><li><kbd>⌘K</kbd> لينك</li><li>الصق صورة على طول</li></ul><p class="faint">الملفات في <code dir="ltr">My-Study-Notes/Vol1/</code> — تقدر تفتحها في VS Code كمان.</p></div>
-      </aside>
+    </div>
     </div>
   );
 }

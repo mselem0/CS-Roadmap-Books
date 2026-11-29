@@ -24,10 +24,10 @@
 3. **Mark Allen Weiss — Data Structures & Algorithm Analysis in C++ (4th Ed)** (`2-Data Structure/1-DataStructures.pdf`): الفصول **2 إلى 8** (العمود الفقري لهياكل البيانات).
 4. **Antti Laaksonen — Competitive Programmer's Handbook** (`3-Algorithms/Competitive_Programmers_Handbook_Antti_Laaksonen.pdf`): لتكتيكات الخوارزميات والـ Dynamic Programming وفرم مسائل LeetCode.
 5. **Gayle McDowell — Cracking the Coding Interview (6th Ed)** (`3-Algorithms/Cracking_the_Coding_Interview_6th_Edition.pdf`): للتدريب على أسئلة المقابلات الحقيقية.
-6. **Robert Sedgewick — Algorithms in C++ Part 5: Graph Algorithms** (`3-Algorithms/2-Noor-Book.com  algorithms in c part 5 graph algorithms.pdf`): الفصول **17 إلى 21** (المرجع الأقوى للـ Graphs).
+6. **Robert Sedgewick — Algorithms in C++ Part 5: Graph Algorithms** (`3-Algorithms/2-Noor-Book.com  algorithms in c part 5 graph algorithms.pdf`): **مرجع فقط (مش قراءة إجبارية)** — الفصول 17 إلى 21 ترجعلها لو نقطة في الـ Graphs محتاجة تفصيل أكتر من Laaksonen.
 7. **Head First Design Patterns** (`4-Design Pattern/Head_First_Design_Patterns.pdf`): الفصول **1 إلى 12** (بدلاً من قراءة كتاب GoF الأكاديمي الصعب).
 8. **Alan Beaulieu — Learning SQL** (`mysql/Alan_Beaulieu-Learning_SQL-EN.pdf`): الفصول **1 إلى 13** (لإتقان قواعد البيانات).
-9. **Uncle Bob — Clean Code** (`Extra/Clean.Code.A.Handbook.of.Agile.Software.Craftsmanship.pdf`): الفصول **1 إلى 11** + أهم فصول **Code Complete**.
+9. **Uncle Bob — Clean Code** (`Extra/Clean.Code.A.Handbook.of.Agile.Software.Craftsmanship.pdf`): الفصول **1 إلى 6** فقط. و*Code Complete* **مرجع فقط (مش قراءة إجبارية)**.
 10. **Alex Xu — System Design Interview** (`Extra/System_Design_Interview_Alex_Xu.pdf`): الفصول **1 إلى 15** (لتصميم الأنظمة الكبيرة).
 
 ### 🔴 الكتب التي تم إيقاف قراءتها (لمنع التكرار والملل):
@@ -52,7 +52,7 @@
   - 📖 الكتاب: *Competitive Programmer's Handbook (Antti Laaksonen)* (الفصول 1 إلى 10 + 15) + *Weiss* (الفصل 7 و 10).
   - 🧩 التطبيق اليومي: مسائل **LeetCode** على (Sorting, Binary Search on Answer, Backtracking, Greedy, 1D & 2D Dynamic Programming).
 - **المرحلة 5 (الأسابيع 14–15): خوارزميات الرسوم البيانية (Graph Algorithms)**
-  - 📖 الكتاب: *Antti Laaksonen* (الفصول 11 إلى 16) + *Sedgewick Part 5* (الفصول 17 إلى 21).
+  - 📖 الكتاب: *Antti Laaksonen* (الفصول 11 إلى 16) + *Sedgewick Part 5* كمرجع فقط (مش إجباري).
   - 🧩 التطبيق اليومي: مسائل الـ Graphs على **LeetCode** (BFS, DFS, Topological Sort, Union-Find, Dijkstra, MST).
 - **المرحلة 6 (الأسابيع 16–18): أنماط التصميم الحديثة (Design Patterns)**
   - 📖 الكتاب: *Head First Design Patterns* (الفصول 1 إلى 12).
@@ -61,5 +61,17 @@
   - 📖 الكتاب: *Learning SQL — Alan Beaulieu* (الفصول 1 إلى 13).
   - 🧩 التطبيق اليومي: تمارين نهاية فصول الكتاب + شيت **LeetCode SQL 50**.
 - **المرحلة 8 (الأسابيع 21–24): الكود النظيف وتصميم الأنظمة العملاقة (Clean Code & System Design)**
-  - 📖 الكتاب: *Clean Code* (الفصول 1 إلى 11) + *System Design Interview — Alex Xu* (الفصول 1 إلى 15) + مختارات *Code Complete*.
+  - 📖 الكتاب: *Clean Code* (الفصول 1 إلى 6) + *System Design Interview — Alex Xu* (الفصول 1 إلى 15). *Code Complete* مرجع فقط.
   - 🧩 التطبيق اليومي: تصميم أنظمة كاملة (Rate Limiter, URL Shortener, Chat System, News Feed) + بناء مشروع تخرج متكامل على GitHub.
+
+
+---
+
+## 🎯 4. طبقة التمرين (LeetCode + المقابلات) — في تطبيق «رحلتي» → تبويب «تمرّن»
+
+بدل «حل مسائل» المبهمة، فيه نظام بسيط يتابع كل حاجة:
+
+1. **عدّاد المسائل:** الهدف **٢٥٠ مسألة** (NeetCode 150 حسب النمط + إضافات). من **المرحلة 3 (أسبوع ١٨)** الهدف الأسبوعي **١٢ مسألة**، ثم **١٥** من المرحلة 4. قبلها كل مسألة بتتحسب من غير هدف أسبوعي. تسجيل المسألة بياخد ثواني: الاسم أو اللينك، النمط، الصعوبة، حليتها (لوحدي / بمساعدة / معرفتش)، وهل بتايمر وكام دقيقة.
+2. **قايمة «راجع النهارده»:** أي مسألة حليتها بمساعدة أو معرفتش ترجعلك تحلها تاني بعد **٣ أيام** ثم **٧ أيام**. لو حليتها لوحدك بتتقدم للي بعده وتتقفل؛ ولو احتجت مساعدة تاني الدورة بتبدأ من أول.
+3. **مقابلة تجريبية أسبوعية من أسبوع ١٤:** مرة كل أسبوع على Pramp أو interviewing.io أو مع صاحبك، وتتكلم **بالإنجليزي بصوت عالي** وإنت بتحل. بعدها تكتب تأمل قصير: إيه اللي مشي كويس وإيه اللي هتحسّنه.
+4. **تحضير الـ Behavioral من أسبوع ١٨:** **٦–٨ قصص STAR** (تحدّي صعب، خلاف مع زميل، غلطة وإصلاحها، مبادرة، تعلّم سريع، ضغط، فيدباك، إنجاز) + قايمة CV والمشاريع على GitHub وLinkedIn والتقديم على أول وظايف.
