@@ -4,6 +4,7 @@ import './styles/base.css';
 import './styles/journey.css';
 import './styles/study.css';
 import './styles/screens.css';
+import './styles/roadmap.css';
 import { boot, useStore, ui, setUi, isOnline, update, touch, getState } from './sync/store.js';
 import { PLAN, game, rewardCheck } from './lib/game.js';
 import { AR, Icon, mmss, toast } from './lib/ui.jsx';

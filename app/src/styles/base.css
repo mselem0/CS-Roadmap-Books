@@ -73,7 +73,7 @@ code,kbd,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);cursor:pointer;background:none;border:0;padding:0}
 .brand .seal{width:34px;height:34px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;font-family:"Aref Ruqaa";font-size:18px;box-shadow:inset 0 0 0 2px color-mix(in srgb,#fff 25%,transparent);transform:rotate(-8deg)}
 .brand b{font-family:"Aref Ruqaa";font-size:24px;line-height:1}
-.nav{display:flex;gap:4px;flex:1}
+.nav{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
 .nav button{position:relative;border:0;background:none;padding:8px 12px;cursor:pointer;color:var(--ink-2);font-weight:500;border-radius:10px;display:flex;align-items:center;gap:7px}
 .nav button:hover{color:var(--ink);background:var(--paper-2)}
 .nav button[aria-current=page]{color:var(--ink);font-weight:700}
@@ -138,3 +138,11 @@ dialog::backdrop{background:rgb(30 25 15/.35);backdrop-filter:blur(3px)}
   .hide-sm{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Medium widths: the 6 labelled nav buttons + tools don't fit; show icons only (text stays for screen readers). */
+html,body{overflow-x:clip}
+@media (min-width:821px) and (max-width:1280px){
+  .nav button{font-size:0;gap:0;padding:8px 10px}
+  .nav button svg{width:20px;height:20px}
+  .top-in{gap:12px}
+}

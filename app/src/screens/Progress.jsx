@@ -6,6 +6,7 @@ import { currentDay, dayDone, dayProgress, planSpan, dayProblems } from '../game
 import { addDays, today, parse } from '../game/dates.js';
 import { AR, Bx, mins, fmtDate } from '../lib/ui.jsx';
 import { LEVELS, pUrl } from '../study/Problems.jsx';
+import { PlanView, TimelineView } from './Roadmap.jsx';
 
 const KIND_GLYPH = { study: '📖', practice: '🧩', review: '🎥', project: '🛠️' };
 
@@ -58,13 +59,20 @@ function ProblemLog({ state }) {
   );
 }
 
+const TABS = [['plan', 'الخطة كاملة'], ['log', 'السجل'], ['cal', 'الكالندر والمسائل']];
+
 export function Progress() {
+  const [tab, setTab] = useState('plan');
   const state = useStore(), g = game(state);
   const total = Object.values(state.activity).reduce((a, b) => a + b, 0);
   const S = sched(state);
   return (
     <div class="progress-screen">
       <header class="page-head"><div><p class="eyebrow">من {fmtDate(state.settings.start)}</p><h1 class="display">التقدم</h1></div></header>
+      <div class="prog-tabs"><div class="seg" role="tablist">{TABS.map(([k, v]) => <button key={k} role="tab" aria-selected={tab === k} class={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{v}</button>)}</div></div>
+      {tab === 'plan' && <PlanView state={state} />}
+      {tab === 'log' && <TimelineView state={state} />}
+      {tab === 'cal' && <>
       <div class="kpis wide">
         <div><b class="num">{AR(g.counters.daysDone)}<small>/{AR(PLAN.days.length)}</small></b><span>محطة</span></div>
         <div><b class="num">{AR(g.counters.solved)}</b><span>مسألة · 💪{AR(g.counters.solo)} 💡{AR(g.counters.hint)} 📖{AR(g.counters.solution)}</span></div>
@@ -74,6 +82,7 @@ export function Progress() {
       </div>
       <div class="prog-grid"><Calendar state={state} /><Heatmap state={state} /></div>
       <ProblemLog state={state} />
+      </>}
     </div>
   );
 }
