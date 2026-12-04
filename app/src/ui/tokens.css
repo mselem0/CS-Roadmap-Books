@@ -1,0 +1,54 @@
+/* Design tokens: iOS-style semantic colors. Light by default, dark via prefers-color-scheme,
+   overridable with <html data-theme="light|dark">. Logical properties only in components (RTL). */
+:root{
+  --bg:#F2F2F7; --surface:#FFFFFF; --surface-2:#F2F2F7; --surface-3:#E5E5EA;
+  --label:#111413; --label-2:#5F6368; --label-3:#6C6F75;
+  --separator:rgba(60,60,67,.16); --separator-strong:rgba(60,60,67,.3); --fill:rgba(120,120,128,.12);
+  --tint:#187055; --tint-hover:#125A44; --on-tint:#FFFFFF; --tint-soft:rgba(24,112,85,.12);
+  --green:#17762E; --orange:#955700; --red:#C42B23; --blue:#0A62B8;
+  --green-soft:rgba(23,118,46,.12); --orange-soft:rgba(149,87,0,.13); --red-soft:rgba(196,43,35,.11);
+  --shadow-card:0 1px 2px rgba(0,0,0,.04),0 6px 20px -10px rgba(0,0,0,.14);
+  --shadow-sheet:0 -10px 40px -12px rgba(0,0,0,.28);
+  --scrim:rgba(0,0,0,.32);
+  --material:rgba(242,242,247,.78);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#0B0D0C; --surface:#1A1D1C; --surface-2:#232726; --surface-3:#2D3231;
+    --label:#F2F4F3; --label-2:#AEB4B1; --label-3:#949B98;
+    --separator:rgba(255,255,255,.12); --separator-strong:rgba(255,255,255,.24); --fill:rgba(120,125,123,.28);
+    --tint:#4FC3A1; --tint-hover:#6BD0B2; --on-tint:#04231A; --tint-soft:rgba(79,195,161,.16);
+    --green:#4CD27A; --orange:#FFB340; --red:#FF6A60; --blue:#6AB0FF;
+    --green-soft:rgba(76,210,122,.16); --orange-soft:rgba(255,179,64,.16); --red-soft:rgba(255,106,96,.16);
+    --shadow-card:0 0 0 .5px rgba(255,255,255,.04); --shadow-sheet:0 -10px 40px -12px rgba(0,0,0,.7);
+    --scrim:rgba(0,0,0,.55); --material:rgba(11,13,12,.76);
+    color-scheme:dark;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#0B0D0C; --surface:#1A1D1C; --surface-2:#232726; --surface-3:#2D3231;
+  --label:#F2F4F3; --label-2:#AEB4B1; --label-3:#949B98;
+  --separator:rgba(255,255,255,.12); --separator-strong:rgba(255,255,255,.24); --fill:rgba(120,125,123,.28);
+  --tint:#4FC3A1; --tint-hover:#6BD0B2; --on-tint:#04231A; --tint-soft:rgba(79,195,161,.16);
+  --green:#4CD27A; --orange:#FFB340; --red:#FF6A60; --blue:#6AB0FF;
+  --green-soft:rgba(76,210,122,.16); --orange-soft:rgba(255,179,64,.16); --red-soft:rgba(255,106,96,.16);
+  --shadow-card:0 0 0 .5px rgba(255,255,255,.04); --shadow-sheet:0 -10px 40px -12px rgba(0,0,0,.7);
+  --scrim:rgba(0,0,0,.55); --material:rgba(11,13,12,.76);
+  color-scheme:dark;
+}
+:root{
+  /* type scale (rem so it follows the user's text size) */
+  --t-large:2.125rem; --t-title1:1.75rem; --t-title2:1.375rem; --t-headline:1.0625rem; --t-body:1.0625rem;
+  --t-callout:1rem; --t-subhead:.9375rem; --t-footnote:.8125rem; --t-caption:.75rem;
+  --font-ui:"Sys Latin","IBM Plex Sans Arabic",system-ui,sans-serif; --font:"IBM Plex Sans Arabic",system-ui,sans-serif; --font-brand:"Aref Ruqaa","IBM Plex Sans Arabic",serif; --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  /* 4-pt spacing */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px;
+  --radius-s:10px; --radius-m:14px; --radius-l:22px; --radius-pill:999px;
+  --safe-top:env(safe-area-inset-top,0px); --safe-bottom:env(safe-area-inset-bottom,0px); --safe-left:env(safe-area-inset-left,0px); --safe-right:env(safe-area-inset-right,0px);
+  --tabbar-h:56px; --navbar-h:48px; --sidebar-w:264px; --target:44px;
+  --blur:saturate(180%) blur(22px);
+  --ease:cubic-bezier(.32,.72,0,1); --dur:.28s;
+}
+@font-face{font-family:"Sys Latin";src:local("SF Pro Text"),local("Helvetica Neue"),local("Segoe UI"),local("Roboto"),local("Arial");unicode-range:U+0030-0039,U+0041-005A,U+0061-007A,U+00C0-024F}
+@media (prefers-reduced-motion:reduce){:root{--dur:.01ms}}

@@ -1,21 +1,24 @@
 // Practice layer: problem log + goal, spaced review queue, weekly mock interviews, behavioral prep.
 // Pure helpers (no store access) so the schedule is testable; the screens call them with state.
 import { addDays, diffDays } from './dates.js';
+import { currentDay } from './plan.js';
 
+// Practice rules follow the curriculum's stages, not calendar weeks: the user's current stage
+// (the stage of the first unfinished session) decides the weekly target and which prep rows are "live".
 export const PRACTICE = {
-  goal: 250,            // total problems (NeetCode 150 by pattern + extras)
-  phaseStartFallback: 18, // week phase 3 begins when PLAN_PHASES is missing
-  weeklyTargets: [12, 15], // phase 3, then phase 4+
-  mockFromWeek: 14,     // weekly mock interview starts
-  storiesFromWeek: 18,  // STAR stories + CV/apply checklist start
+  /** Problems per rolling 7 days by stage id. cpp has none; the DSA stages ask for the most. */
+  weeklyTargets: { cpp: 0, ds: 6, algorithms: 12, engineering: 8, design: 8, systems: 8, backend: 8, frontend: 8, interview: 12 },
+  mockFromStage: 'algorithms',   // weekly mock interviews are recommended from here
+  storiesFromStage: 'backend',   // STAR stories + CV/apply checklist start here
 };
 
-/** Days until each review, counted from the last attempt: 3 days, then 7 days. */
-export const REVIEW_STEPS = { solo: [14], hint: [3, 7], solution: [3, 7], help: [3, 7], fail: [3, 7] };
+/** Intervals from the last retrieval: 1, 7, then 21 days. Help restarts the cycle. */
+export const REVIEW_STEPS = { solo: [1, 7, 21], hint: [1, 7, 21], solution: [1, 7, 21], help: [1, 7, 21], fail: [1, 7, 21] };
 /** What a logged result means. `solved` counts toward the goal; `review` queues it. */
 export const RESULTS = {
-  solo: { t: 'لوحدي', i: '💪', c: 'solo', solved: true, review: false },
+  solo: { t: 'لوحدي', i: '💪', c: 'solo', solved: true, review: true },
   hint: { t: 'بمساعدة', i: '💡', c: 'hint', solved: true, review: true },
+  solution: { t: 'راجعت الحل', i: '📖', c: 'sol', solved: false, review: true },
   fail: { t: 'معرفتش', i: '🔁', c: 'sol', solved: false, review: true },
 };
 export const DIFFS = [['easy', 'سهل'], ['medium', 'متوسط'], ['hard', 'صعب']];
@@ -37,13 +40,13 @@ export const STORIES = [
   { id: 'proud', en: 'Something I am proud of', ar: 'إنجاز فخور بيه' },
 ];
 export const PREP = [
-  { id: 'pitch', t: 'Tell me about yourself — ٣٠ ثانية بالإنجليزي' },
+  { id: 'pitch', t: 'Tell me about yourself — 30 ثانية بالإنجليزي' },
   { id: 'cv', t: 'الـ CV صفحة واحدة ومتراجع' },
-  { id: 'projects', t: '٢–٣ مشاريع على GitHub بـ README واضح' },
+  { id: 'projects', t: '2–3 مشاريع على GitHub بـ README واضح' },
   { id: 'linkedin', t: 'LinkedIn متحدّث' },
-  { id: 'targets', t: 'قايمة ١٥ شركة مستهدفة' },
-  { id: 'ask', t: '٣ أسئلة تسألها للمُقابِل' },
-  { id: 'apply', t: 'قدّمت على أول ٥ وظايف' },
+  { id: 'targets', t: 'قايمة 15 شركة مستهدفة' },
+  { id: 'ask', t: '3 أسئلة تسألها للمُقابِل' },
+  { id: 'apply', t: 'قدّمت على أول 5 وظايف' },
 ];
 
 export const blankPractice = () => ({ log: {}, mocks: {}, stories: {}, prep: {} });
@@ -55,16 +58,56 @@ export function weekOf(start, date) {
 }
 export const weekRange = (start, week) => [addDays(start, (week - 1) * 7), addDays(start, week * 7 - 1)];
 
-/** First week of phase `n` from PLAN_PHASES ({phases:[{weeks}]}), else the fallback. */
-export function phaseStartWeek(phasesData, n = 3) {
-  const list = phasesData?.phases;
-  if (!list || list.length < n) return PRACTICE.phaseStartFallback;
-  return 1 + list.slice(0, n - 1).reduce((s, p) => s + (p.weeks || 0), 0);
+/** Index of a stage id in the plan's curriculum (-1 when unknown). */
+const stageIdx = (plan, id) => (plan?.curriculum?.stages || []).findIndex(x => x.id === id);
+
+/** Problems every core lesson asks for, deduplicated by canonical key. Optional lessons are not part of the goal. */
+export function planProblemKeys(plan) {
+  const keys = new Set();
+  for (const d of plan?.days || []) for (const [src, id] of d.problems || []) keys.add(normKey(`${src}:${id}`));
+  return keys;
 }
-/** Weekly problem target for a calendar week (0 before phase 3). */
-export function weeklyTarget(week, p3 = PRACTICE.phaseStartFallback, p4 = null) {
-  if (week < p3) return 0;
-  return p4 && week >= p4 ? PRACTICE.weeklyTargets[1] : PRACTICE.weeklyTargets[0];
+/** The practice goal: how many distinct problems the curriculum itself assigns (never an invented round number). */
+export const practiceGoal = plan => Math.max(1, planProblemKeys(plan).size);
+
+/** Stage the learner is in now: the stage of the first unfinished session, else the last stage. */
+export function currentStage(plan, state) {
+  const stages = plan?.curriculum?.stages || [];
+  const cur = currentDay(plan, state);
+  return stages.find(s => s.id === cur?.stageId) || stages.at(-1) || null;
+}
+
+/** Weekly problem target for a stage id (0 before the data-structures stage). */
+export const weeklyTarget = stageId => PRACTICE.weeklyTargets[stageId] ?? 0;
+
+/**
+ * Which parts of the practice layer are relevant at `stageId`. Nothing is locked: `open: false`
+ * only means "not recommended yet" and carries the stage title it starts from.
+ */
+export function practiceGates(plan, stageId) {
+  const i = stageIdx(plan, stageId), title = id => plan?.curriculum?.stages?.find(s => s.id === id)?.title || '';
+  const gate = from => ({ open: i >= 0 && i >= stageIdx(plan, from), from: title(from) });
+  return { target: gate('ds'), mocks: gate(PRACTICE.mockFromStage), behavioral: gate(PRACTICE.storiesFromStage) };
+}
+
+const problemUrl = (src, id) => src === 'lc' ? `https://leetcode.com/problems/${id}/` : `https://codeforces.com/problemset/problem/${id.slice(0, -1)}/${id.slice(-1)}`;
+
+/**
+ * Next problem to practise: the earliest unsolved one from lessons already reached (up to and
+ * including the current session), otherwise the first unsolved one of a later lesson. Null when
+ * everything is solved (callers fall back to a generic card).
+ */
+export function suggestNext(plan, state) {
+  if (!plan?.days?.length) return null;
+  const solved = new Set(problemSummary(state).filter(p => p.solved).map(p => p.key));
+  const cur = currentDay(plan, state), at = cur ? plan.days.indexOf(cur) : plan.days.length - 1;
+  for (const [from, to, reached] of [[0, at + 1, true], [at + 1, plan.days.length, false]]) {
+    for (const d of plan.days.slice(from, to)) for (const [src, id, name, idea] of d.problems || []) {
+      if (solved.has(normKey(`${src}:${id}`))) continue;
+      return { key: `${src}:${id}`, src, id, name, idea, url: problemUrl(src, id), reached, lessonTitle: d.title, dayId: d.id, stageId: d.stageId };
+    }
+  }
+  return null;
 }
 
 const live = o => Object.entries(o || {}).filter(([, v]) => v && !v.deleted).map(([id, v]) => ({ id, ...v }));
@@ -89,6 +132,9 @@ export function makeEntry(input, date, now = Date.now()) {
     name: input.name, url: input.url || '', pattern: input.pattern || 'Other', diff: input.diff || 'medium',
     timed: Boolean(input.timed), minutes: input.timed && input.minutes > 0 ? Math.round(input.minutes) : null,
     result, at: date, attempts: [], u: now,
+    problemKey: input.problemKey || canonicalProblem(input.url, input.name),
+    accepted: input.accepted ?? result !== 'fail', aiHelp: Boolean(input.aiHelp),
+    submission: safeSubmission(input.submission), complexity: input.complexity || '',
   };
   if (RESULTS[result].review) { const [a, ...rest] = REVIEW_STEPS[result]; e.due = addDays(date, a); e.rest = rest; }
   return e;
@@ -96,11 +142,14 @@ export function makeEntry(input, date, now = Date.now()) {
 
 /**
  * Record a re-solve of a queued item: solving alone moves it to its next interval (or clears it);
- * needing help or failing restarts the 3 -> 7 day cycle. Works for plan retries and practice-log entries.
+ * needing help or failing restarts the cycle. Works for plan retries and practice-log entries.
  */
-export function applyReview(x, level, date, now = Date.now()) {
-  const r = { ...x, attempts: [...(x.attempts || []), { level, at: date }], level, u: now };
-  if (level === 'solo') {
+export function applyReview(x, level, date, now = Date.now(), evidence = {}) {
+  if (x.at === date || x.attempts?.some(a => !a.deleted && a.at === date)) return x; // a same-day click is not spaced retrieval
+  const accepted = evidence.accepted ?? (level === 'solo' || level === 'hint');
+  const aiHelp = evidence.aiHelp ?? level !== 'solo';
+  const r = { ...x, attempts: [...(x.attempts || []), { id: 'review-' + now, level, result: level, accepted, aiHelp, at: date }], level, u: now };
+  if (level === 'solo' && accepted && !aiHelp) {
     if (r.rest?.length) { r.rest = [...r.rest]; r.due = addDays(date, r.rest.shift()); }
     else { r.cleared = date; delete r.due; }
   } else {
@@ -110,35 +159,71 @@ export function applyReview(x, level, date, now = Date.now()) {
   return r;
 }
 
+/** Tombstones retain deletion across sync while the parent mirrors the latest live attempt. */
+export function deletePlanAttempt(state, day, key, id, now = Date.now()) {
+  const d = state.days?.[day], p = d?.problems?.[key];
+  const attempt = p?.attempts?.find(a => a.id === id);
+  if (!attempt) return;
+  attempt.deleted = true;
+  const latest = p.attempts.filter(a => !a.deleted).at(-1);
+  for (const field of ['level', 'result', 'accepted', 'aiHelp', 'at', 'minutes', 'complexity', 'submission', 'startedAt']) delete p[field];
+  if (latest) { Object.assign(p, latest); delete p.id; if (latest.accepted) p.level = latest.result; }
+  d.u = Math.max(now, (d.u || 0) + 1);
+  if (!Object.values(state.days).some(ds => { const q = ds.problems?.[key]; return q?.attempts?.some(a => !a.deleted) || q?.level; }) && !state.retry?.[key]?.attempts?.some(a => !a.deleted)) {
+    state.retry[key] = { cleared: true, deleted: true, attempts: [], u: d.u };
+  }
+}
+
 /** Everything due for re-solving on `date`, oldest first: plan retries and practice-log entries. */
 export function reviewQueue(state, date) {
   const out = [];
   for (const [key, r] of Object.entries(state.retry || {})) if (r && !r.cleared && r.due && r.due <= date) out.push({ kind: 'plan', key, ...r });
   for (const e of logEntries(state)) if (!e.cleared && e.due && e.due <= date) out.push({ kind: 'log', key: e.id, ...e });
-  return out.sort((a, b) => a.due.localeCompare(b.due));
+  const unique = new Map();
+  out.sort((a, b) => a.due.localeCompare(b.due)).forEach(r => {
+    const id = normKey(r.src ? `${r.src}:${r.id}` : r.problemKey || canonicalProblem(r.url, r.name));
+    if (!unique.has(id)) unique.set(id, r);
+  });
+  return [...unique.values()];
 }
 
 /** Problems solved (alone or with help) inside [from, to], plan problems and logged ones. */
 export function solvedBetween(state, from, to) {
-  let n = 0;
-  const inside = d => d && d >= from && d <= to;
-  for (const ds of Object.values(state.days || {})) for (const p of Object.values(ds?.problems || {})) if (p?.level && inside(p.at)) n++;
-  for (const e of logEntries(state)) if (RESULTS[e.result]?.solved && inside(e.at)) n++;
-  return n;
+  return problemSummary(state).filter(p => p.attempts.some(a => isSolved(a) && a.at >= from && a.at <= to)).length;
 }
 /** Total problems solved: every plan problem with a level plus every solved log entry. */
 export function solvedTotal(state) {
-  let n = 0;
-  for (const ds of Object.values(state.days || {})) for (const p of Object.values(ds?.problems || {})) if (p?.level) n++;
-  for (const e of logEntries(state)) if (RESULTS[e.result]?.solved) n++;
-  return n;
+  return problemSummary(state).filter(p => p.solved).length;
+}
+
+const normKey = k => (k.startsWith('lc:') ? k.toLowerCase() : k);
+export function canonicalProblem(url = '', name = '') {
+  const lc = url.match(/leetcode\.com\/problems\/([^/?#]+)/i);
+  if (lc) return 'lc:' + lc[1].toLowerCase();
+  const cf = url.match(/codeforces\.com\/problemset\/problem\/(\d+)\/([a-z]\d*)/i) || url.match(/codeforces\.com\/contest\/(\d+)\/problem\/([a-z]\d*)/i);
+  if (cf) return `cf:${cf[1]}${cf[2].toUpperCase()}`;
+  return 'manual:' + name.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+export function safeSubmission(url = '') {
+  try { const u = new URL(url); return u.protocol === 'https:' && ['leetcode.com', 'www.leetcode.com', 'codeforces.com', 'www.codeforces.com'].includes(u.hostname) ? u.href : ''; } catch { return ''; }
+}
+const isSolved = a => a.accepted !== false && ['solo', 'hint'].includes(a.result || a.level);
+const independent = a => isSolved(a) && (a.result || a.level) === 'solo' && !a.aiHelp;
+/** Canonical view; legacy evidence is retained and duplicate assignments never inflate totals. */
+export function problemSummary(state) {
+  const registry = new Map();
+  const add = (k, a) => { const key = normKey(k); if (!registry.has(key)) registry.set(key, { key, attempts: [] }); registry.get(key).attempts.push(a); };
+  for (const ds of Object.values(state.days || {})) for (const [key, p] of Object.entries(ds?.problems || {})) { if (p?.attempts?.length) { for (const a of p.attempts) if (!a.deleted) add(key, a); } else if (p?.level) add(key, p); }
+  for (const e of logEntries(state)) { const key = e.problemKey || canonicalProblem(e.url, e.name); add(key, e); for (const a of e.attempts || []) if (!a.deleted) add(key, a); }
+  for (const [key, r] of Object.entries(state.retry || {})) if (!r.deleted) for (const a of r.attempts || []) if (!a.deleted) add(key, a);
+  return [...registry.values()].map(p => {
+    const solo = p.attempts.filter(independent).sort((a, b) => (a.at || '').localeCompare(b.at || ''));
+    return { ...p, solved: p.attempts.some(isSolved), independent: solo.length > 0, mastered: solo.some(a => solo.some(b => a.at && b.at && diffDays(a.at, b.at) >= 7)) };
+  });
 }
 
 export const mockEntries = state => live(state.practice?.mocks).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
 export const mockThisWeek = (state, from, to) => mockEntries(state).find(m => m.at >= from && m.at <= to) || null;
-
-/** Which parts of the practice layer are open in `week`. */
-export const practiceGates = week => ({ mocks: week >= PRACTICE.mockFromWeek, behavioral: week >= PRACTICE.storiesFromWeek });
 
 export const storyDone = (state, id) => Boolean(state.practice?.stories?.[id]?.done);
 export const prepDone = (state, id) => Boolean(state.practice?.prep?.[id]?.done);

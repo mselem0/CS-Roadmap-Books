@@ -4,8 +4,29 @@
     {
       "name": "tracker",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["tracker/server.py", "8765"],
+      "runtimeArgs": [
+        "tracker/server.py",
+        "8765"
+      ],
       "port": 8765
+    },
+    {
+      "name": "tracker-alt",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "tracker/server.py",
+        "8766"
+      ],
+      "port": 8766
+    },
+    {
+      "name": "tracker-dev",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "tracker/server.py",
+        "8792"
+      ],
+      "port": 8792
     }
   ]
 }

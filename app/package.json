@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node ../tools/build-curriculum.mjs",
     "build": "vite build",
     "test": "vitest run"
   },

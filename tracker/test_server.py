@@ -107,6 +107,27 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(st, 400)
 
     # ---- static / app ----
+    def test_reset_keeps_exact_previous_state_even_after_daily_backup(self):
+        _, cur = self.jreq("GET", "/api/state")
+        before = {"version": 6, "progressReset": 10, "days": {"3": {"minutes": 42}}}
+        st, written = self.jreq("PUT", "/api/state", {"rev": cur["rev"], "state": before})
+        self.assertEqual(st, 200)
+        exact = server.DATA.read_bytes()
+        prior = set(server.DATA_DIR.glob("before-reset-*.json"))
+        st, _ = self.jreq("PUT", "/api/state", {"rev": written["rev"], "state": {"version": 6, "progressReset": 11, "days": {}}})
+        self.assertEqual(st, 200)
+        backups = set(server.DATA_DIR.glob("before-reset-*.json")) - prior
+        self.assertEqual(len(backups), 1)
+        self.assertEqual(next(iter(backups)).read_bytes(), exact)
+
+    def test_mentor_uses_v2_lesson_and_stage_sources(self):
+        path = self.tmp / "v2.json"
+        path.write_text(json.dumps({"version": 2, "days": [], "optionalDays": [{"day": 2000, "title": "Concurrency", "stageId": "systems", "lesson": {"goal": "Avoid deadlocks", "learn": "Processes", "apply": "Reproduce a race", "evidence": "Explain lock order", "resources": [{"title": "OSTEP"}]}}], "curriculum": {"goal": "Backend engineering", "stages": [{"id": "systems", "gate": ["Race test passes"], "sources": [{"title": "OSTEP", "scope": "Concurrency", "why": "Reason about shared state"}]}]}}))
+        with mock.patch.object(ai, "PLAN_FILE", path), mock.patch.object(ai, "_PLAN", {"mtime": None, "data": None}):
+            prompt = ai.system_instruction("chat", {"day": 2000})
+        for text in ("Avoid deadlocks", "Explain lock order", "OSTEP", "Race test passes", "Reason about shared state", "Backend engineering"):
+            self.assertIn(text, prompt)
+
     def test_app_serving(self):
         st, h, _ = self.req("GET", "/")
         self.assertEqual((st, h["Location"]), (302, "/app/"))
@@ -145,9 +166,23 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(next(x for x in r if x["day"] == 2)["words"], 3)
         self.assertFalse(list((self.root / "My-Study-Notes" / "Vol1").glob("*.tmp")))
 
+    def test_v2_lesson_notes_keep_stable_ids(self):
+        n = 4294968295
+        st, _ = self.jreq("PUT", f"/api/notes/vol1_cpp/{n}", {"text": "# v2 lesson\nkeep"})
+        self.assertEqual(st, 200)
+        st, r = self.jreq("GET", f"/api/notes/vol1_cpp/{n}")
+        self.assertEqual(r["text"], "# v2 lesson\nkeep")
+        _, listing = self.jreq("GET", "/api/notes/vol1_cpp")
+        self.assertIn(n, [x["day"] for x in listing])
+        st, asset = self.jreq("POST", f"/api/notes/vol1_cpp/assets?day={n}", PNG, {"Content-Type": "image/png"})
+        self.assertEqual(st, 200)
+        self.assertIn(f"day-{n}-", asset["path"])
+        doc, _ = notes.build_export_html("vol1_cpp", "day", [n], "v2")
+        self.assertIn("v2 lesson", doc)
+
     def test_traversal_rejected(self):
         bad = ["/api/notes/vol1_cpp/../x", "/api/notes/vol1_cpp/..%2F..%2Fx", "/api/notes/vol1_cpp/abc",
-               "/api/notes/vol1_cpp/0", "/api/notes/vol1_cpp/1000", "/api/notes/vol1_cpp/-1",
+               "/api/notes/vol1_cpp/0", "/api/notes/vol1_cpp/4294968296", "/api/notes/vol1_cpp/-1",
                "/api/notes/..%2Fvol1_cpp/1", "/api/notes/Vol1/1", "/api/notes/vol1_cpp%2F../1",
                "/api/notes/vol1-cpp/1", "/api/notes/vol1_cpp/1.5"]
         for p in bad:

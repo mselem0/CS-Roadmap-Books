@@ -12,7 +12,12 @@ export function dayProblems(d) {
 export function steps(d, blocks = DEFAULT_BLOCKS) {
   const P = dayProblems(d);
   const solveKeys = P.map(p => 'p:' + p.key).concat(d.exercises ? ['i:ex'] : [], d.extra ? ['i:extra'] : []);
-  const recallKeys = (d.recall || []).map((_, i) => 'q:' + i).concat(d.spaced ? ['i:sp'] : []);
+  const recallKeys = (d.recall || []).map((_, i) => 'q:' + i).concat(d.spaced ? ['i:sp'] : [], d.kind === 'lesson' ? ['i:close'] : []);
+  if (d.kind === 'lesson') return [
+    { id: 'learn', icon: 'read', label: 'افهم', min: blocks.read, keys: ['read'] },
+    { id: 'solve', icon: 'solve', label: 'طبّق', min: blocks.solve, keys: solveKeys },
+    { id: 'recall', icon: 'recall', label: 'استرجع', min: blocks.recall, keys: recallKeys },
+  ];
   if (d.kind === 'study') return [
     { id: 'read', icon: 'read', label: 'قراءة', min: blocks.read, keys: ['read'] },
     { id: 'solve', icon: 'solve', label: 'مسائل', min: blocks.solve, keys: solveKeys },
@@ -23,10 +28,11 @@ export function steps(d, blocks = DEFAULT_BLOCKS) {
   if (d.kind === 'project') return [
     { id: 'build', icon: 'build', label: 'المشروع', min: blocks.read + blocks.solve, keys: (d.project || []).map((_, i) => 'i:pj' + i) },
     { id: 'recall', icon: 'recall', label: 'مراجعة', min: blocks.recall, keys: recallKeys }];
-  return [
+  const review = [
     { id: 'solve', icon: 'redo', label: 'حل تاني', min: blocks.solve, keys: solveKeys },
     { id: 'recall', icon: 'recall', label: 'مراجعة', min: blocks.recall, keys: recallKeys.concat((d.checklist || []).map((_, i) => 'i:ck' + i)) },
     { id: 'video', icon: 'video', label: 'الفيديو', min: blocks.read, keys: ['i:video'] }];
+  return d.videoOptional ? review.filter(s => s.id !== 'video') : review;
 }
 
 export function keyDone(dayState, k) {
@@ -64,6 +70,7 @@ export function currentDay(plan, state) {
  * `gap` = whole calendar days since the last activity when > 1, else 0.
  */
 export function schedule(plan, state, today = todayIso()) {
+  if (plan.version >= 2 || state.settings?.weekdays) return weekdaySchedule(plan, state, today);
   const start = state.settings?.start, blocks = state.settings?.blocks;
   const span = planSpan(plan), nums = new Set(plan.days.map(d => d.day));
   const lastNum = Math.max(...nums), done = new Set();
@@ -104,4 +111,38 @@ export function schedule(plan, state, today = todayIso()) {
 
   const finish = dates[lastNum], originalFinish = start ? plannedDate(start, lastNum) : finish;
   return { dates, current: cur, currentDate, finish, originalFinish, shifted: diffDays(originalFinish, finish), gap, lastActive };
+}
+
+export const DEFAULT_WEEKDAYS = [0, 1, 2, 3, 4];
+export function studyWeekdays(settings = {}) {
+  const valid = [...new Set(settings.weekdays || DEFAULT_WEEKDAYS)].filter(n => Number.isInteger(n) && n >= 0 && n <= 6);
+  return valid.length ? valid : DEFAULT_WEEKDAYS;
+}
+export const isStudyDate = (date, weekdays) => weekdays.includes(new Date(date + 'T12:00:00Z').getUTCDay());
+export function nextStudyDate(date, weekdays) {
+  let out = date;
+  while (!isStudyDate(out, weekdays)) out = addDays(out, 1);
+  return out;
+}
+
+/** Calendar dates are projections, never evidence. Completed history is immutable on reschedule. */
+export function weekdaySchedule(plan, state, now = todayIso()) {
+  const weekdays = studyWeekdays(state.settings), dates = {}, done = new Map();
+  const start = state.settings?.start || now;
+  const initial = nextStudyDate(start, weekdays);
+  let original = initial;
+  plan.days.forEach(d => { if (dayDone(d, state.days?.[d.day], state.settings?.blocks)) done.set(d.day, state.days[d.day].doneAt || original); original = nextStudyDate(addDays(original, 1), weekdays); });
+  const cur = plan.days.find(d => !done.has(d.day));
+  const activity = [...Object.keys(state.activity || {}), ...done.values()].filter(d => d <= now).sort();
+  const lastActive = activity.at(-1) || null;
+  let chain = nextStudyDate(start > now ? start : now, weekdays);
+  if ([...done.values()].includes(now) && state.settings?.early !== cur?.day) chain = nextStudyDate(addDays(now, 1), weekdays);
+  if (state.settings?.early === cur?.day) chain = now;
+  for (const d of plan.days) {
+    if (done.has(d.day)) dates[d.day] = done.get(d.day);
+    else { dates[d.day] = chain; chain = nextStudyDate(addDays(chain, 1), weekdays); }
+  }
+  const finish = Object.values(dates).sort().at(-1) || now;
+  const originalFinish = (() => { let x = initial; for (let i = 1; i < plan.days.length; i++) x = nextStudyDate(addDays(x, 1), weekdays); return x; })();
+  return { dates, current: cur?.day ?? null, currentDate: cur ? dates[cur.day] : null, finish, originalFinish, shifted: diffDays(originalFinish, finish), gap: lastActive && diffDays(lastActive, now) > 1 ? diffDays(lastActive, now) : 0, lastActive };
 }

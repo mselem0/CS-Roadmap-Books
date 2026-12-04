@@ -5,3 +5,7 @@ tracker-data/
 app/node_modules/
 app/dist/
 My-Study-Notes/Exports/
+/.playwright-mcp
+.playwright-cli/
+app/.playwright-cli/
+tracker/__pycache__/

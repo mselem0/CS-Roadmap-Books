@@ -10,10 +10,10 @@ export async function aiStatus() {
 /** Context the server folds into the mentor's system prompt. */
 export function baseContext(extra = {}) {
   const s = getState(), g = game(s), cur = currentDay(PLAN, s);
-  const day = extra.dayNum ? PLAN.days.find(d => d.day === extra.dayNum) : cur;
+  const day = extra.dayNum ? [...PLAN.days, ...PLAN.optionalDays].find(d => d.day === extra.dayNum) : cur;
   return {
     volume: PLAN.id, volumeTitle: PLAN.title,
-    day: day ? { day: day.day, week: day.week, kind: day.kind, title: day.title, focus: day.focus, skim: day.skim, problems: day.problems, recall: day.recall, read: day.read } : null,
+    day: day ? { day: day.day, week: day.week, kind: day.kind, title: day.title, focus: day.focus, skim: day.skim, problems: day.problems, recall: day.recall, read: day.read, lesson: day.lesson, curriculumVersion: PLAN.version, stageId: day.stageId } : null,
     stats: { level: g.level, title: g.title.name, xp: g.xp, streak: g.streak.current, daysDone: g.counters.daysDone, totalDays: PLAN.days.length, solved: g.counters.solved, solo: g.counters.solo, hint: g.counters.hint, solution: g.counters.solution, currentDay: cur?.day ?? null },
     ...extra,
   };

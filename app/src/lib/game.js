@@ -5,10 +5,10 @@ import { dayDone, schedule } from '../game/plan.js';
 import { today } from '../game/dates.js';
 import { getState, update, touch, markActive } from '../sync/store.js';
 import { toast, floatXp, celebrate, play, AR } from './ui.jsx';
+import { buildPlan } from '../data/plan.js';
 
-export const PLAN = window.STUDY_VOLUME;
-export const PHASES = window.PLAN_PHASES;
-export const BY_NUM = new Map(PLAN.days.map(d => [d.day, d]));
+export const PLAN = buildPlan(window.STUDY_VOLUME);
+export const BY_NUM = new Map([...PLAN.days, ...PLAN.optionalDays].map(d => [d.day, d]));
 
 // The plan is small (≈50 days), so the game is simply recomputed on every render.
 export const game = (state = getState()) => computeGame(PLAN, state);
@@ -43,9 +43,8 @@ export function act(fn, anchor) {
   const after = getState();
   const g = game(after);
   const delta = g.xp - xpBefore;
-  const snd = after.settings.sound, muted = after.settings.muted;
-  if (delta > 0) { floatXp(delta, anchor); play(snd, 'tick', muted); }
-  rewardCheck(g);
+  // Progress is evidence, not a reason to interrupt studying with a celebration.
+  if (delta > 0 && after.settings.celebrations) floatXp(delta, anchor);
 }
 
 /** Announce new level / badges / earned rewards once, remembering them in state.seen. */

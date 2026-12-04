@@ -1,21 +1,23 @@
 import { describe, it, expect } from 'vitest';
-import { makeEntry, applyReview, reviewQueue, parseProblem, weekOf, weekRange, phaseStartWeek, weeklyTarget, solvedBetween, solvedTotal, practiceGates, mockThisWeek, behavioralProgress } from './practice.js';
+import { makeEntry, applyReview, reviewQueue, parseProblem, weekOf, weekRange, weeklyTarget, planProblemKeys, practiceGoal, currentStage, suggestNext, solvedBetween, solvedTotal, practiceGates, mockThisWeek, behavioralProgress, problemSummary, canonicalProblem, safeSubmission, deletePlanAttempt } from './practice.js';
 import { tally, XP } from './engine.js';
+import { buildPlan } from '../data/plan.js';
+import { finishProblem } from './views.js';
 
 const D = '2026-11-02';
 const base = (extra = {}) => ({ version: 6, settings: { start: D }, days: {}, retry: {}, activity: {}, practice: { log: {}, mocks: {}, stories: {}, prep: {} }, ...extra });
 const withLog = (...es) => base({ practice: { log: Object.fromEntries(es.map((e, i) => ['e' + i, e])), mocks: {}, stories: {}, prep: {} } });
 
 describe('makeEntry', () => {
-  it('solved alone is not queued for review', () => {
+  it('solved alone still needs spaced retrieval', () => {
     const e = makeEntry({ name: 'Two Sum', result: 'solo' }, D);
-    expect(e.due).toBeUndefined();
+    expect(e.due).toBe('2026-11-03');
   });
-  it('help or failure is due in 3 days, then 7', () => {
+  it('help or failure restarts 1, 7, 21 day intervals', () => {
     for (const result of ['hint', 'fail']) {
       const e = makeEntry({ name: 'X', result }, D);
-      expect(e.due).toBe('2026-11-05');
-      expect(e.rest).toEqual([7]);
+      expect(e.due).toBe('2026-11-03');
+      expect(e.rest).toEqual([7, 21]);
     }
   });
   it('keeps minutes only for timed solves', () => {
@@ -25,28 +27,30 @@ describe('makeEntry', () => {
 });
 
 describe('applyReview', () => {
-  it('walks 3 -> 7 -> cleared when solved alone each time', () => {
+  it('walks 1 -> 7 -> 21 -> cleared when solved alone each time', () => {
     let e = makeEntry({ name: 'X', result: 'fail' }, D);
     e = applyReview(e, 'solo', '2026-11-05');
     expect(e.due).toBe('2026-11-12');
     expect(e.cleared).toBeUndefined();
     e = applyReview(e, 'solo', '2026-11-12');
-    expect(e.cleared).toBe('2026-11-12');
+    expect(e.due).toBe('2026-12-03');
+    e = applyReview(e, 'solo', '2026-12-03');
+    expect(e.cleared).toBe('2026-12-03');
     expect(e.due).toBeUndefined();
-    expect(e.attempts).toHaveLength(2);
+    expect(e.attempts).toHaveLength(3);
   });
   it('restarts the cycle when help is needed again', () => {
     let e = makeEntry({ name: 'X', result: 'hint' }, D);
     e = applyReview(e, 'solo', '2026-11-05');
     e = applyReview(e, 'fail', '2026-11-12');
-    expect(e.due).toBe('2026-11-15');
-    expect(e.rest).toEqual([7]);
+    expect(e.due).toBe('2026-11-13');
+    expect(e.rest).toEqual([7, 21]);
   });
   it('does not mutate the original', () => {
     const e = makeEntry({ name: 'X', result: 'hint' }, D);
     applyReview(e, 'solo', '2026-11-05');
     expect(e.attempts).toEqual([]);
-    expect(e.rest).toEqual([7]);
+    expect(e.rest).toEqual([7, 21]);
   });
 });
 
@@ -60,9 +64,9 @@ describe('reviewQueue', () => {
     );
     st.retry = { 'lc:x': { src: 'lc', id: 'x', name: 'X', level: 'solution', due: '2026-11-04', rest: [] }, 'lc:y': { name: 'Y', due: '2026-11-04', cleared: '2026-11-04' } };
     const q = reviewQueue(st, '2026-11-06');
-    expect(q.map(x => x.name)).toEqual(['X', 'A']);
-    expect(q.map(x => x.kind)).toEqual(['plan', 'log']);
-    expect(reviewQueue(st, '2026-11-13').map(x => x.name)).toEqual(['X', 'A', 'C']);
+    expect(q.map(x => x.name)).toEqual(['A', 'X']);
+    expect(q.map(x => x.kind)).toEqual(['log', 'plan']);
+    expect(reviewQueue(st, '2026-11-13').map(x => x.name)).toEqual(['A', 'X', 'C']);
   });
   it('is empty for old progress without a practice bag', () => {
     expect(reviewQueue({ retry: {}, days: {} }, D)).toEqual([]);
@@ -77,19 +81,104 @@ describe('weeks and targets', () => {
     expect(weekRange(D, 2)).toEqual(['2026-11-09', '2026-11-15']);
     expect(weekOf(null, D)).toBe(1);
   });
-  it('derives phase 3 start from the phases data', () => {
-    expect(phaseStartWeek({ phases: [{ weeks: 7 }, { weeks: 10 }, { weeks: 12 }] }, 3)).toBe(18);
-    expect(phaseStartWeek(null)).toBe(18);
+});
+
+// Tiny curriculum shaped like the real stage order, one problem per lesson (a1 repeats a slug on purpose).
+const mkLesson = (id, slug) => ({ id, title: 'Lesson ' + id, learn: 'l', focus: 'f', apply: 'a', recall: 'q', problems: slug ? [['lc', slug, slug.toUpperCase(), 'idea']] : [] });
+const mkStage = (id, lessons) => ({ id, title: 'Stage ' + id, goal: 'g', gate: ['g'], sources: [], lessons });
+const ids = ['cpp', 'ds', 'algorithms', 'engineering', 'design', 'systems', 'backend', 'frontend', 'interview'];
+const curriculum = { version: 2, stages: ids.map((id, i) => mkStage(id, [mkLesson(id + '1', 'p-' + id), mkLesson(id + '2', i === 1 ? 'p-cpp' : 'q-' + id), { ...mkLesson(id + '-opt', 'opt-' + id), optional: true }])) };
+const plan = buildPlan({ id: 't', days: [] }, curriculum);
+const finishAll = (st, d) => { st.days[d.day] = { read: { done: true }, items: { extra: true, close: true }, problems: Object.fromEntries(d.problems.map(([a, b]) => [`${a}:${b}`, { level: 'solo' }])), recall: { 0: { grade: 'yes' } }, u: 1 }; };
+
+describe('stage-based rules', () => {
+  it('derives the goal from unique core problems (optional lessons and repeats excluded)', () => {
+    expect(planProblemKeys(plan).size).toBe(17); // 9 stages x 2, minus the repeated p-cpp
+    expect(practiceGoal(plan)).toBe(17);
+    expect(practiceGoal({ days: [] })).toBe(1);
   });
-  it('has a weekly target only from phase 3 onward', () => {
-    expect(weeklyTarget(10, 18, 30)).toBe(0);
-    expect(weeklyTarget(18, 18, 30)).toBe(12);
-    expect(weeklyTarget(30, 18, 30)).toBe(15);
+  it('weekly target: none in cpp, starts in ds, higher in algorithms and later', () => {
+    expect(weeklyTarget('cpp')).toBe(0);
+    expect(weeklyTarget('ds')).toBeGreaterThan(0);
+    expect(weeklyTarget('algorithms')).toBeGreaterThan(weeklyTarget('ds'));
+    expect(weeklyTarget('backend')).toBeGreaterThan(weeklyTarget('ds'));
   });
-  it('opens mocks at week 14 and behavioral prep at week 18', () => {
-    expect(practiceGates(13)).toEqual({ mocks: false, behavioral: false });
-    expect(practiceGates(14)).toEqual({ mocks: true, behavioral: false });
-    expect(practiceGates(18)).toEqual({ mocks: true, behavioral: true });
+  it('mocks open from algorithms, STAR/CV from backend, nothing is locked', () => {
+    expect(practiceGates(plan, 'cpp')).toMatchObject({ target: { open: false }, mocks: { open: false, from: 'Stage algorithms' }, behavioral: { open: false, from: 'Stage backend' } });
+    expect(practiceGates(plan, 'ds')).toMatchObject({ target: { open: true }, mocks: { open: false } });
+    expect(practiceGates(plan, 'algorithms').mocks.open).toBe(true);
+    expect(practiceGates(plan, 'algorithms').behavioral.open).toBe(false);
+    expect(practiceGates(plan, 'backend').behavioral.open).toBe(true);
+    expect(practiceGates(plan, 'interview')).toMatchObject({ mocks: { open: true }, behavioral: { open: true } });
+  });
+  it('current stage follows the first unfinished session, last stage when all done', () => {
+    const st = base();
+    expect(currentStage(plan, st).id).toBe('cpp');
+    for (const d of plan.days.filter(x => x.stageId === 'cpp')) finishAll(st, d);
+    expect(currentStage(plan, st).id).toBe('ds');
+    for (const d of plan.days) finishAll(st, d);
+    expect(currentStage(plan, st).id).toBe('interview');
+  });
+});
+
+describe('suggestNext', () => {
+  it('suggests the first problem of the current lesson on a fresh state, with its lesson title and link', () => {
+    const n = suggestNext(plan, base());
+    expect(n).toMatchObject({ key: 'lc:p-cpp', lessonTitle: 'Lesson cpp1', url: 'https://leetcode.com/problems/p-cpp/', reached: true });
+  });
+  it('prefers the earliest unsolved problem from lessons already reached', () => {
+    const st = base(), cpp = plan.days.filter(d => d.stageId === 'cpp');
+    finishAll(st, cpp[0]); // cpp1 done; the user is now on cpp2
+    st.days[cpp[0].day].problems['lc:p-cpp'] = { level: null, attempts: [{ id: 'x', at: D, result: 'solution', accepted: false }] }; // reached but unsolved
+    const n = suggestNext(plan, st);
+    expect(n.key).toBe('lc:p-cpp');
+    expect(n.reached).toBe(true);
+  });
+  it('moves to the next lesson when every reached problem is solved', () => {
+    const st = base(), d = plan.days;
+    st.practice.log.a = makeEntry({ name: 'x', url: 'https://leetcode.com/problems/P-CPP/', result: 'solo' }, D); // solved outside the plan
+    const n = suggestNext(plan, st);
+    expect(n.key).toBe('lc:q-cpp');
+    const first = d.find(x => x.stageId === 'cpp'); finishAll(st, first);
+    expect(suggestNext(plan, st).key).toBe('lc:q-cpp');
+  });
+  it('flags a later-lesson suggestion when the reached ones are solved', () => {
+    const st = base(), cpp = plan.days.filter(d => d.stageId === 'cpp');
+    st.practice.log.a = makeEntry({ name: 'x', url: 'https://leetcode.com/problems/p-cpp/', result: 'solo' }, D);
+    st.practice.log.b = makeEntry({ name: 'y', url: 'https://leetcode.com/problems/q-cpp/', result: 'solo' }, D);
+    const n = suggestNext(plan, st);
+    expect(n).toMatchObject({ key: 'lc:p-ds', reached: false });
+    expect(cpp.length).toBe(2);
+  });
+  it('returns null when everything is solved or no plan', () => {
+    const st = base();
+    for (const k of planProblemKeys(plan)) st.practice.log[k] = makeEntry({ name: k, url: `https://leetcode.com/problems/${k.slice(3)}/`, result: 'solo' }, D);
+    expect(suggestNext(plan, st)).toBeNull();
+    expect(suggestNext(null, st)).toBeNull();
+  });
+});
+
+describe('in-session attempts and the log share one canonical total', () => {
+  it('counts a problem once across plan attempt, review retry and a logged entry', () => {
+    const st = base(), d = plan.days[0], p = { src: 'lc', id: 'p-cpp', name: 'P', key: 'lc:p-cpp' };
+    st.days[d.day] = { items: {}, read: {}, problems: { [p.key]: { startedAt: 1 } }, recall: {}, u: 1 };
+    finishProblem(st, d.day, p, 'solo', { accepted: true }, { now: 5, date: D, id: 'a1' });
+    st.practice.log.l = makeEntry({ name: 'Two', url: 'https://leetcode.com/problems/P-CPP/', result: 'solo' }, '2026-11-10');
+    const sum = problemSummary(st);
+    expect(sum).toHaveLength(1);
+    expect(sum[0]).toMatchObject({ solved: true, independent: true, mastered: true }); // 8 days apart
+    expect(solvedTotal(st)).toBe(1);
+  });
+  it('queues a retry from an in-session attempt and dedupes it against the same logged problem', () => {
+    const st = base(), d = plan.days[0], p = { src: 'lc', id: 'p-cpp', name: 'P', key: 'lc:p-cpp' };
+    st.days[d.day] = { items: {}, read: {}, problems: { [p.key]: { startedAt: 1 } }, recall: {}, u: 1 };
+    finishProblem(st, d.day, p, 'hint', { accepted: true }, { now: 5, date: D, id: 'a1' });
+    let q = reviewQueue(st, '2026-11-03');
+    expect(q.map(x => x.kind)).toEqual(['plan']);
+    st.practice.log.l = makeEntry({ name: 'P', url: 'https://leetcode.com/problems/p-cpp/', result: 'hint' }, D);
+    q = reviewQueue(st, '2026-11-03');
+    expect(q).toHaveLength(1);
+    expect(reviewQueue(st, D)).toEqual([]); // not due yet
   });
 });
 
@@ -133,5 +222,60 @@ describe('xp for practice', () => {
     const t = tally(plan, st);
     expect(t.xp).toBe(XP.solo + XP.hint + XP.logFail + XP.mock + XP.story);
     expect(t.counters.solved).toBe(2);
+  });
+});
+
+
+describe('canonical evidence and mastery', () => {
+  it('deletes a mistaken plan attempt without erasing other evidence', () => {
+    const st = base({ days: { 1: { problems: { 'lc:x': { level: 'solo', attempts: [{ id: 'old', at: D, result: 'fail', accepted: false }, { id: 'mistake', at: D, result: 'solo', accepted: true }] } } } }, retry: { 'lc:x': { due: '2026-11-03', attempts: [] } } });
+    deletePlanAttempt(st, 1, 'lc:x', 'mistake', 5);
+    expect(solvedTotal(st)).toBe(0);
+    expect(st.days[1].problems['lc:x'].attempts[1].deleted).toBe(true);
+    expect(st.days[1].problems['lc:x'].level).toBeUndefined();
+    expect(st.days[1].problems['lc:x'].result).toBe('fail');
+    deletePlanAttempt(st, 1, 'lc:x', 'old', 6);
+    expect(st.retry['lc:x'].cleared).toBe(true);
+  });
+  it('AI-assisted or unaccepted reviews restart retrieval and cannot prove mastery', () => {
+    const e = makeEntry({ name: 'X', result: 'solo' }, D);
+    const r = applyReview(e, 'solo', '2026-11-10', 5, { accepted: true, aiHelp: true });
+    expect(r.due).toBe('2026-11-11');
+    expect(problemSummary(withLog(r))[0].mastered).toBe(false);
+    expect(applyReview(e, 'solo', '2026-11-10', 6, { accepted: false }).due).toBe('2026-11-11');
+  });
+  it('deduplicates repeated assignments and an external log by platform identity', () => {
+    const st = withLog(makeEntry({ name: 'Two Sum', url: 'https://leetcode.com/problems/two-sum/description/', result: 'solo', accepted: true }, D));
+    st.days = { 1: { problems: { 'lc:two-sum': { level: 'solo', at: D } } }, 2: { problems: { 'lc:two-sum': { level: 'hint', at: D } } } };
+    expect(solvedTotal(st)).toBe(1);
+    expect(problemSummary(st)[0].mastered).toBe(false);
+  });
+  it('requires accepted independent attempts separated by at least seven days', () => {
+    const st = base({ days: { 1: { problems: { 'lc:x': { level: 'solo', attempts: [
+      { at: D, result: 'solo', accepted: true },
+      { at: '2026-11-09', result: 'solo', accepted: true, aiHelp: true },
+      { at: '2026-11-10', result: 'solo', accepted: false },
+      { at: '2026-11-11', result: 'solo', accepted: true, deleted: true },
+    ] } } } } });
+    expect(problemSummary(st)[0]).toMatchObject({ solved: true, independent: true, mastered: false });
+    st.days[1].problems['lc:x'].attempts.push({ at: '2026-11-09', result: 'solo', accepted: true });
+    expect(problemSummary(st)[0].mastered).toBe(true);
+  });
+  it('does not count seen solutions or rejected submissions as solved', () => {
+    const st = withLog(makeEntry({ name: 'X', result: 'solution', accepted: true }, D), makeEntry({ name: 'Y', result: 'solo', accepted: false }, D));
+    expect(solvedTotal(st)).toBe(0);
+    expect(tally({ days: [] }, st).counters.solved).toBe(0);
+  });
+  it('same-day review clicks cannot advance the schedule or create mastery', () => {
+    const e = makeEntry({ name: 'X', result: 'solo' }, D);
+    expect(applyReview(e, 'solo', D)).toEqual(e);
+    const r = applyReview(e, 'solo', '2026-11-03');
+    expect(applyReview(r, 'solo', '2026-11-03')).toEqual(r);
+  });
+  it('recognizes both Codeforces URL forms and rejects unsafe submission links', () => {
+    expect(canonicalProblem('https://codeforces.com/contest/123/problem/A')).toBe('cf:123A');
+    expect(canonicalProblem('https://codeforces.com/problemset/problem/123/A')).toBe('cf:123A');
+    expect(safeSubmission('javascript:alert(1)')).toBe('');
+    expect(safeSubmission('https://leetcode.com.evil.test/submissions/1')).toBe('');
   });
 });

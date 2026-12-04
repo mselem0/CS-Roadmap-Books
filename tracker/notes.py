@@ -19,9 +19,9 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 MAX_PNG = 5 * 1024 * 1024
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 VOL_RE = re.compile(r"^vol(\d+)_[a-z]+$")
-DAY_RE = re.compile(r"^\d{1,3}$")
-NOTE_FILE_RE = re.compile(r"^day-(\d{2,3})\.md$")
-ASSET_RE = re.compile(r"^day-(\d{2,3})-(\d{1,4})\.png$")
+DAY_RE = re.compile(r"^\d{1,10}$")
+NOTE_FILE_RE = re.compile(r"^day-(\d{2,10})\.md$")
+ASSET_RE = re.compile(r"^day-(\d{2,10})-(\d{1,4})\.png$")
 SCOPES = ("day", "week", "chapter", "volume")
 _LOCK = threading.Lock()
 
@@ -48,7 +48,7 @@ def parse_day(day):
         n = int(day)
     else:
         raise NotesError("bad day")
-    if not 1 <= n <= 999:
+    if not 1 <= n <= 4_294_968_295:
         raise NotesError("bad day")
     return n
 

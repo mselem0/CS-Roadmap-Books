@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#f3eee3" />
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0D0C" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="رحلتي" />
   <link rel="icon" href="/app/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/app/icon-180.png" />
   <link rel="manifest" href="/app/manifest.webmanifest" />
+  <script>try{var t=JSON.parse(localStorage.getItem("rehlti-v6-local")).settings.theme;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
   <title>رحلتي — مذاكرة يوم بيوم</title>
   <script src="/study-days-data.js"></script>
-  <script src="/tracker/plan-data.js"></script>
 </head>
 <body>
   <div id="root"></div>

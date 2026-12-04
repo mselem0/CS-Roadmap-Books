@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { chat, aiStatus } from './api.js';
 import { mdToHtml } from '../lib/md.js';
 import { Icon } from '../lib/ui.jsx';
-import { insertIntoNote } from '../editor/NoteEditor.jsx';
+import { Button, Badge, EmptyState } from '../ui/components.jsx';
+import { IconButton } from '../ui/extra.jsx';
+const insertIntoNote = text => import('../editor/NoteEditor.jsx').then(m => m.insertIntoNote(text));
 import {
   createAudioRecorder, createSpeechSession, formatDuration,
   hasAudioRecorder, hasSpeechRecognition, speakText, stopSpeaking,
@@ -20,7 +22,7 @@ export function useAiStatus() {
 }
 
 export function NoKey() {
-  return <div class="ai-empty"><span class="ai-orb" /><b>المرشد لسه نايم</b><p class="muted">حط مفتاح Gemini من ⚙️ الإعدادات، وهيصحى ويبقى جنبك في كل صفحة.</p></div>;
+  return <div class="ai-empty"><EmptyState icon="mentor" title="المرشد لسه نايم" text="حط مفتاح Gemini من الإعدادات، وهيصحى ويبقى جنبك في كل صفحة." /></div>;
 }
 
 export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], intro, canAddToNotes }) {
@@ -246,21 +248,13 @@ export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], 
   return (
     <div class="chat">
       <div class="chat-top">
-        <button
-          type="button"
-          class={'btn sm ' + (live ? 'seal' : 'ghost')}
-          onClick={toggleLive}
-          disabled={!canStt && !live}
-          title={canStt ? 'محادثة صوتية لايف موفّرة للتوكنز (تتكلم والمرشد يرد بالصوت)' : 'المتصفح مش بيدعم التعرف الصوتي المباشر — استخدم زرار الريكورد'}
-        >
-          <Icon name="live" size={14} />
-          <span>{live ? 'لايف شغال' : 'وضع لايف'}</span>
-        </button>
-        <span class="chip chat-eco" title="الكلام بيتحوّل لنص على جهازك قبل الإرسال لتوفير التوكنز">⚡ موفّر للتوكنز</span>
+        <Button size="sm" variant={live ? 'filled' : 'tinted'} icon="live" onClick={toggleLive} disabled={!canStt && !live}
+          title={canStt ? 'محادثة صوتية لايف موفّرة للتوكنز (تتكلم والمرشد يرد بالصوت)' : 'المتصفح مش بيدعم التعرف الصوتي المباشر — استخدم زرار الريكورد'}>
+          {live ? 'لايف شغال' : 'وضع لايف'}
+        </Button>
+        <span title="الكلام بيتحوّل لنص على جهازك قبل الإرسال لتوفير التوكنز"><Badge tone="green">موفّر للتوكنز</Badge></span>
         <span class="spacer" />
-        {msgs.length > 0 && !busy && (
-          <button type="button" class="btn ghost sm" onClick={() => { stopSpeaking(); setMsgs([]); store(persistKey, []); }}>محادثة جديدة</button>
-        )}
+        {msgs.length > 0 && !busy && <Button size="sm" variant="plain" onClick={() => { stopSpeaking(); setMsgs([]); store(persistKey, []); }}>محادثة جديدة</Button>}
       </div>
 
       {live && (
@@ -278,12 +272,12 @@ export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], 
           </div>
           <div class="live-actions">
             {livePhase === 'listening' && liveTranscript && (
-              <button type="button" class="btn sm" onClick={flushLiveSpeech}>ابعت فوراً</button>
+              <Button size="sm" variant="tinted" onClick={flushLiveSpeech}>ابعت فوراً</Button>
             )}
             {livePhase === 'speaking' && (
-              <button type="button" class="btn sm" onClick={interruptLiveSpeaking}>قاطع</button>
+              <Button size="sm" variant="tinted" onClick={interruptLiveSpeaking}>قاطع</Button>
             )}
-            <button type="button" class="btn ghost sm" onClick={stopLiveSession}>إيقاف</button>
+            <Button size="sm" variant="plain" onClick={stopLiveSession}>إيقاف</Button>
           </div>
         </div>
       )}
@@ -291,9 +285,8 @@ export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], 
       <div class="chat-list" ref={list}>
         {!msgs.length && !live && (
           <div class="chat-intro">
-            <span class="ai-orb" />
-            <p class="muted">{intro}</p>
-            {suggestions.length > 0 && <div class="sugs">{suggestions.map(s => <button key={s} class="chip sug" onClick={() => send(s)}>{s}</button>)}</div>}
+            <EmptyState icon="mentor" title="اسأل المرشد" text={intro}
+              action={suggestions.length > 0 && <div class="sugs">{suggestions.map(s => <button key={s} type="button" class="chip-btn sug" onClick={() => send(s)}>{s}</button>)}</div>} />
           </div>
         )}
         {msgs.map((m, i) => (
@@ -303,15 +296,9 @@ export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], 
                   <div class="bubble" dangerouslySetInnerHTML={{ __html: mdToHtml(m.text) || '<span class="dots"><i></i><i></i><i></i></span>' }} />
                   {m.text && !busy && (
                     <div class="msg-foot">
-                      <button type="button" class={'btn ghost sm msg-act' + (speakingIdx === i ? ' on' : '')} onClick={() => toggleSpeakMsg(i, m.text)} title={speakingIdx === i ? 'وقف القراءة' : 'اسمع الرد'}>
-                        <Icon name="volume" size={13} />
-                        <span>{speakingIdx === i ? 'إيقاف' : 'اسمع'}</span>
-                      </button>
+                      <Button size="sm" variant="plain" icon="volume" class={'msg-act' + (speakingIdx === i ? ' on' : '')} onClick={() => toggleSpeakMsg(i, m.text)} title={speakingIdx === i ? 'وقف القراءة' : 'اسمع الرد'}>{speakingIdx === i ? 'إيقاف' : 'اسمع'}</Button>
                       {canAddToNotes && (
-                        <button type="button" class="btn ghost sm msg-act" onClick={() => insertIntoNote(`\n> 🤖 ${m.text.replace(/\n/g, '\n> ')}\n`)}>
-                          <Icon name="notes" size={13} />
-                          <span>ضيف للنوتس</span>
-                        </button>
+                        <Button size="sm" variant="plain" icon="notes" class="msg-act" onClick={() => insertIntoNote(`\n> 🤖 ${m.text.replace(/\n/g, '\n> ')}\n`)}>ضيف للنوتس</Button>
                       )}
                     </div>
                   )}
@@ -329,11 +316,8 @@ export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], 
             {recState.kind === 'audio' ? `بيسجّل ريكورد… ${formatDuration(recState.ms)}` : 'بيسمع كلامك…'}
           </span>
           <span class="spacer" />
-          <button type="button" class="btn ghost sm" onClick={() => stopRecord(false)}>إلغاء</button>
-          <button type="button" class="btn seal sm" onClick={() => stopRecord(true)}>
-            <Icon name="send" size={14} />
-            <span>{recState.kind === 'audio' ? 'ابعت الريكورد' : 'تم'}</span>
-          </button>
+          <Button size="sm" variant="plain" onClick={() => stopRecord(false)}>إلغاء</Button>
+          <Button size="sm" icon="send" onClick={() => stopRecord(true)}>{recState.kind === 'audio' ? 'ابعت الريكورد' : 'تم'}</Button>
         </div>
       ) : (
         <form class="chat-in" onSubmit={e => { e.preventDefault(); send(); }}>
@@ -350,13 +334,11 @@ export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], 
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } }}
           />
           {(canRec || canStt) && !busy && (
-            <button type="button" class="btn ghost icon" onClick={startRecord} title="سجّل ريكورد صوتي" aria-label="تسجيل صوت">
-              <Icon name="mic" size={17} />
-            </button>
+            <IconButton icon="mic" label="تسجيل صوت" title="سجّل ريكورد صوتي" onClick={startRecord} />
           )}
           {busy
-            ? <button type="button" class="btn icon" onClick={() => abort.current?.abort()} aria-label="وقف"><Icon name="close" /></button>
-            : <button class="btn seal icon" aria-label="ابعت" disabled={!input.trim()}><Icon name="send" /></button>}
+            ? <IconButton icon="close" label="وقف" onClick={() => abort.current?.abort()} />
+            : <button type="submit" class="icon-btn send-btn" aria-label="ابعت" disabled={!input.trim()}><Icon name="send" size={18} /></button>}
         </form>
       )}
     </div>

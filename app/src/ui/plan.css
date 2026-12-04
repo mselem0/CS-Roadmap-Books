@@ -1,0 +1,45 @@
+/* Plan tab: stages, stage page, session preview. Logical properties only. */
+.plan-summary{display:flex;align-items:center;gap:var(--sp-5);padding:var(--sp-4) var(--sp-5)}
+.plan-summary>div:not(.ring){flex:1;display:flex;flex-direction:column}
+.plan-summary b{font-size:var(--t-title1);line-height:1.2}.plan-summary small{color:var(--label-2);font-size:var(--t-footnote)}
+.plan-current{display:flex;flex-direction:column;gap:var(--sp-2);background:linear-gradient(160deg,var(--surface),color-mix(in srgb,var(--tint) 7%,var(--surface)))}
+.plan-current h2{margin:0;font-size:var(--t-title2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.plan-current-meta{margin:0 0 var(--sp-2);color:var(--label-2);font-size:var(--t-subhead)}
+.plan-note{margin:0;text-align:center;color:var(--label-3);font-size:var(--t-footnote)}
+.hero-kicker{margin:0;font-size:var(--t-footnote);font-weight:600;color:var(--tint)}
+.hero-meta{margin:0}
+.ring-mini{font-size:.6875rem;font-weight:700}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4)}
+.stage-head-copy{display:flex;flex-direction:column;gap:var(--sp-1);align-items:flex-start;min-width:0}
+.stage-head-copy small{color:var(--label-2);font-size:var(--t-footnote)}.stage-head-copy p{margin:0;color:var(--label);font-size:var(--t-callout)}
+.stage-count{margin:calc(var(--sp-2) * -1) 0 0;padding-inline:var(--sp-1);color:var(--label-2);font-size:var(--t-footnote)}
+.session-groups{display:flex;flex-direction:column;gap:var(--sp-5)}
+.week-group{content-visibility:auto;contain-intrinsic-size:auto 320px}
+.day-no{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--label-2);font-size:var(--t-footnote);font-weight:600;flex:none}
+.day-no.done{background:var(--green);color:#fff}
+.plan-day.current .day-no{background:var(--tint);color:var(--on-tint)}
+.sources-wrap{display:flex;flex-direction:column}
+.source{border-block-end:.5px solid var(--separator)}.source:last-child{border:0}
+.source summary{list-style:none;display:flex;align-items:center;gap:var(--sp-3);min-height:var(--target);padding:var(--sp-3) var(--sp-4);cursor:pointer}
+.source summary::-webkit-details-marker{display:none}
+.source[open] .row-chev{transform:rotate(-90deg)}.source .row-chev{transition:transform var(--dur) var(--ease)}
+.source-body{padding:0 var(--sp-4) var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2);font-size:var(--t-callout)}
+.source-body p{margin:0}.source-body .muted{color:var(--label-2)}.source-body .btn-ui{align-self:flex-start}
+.mastery-gate{display:flex;flex-direction:column;gap:var(--sp-4)}
+.gate-lede{margin:0;color:var(--label-2);font-size:var(--t-callout)}
+.gate-evidence{display:flex;flex-direction:column;gap:var(--sp-2);font-size:var(--t-footnote);font-weight:600;color:var(--label-2)}
+.gate-evidence textarea{width:100%;padding:var(--sp-3);border:.5px solid var(--separator-strong);border-radius:var(--radius-m);background:var(--surface);color:var(--label);font:inherit;font-weight:400;font-size:var(--t-callout);resize:vertical}
+.gate-list{padding:0}
+.gate-check{cursor:pointer;align-items:flex-start}
+.gate-check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--tint);flex:none}
+.gate-check input:disabled{opacity:.4}
+.session-head{display:flex;flex-direction:column;gap:var(--sp-2)}
+.session-head h1{margin:0;font-size:var(--t-title1);line-height:1.4;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.session-goal{margin:0;color:var(--label-2);font-size:var(--t-callout)}
+.session-head .btn-ui{margin-block-start:var(--sp-2)}
+.block-text{align-items:flex-start;line-height:1.7;font-size:var(--t-callout)}
+.block-body{flex:1;min-width:0;overflow-wrap:anywhere}
+a.row-hit{text-decoration:none}
+.row-icon:has(>.day-no),.row-icon:has(>.ring){background:none;width:auto;height:auto;border-radius:0}
+
+.stage-filter{display:flex;align-items:center;gap:var(--sp-2);margin-block:calc(var(--sp-1) * -1)}.stage-filter-label{font-size:var(--t-footnote);color:var(--label-3)}

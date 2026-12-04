@@ -1,10 +1,21 @@
-# Engineering study tracker
+# رحلتي — وصف المنتج الحالي
 
-## Platform
-Local Arabic RTL web page, static HTML/CSS/JavaScript, no account or backend.
+## المرجع والنطاق
 
-## Users and purpose
-Mohamed wants a detailed measurable path to solving LeetCode problems, preparing for software interviews and building professional engineering skills. User approved C++ for algorithms, Python backend for applied development and a calm Arabic interface.
+المنهج الذي يعرضه التطبيق هو الإصدار 2 في [`app/src/data/curriculum.js`](app/src/data/curriculum.js)، وتُبنى منه خطة العرض في [`app/src/data/plan.js`](app/src/data/plan.js). يتضمن 9 مراحل موزعة على ملفات لكل مرحلة في `app/src/data/stages/` (cpp، ds، algorithms، engineering، design، systems، backend، frontend، interview) وتجمعها `curriculum.js`: إضافات C++ v2 (10 جلسات)، هياكل البيانات 50، الخوارزميات 47، هندسة البرمجيات 24، التصميم 29، النظم 55، Backend 36، Frontend 28 (+1 اختيارية)، والمقابلات 23؛ أي نحو 343 جلسة أساسية يومية. [`Study_Plan.md`](Study_Plan.md) أرشيف خطة سابقة، وليس مصدر بيانات التطبيق.
 
-## Constraints
-Preserve the former library page and its storage. New progress must distinguish reading, independent work and demonstrated competency. No promise of employment or universal interview success. External resources open only at user action. Local-first storage with portable backups. Mobile and keyboard support.
+## الإيقاع والتقدم
+
+خطة الوقت 15 ساعة أسبوعيًا: 3 ساعات في كل من 5 أيام يحددها المستخدم. المدة الواقعية نحو 343 جلسة، أي قرابة 69 أسبوعًا (نحو 16 شهرًا) بمعدل 5 جلسات أسبوعيًا، مع تقدم مشروط بالإتقان وبلا موعد نهائي؛ لا تحوّل المراحل إلى جدول أسابيع أو تاريخ انتهاء مضمون؛ التقدير الفعلي متغير، وبوابات المهارة تتطلب إكمال الجلسات وتقديم دليل لكل معيار. مشاهدة فيديو أو إنهاء مادة لا تعني إتقانها. التقدم المسجل في مشاهدة الدورات منفصل عن إثبات المهارة.
+
+## دليل مسائل المنصات الخارجية
+
+لا يتصل التطبيق بحسابات منصات المسائل ولا يستورد نتائجها. يسجل المستخدم المحاولة والقبول ذاتيًا، ويحدد هل حل بمفرده أو بمساعدة/حل، وهل استخدم مساعدة ذكاء اصطناعي، مع الوقت والتعقيد ورابط الإرسال اختياريًا. توحيد الهوية المعيارية يمنع تضخيم العدّ عند ظهور المسألة في أكثر من موضع. الإتقان يحتاج حلين مستقلين بلا مساعدة AI يفصل بينهما 7 أيام على الأقل؛ وهو مؤشر تعلم وليس ضمانًا للقبول الوظيفي.
+
+## التخزين والسلامة
+
+تُحفظ حالة التقدم وتُزامن مع خدمة التتبع المحلية، مع تخزين محلي عند انقطاعها. صدّر نسخة JSON قبل إعادة الضبط أو استعادة نسخة. قبل الاستعادة ينزّل التطبيق نسخة من الحالة الحالية؛ الاستعادة تستبدل سجل التقدم مع إبقاء تعليقات الكتب والإعدادات الحالية. إعادة ضبط التقدم تمسح تسجيلات الدراسة والتمرين والتقييمات، وتُبقي النوتس الخارجية وتعليقات/حبر الكتب والإعدادات. تبقى معرّفات أيام PDF القديمة ومراسيها ثابتة خلال ترقية المنهج.
+
+## التشغيل والتحقق
+
+من مجلد `app/`: `npm install` ثم `npm run dev -- --host 127.0.0.1` للتشغيل المحلي، و`npm run build` للبناء، و`npm test` للاختبارات. خطوة ما قبل البناء تولّد `tracker/curriculum-v2.json` من ملف المنهج ذاته للاستخدام خارج واجهة التطبيق.

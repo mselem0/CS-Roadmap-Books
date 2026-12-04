@@ -20,6 +20,7 @@ import { sql } from '@codemirror/lang-sql';
 import { php } from '@codemirror/lang-php';
 import { python } from '@codemirror/lang-python';
 import { AR } from '../lib/ui.jsx';
+import { SegmentedControl, Button, EmptyState } from '../ui/components.jsx';
 import { formatCodeBlock } from './formatCode.js';
 
 const LANGS = [
@@ -31,20 +32,20 @@ const LANGS = [
 ];
 
 const highlight = HighlightStyle.define([
-  { tag: [t.keyword, t.controlKeyword, t.modifier, t.operatorKeyword], color: 'var(--seal)' },
-  { tag: [t.typeName, t.className, t.standard(t.typeName)], color: 'var(--sky)' },
-  { tag: [t.string, t.special(t.string)], color: 'var(--moss)' },
-  { tag: [t.number, t.bool, t.null], color: 'var(--gold)' },
-  { tag: [t.comment, t.lineComment, t.blockComment], color: 'var(--ink-3)', fontStyle: 'italic' },
-  { tag: [t.function(t.variableName), t.function(t.propertyName), t.macroName], color: 'var(--ink)', fontWeight: '700' },
-  { tag: [t.processingInstruction, t.meta], color: 'var(--seal)', fontWeight: '700' },
-  { tag: t.heading, color: 'var(--seal)', fontWeight: '700' },
+  { tag: [t.keyword, t.controlKeyword, t.modifier, t.operatorKeyword], color: 'var(--tint)' },
+  { tag: [t.typeName, t.className, t.standard(t.typeName)], color: 'var(--blue)' },
+  { tag: [t.string, t.special(t.string)], color: 'var(--tint)' },
+  { tag: [t.number, t.bool, t.null], color: 'var(--orange)' },
+  { tag: [t.comment, t.lineComment, t.blockComment], color: 'var(--label-3)', fontStyle: 'italic' },
+  { tag: [t.function(t.variableName), t.function(t.propertyName), t.macroName], color: 'var(--label)', fontWeight: '700' },
+  { tag: [t.processingInstruction, t.meta], color: 'var(--tint)', fontWeight: '700' },
+  { tag: t.heading, color: 'var(--tint)', fontWeight: '700' },
   { tag: t.strong, fontWeight: '700' },
   { tag: t.emphasis, fontStyle: 'italic' },
-  { tag: t.monospace, fontFamily: '"JetBrains Mono", monospace', color: 'var(--sky)' },
-  { tag: [t.link, t.url], color: 'var(--sky)', textDecoration: 'underline' },
-  { tag: t.quote, color: 'var(--ink-2)', fontStyle: 'italic' },
-  { tag: t.list, color: 'var(--gold)', fontWeight: '700' },
+  { tag: t.monospace, fontFamily: '"JetBrains Mono", monospace', color: 'var(--blue)' },
+  { tag: [t.link, t.url], color: 'var(--blue)', textDecoration: 'underline' },
+  { tag: t.quote, color: 'var(--label-2)', fontStyle: 'italic' },
+  { tag: t.list, color: 'var(--orange)', fontWeight: '700' },
 ]);
 
 export const notesUrl = (vol, day) => `/api/notes/${vol}/${day}`;
@@ -52,6 +53,8 @@ const localKey = (vol, day) => `rehlti-note-${vol}-${day}`;
 export const wordCount = s => (s.replace(/```[\s\S]*?```/g, ' ').match(/[\p{L}\p{N}]+/gu) || []).length;
 
 const codeLineDeco = Decoration.line({ attributes: { dir: 'ltr', class: 'cm-codeblock-line' } });
+const rtlLineDeco = Decoration.line({ attributes: { dir: 'rtl' } });
+const ltrLineDeco = Decoration.line({ attributes: { dir: 'ltr' } });
 const fencedCodeLtr = ViewPlugin.fromClass(class {
   constructor(v) { this.decorations = this.build(v); }
   update(u) { if (u.docChanged || u.viewportChanged) this.decorations = this.build(u.view); }
@@ -72,7 +75,21 @@ const fencedCodeLtr = ViewPlugin.fromClass(class {
         },
       });
     }
-    return Decoration.set(out, true);
+    // Every other line follows its first strong character, so "# عنوان" is RTL
+    // (with the # on the right) while English/code prose stays LTR.
+    const dirs = [];
+    for (const { from, to } of v.visibleRanges) {
+      for (let pos = from; pos <= to;) {
+        const line = v.state.doc.lineAt(pos);
+        if (!seen.has(line.from)) {
+          const strong = /[\p{L}]/u.exec(line.text);
+          const rtl = strong && /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(strong[0]);
+          dirs.push((rtl ? rtlLineDeco : ltrLineDeco).range(line.from));
+        }
+        pos = line.to + 1;
+      }
+    }
+    return Decoration.set(out.concat(dirs), true);
   }
 }, { decorations: v => v.decorations });
 
@@ -287,11 +304,11 @@ export function NoteEditor({ vol, day, template, legacy, onWords, compact }) {
         }
       }, 700);
     };
-    const report = text => {
+    const report = (text, edited = true) => {
       const n = wordCount(text);
       setWords(n);
       setDocText(text);
-      onWords?.(n);
+      if (edited) onWords?.(n);
     };
 
     (async () => {
@@ -382,9 +399,9 @@ export function NoteEditor({ vol, day, template, legacy, onWords, compact }) {
         view.current.dispatch({ changes: { from: end, insert: extra } });
       }
       const initial = view.current.state.doc.toString();
-      report(initial);
+      report(initial, false);
       setStatus(initial === template ? 'ملف جديد' : 'متحفظ ✓');
-      if (initial === template && template) save(initial);
+      // Merely previewing a lesson must not create a note or study activity.
     })();
 
     const onInsert = e => {
@@ -407,12 +424,9 @@ export function NoteEditor({ vol, day, template, legacy, onWords, compact }) {
     <div class={'note vscode' + (compact ? ' compact' : '')}>
       <div class="note-bar">
         <span class="mono faint" dir="ltr">day-{String(day).padStart(2, '0')}.md</span>
-        <div class="seg note-mode">
-          <button type="button" class={mode === 'edit' ? 'on' : ''} onClick={() => setMode('edit')}>محرر</button>
-          <button type="button" class={mode === 'preview' ? 'on' : ''} onClick={() => setMode('preview')}>معاينة</button>
-        </div>
+        <SegmentedControl items={[{ id: 'edit', label: 'محرر' }, { id: 'preview', label: 'معاينة' }]} value={mode} onChange={setMode} label="وضع المحرر" />
         <span class="spacer" />
-        <span class="faint num" style={{ fontSize: 12 }}>{AR(words)} كلمة · {status}</span>
+        <span class="note-status num" role="status">{AR(words)} كلمة · {status}</span>
       </div>
 
       {mode === 'edit' && (
@@ -421,8 +435,8 @@ export function NoteEditor({ vol, day, template, legacy, onWords, compact }) {
           <button type="button" class="nt-btn" onClick={() => view.current && wrap(view.current, '**')} title="عريض (Cmd+B)"><b>B</b></button>
           <button type="button" class="nt-btn" onClick={() => view.current && wrap(view.current, '*')} title="مائل (Cmd+I)"><i>I</i></button>
           <button type="button" class="nt-btn mono" onClick={() => view.current && wrap(view.current, '`')} title="كود في السطر (Cmd+E)">{'</>'}</button>
-          <button type="button" class="nt-btn mono" onClick={() => view.current && wrap(view.current, '\n```cpp\n', '\n```\n')} title="بلوك C++ (Cmd+Shift+C)">C++</button>
-          <button type="button" class="nt-btn" onClick={() => view.current && formatNoteCode(view.current)} title="تنسيق الكود وإصلاح علامات التنصيص (Shift+Alt+F)">✨ تنسيق</button>
+          <button type="button" class="nt-btn mono" onClick={() => view.current && wrap(view.current, '\n```cpp\n', '\n```\n')} title="بلوك C++ (Cmd+Shift+C)"><bdi dir="ltr">C++</bdi></button>
+          <button type="button" class="nt-btn" onClick={() => view.current && formatNoteCode(view.current)} title="تنسيق الكود وإصلاح علامات التنصيص (Shift+Alt+F)">تنسيق</button>
           <button type="button" class="nt-btn" onClick={() => view.current && prefixLine(view.current, '- ')} title="نقطة">•</button>
           <button type="button" class="nt-btn" onClick={() => view.current && prefixLine(view.current, '- [ ] ')} title="مهمة">☑</button>
           <span class="spacer" />
@@ -445,9 +459,7 @@ export function NoteEditor({ vol, day, template, legacy, onWords, compact }) {
               e.currentTarget.value = '';
             }}
           />
-          <button type="button" class="nt-btn img" onClick={() => fileIn.current?.click()} title="ارفع سكرين شوت أو اسحبه جوا المحرر">
-            🖼️ صورة
-          </button>
+          <Button size="sm" variant="tinted" class="nt-img" onClick={() => fileIn.current?.click()} title="ارفع سكرين شوت أو اسحبه جوا المحرر" icon="plus">صورة</Button>
         </div>
       )}
 
@@ -459,11 +471,9 @@ export function NoteEditor({ vol, day, template, legacy, onWords, compact }) {
       />
 
       {mode === 'preview' && (
-        <div
-          class="note-preview"
-          dir="rtl"
-          dangerouslySetInnerHTML={{ __html: renderPreviewHtml(docText, resolveImage) }}
-        />
+        docText.trim()
+          ? <div class="note-preview" dir="rtl" dangerouslySetInnerHTML={{ __html: renderPreviewHtml(docText, resolveImage) }} />
+          : <div class="note-preview"><EmptyState icon="notes" title="النوتس فاضية" text="اكتب أي حاجة في المحرر وهتظهر هنا." action={<Button variant="tinted" size="sm" onClick={() => setMode('edit')}>ارجع للمحرر</Button>} /></div>
       )}
     </div>
   );

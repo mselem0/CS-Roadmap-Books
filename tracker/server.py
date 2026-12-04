@@ -10,6 +10,8 @@ Progress lives in tracker-data/progress.json (gitignored), written atomically, w
 
 Also: /app/ (built frontend from app/dist, SPA fallback), /api/notes/... (tracker/notes.py),
 /api/ai/... (Gemini proxy, tracker/ai.py — the key never reaches the browser).
+POST /api/ai/usage/reset -> resets only this app's local Gemini request count for today;
+                            does not change Google's quota or billing.
 Stdlib only. Usage: python3 tracker/server.py [port]
 """
 import json
@@ -19,6 +21,7 @@ import re
 import socket
 import sys
 import threading
+import time
 from datetime import date
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -71,6 +74,12 @@ def store(doc):
     backup = DATA_DIR / f"backup-{date.today().isoformat()}.json"
     if DATA.exists() and not backup.exists():
         backup.write_bytes(DATA.read_bytes())
+    if DATA.exists():
+        previous = load()
+        if (previous.get("state") or {}).get("progressReset", 0) != (doc.get("state") or {}).get("progressReset", 0):
+            # Keep the exact pre-reset/restore state, even after the daily backup was made.
+            stamp = str(time.time_ns())
+            (DATA_DIR / f"before-reset-{stamp}.json").write_bytes(DATA.read_bytes())
     tmp = DATA.with_suffix(".tmp")
     tmp.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, DATA)
@@ -251,6 +260,8 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path, query = split_url(self.path)
+        if path == "/api/ai/usage/reset":
+            return self._json(200, ai.reset_requests_today())
         if path == "/api/notes/export":
             body = self._read_json()
             if not isinstance(body, dict):

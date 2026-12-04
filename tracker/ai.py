@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "tracker-data"
-PLAN_FILE = ROOT / "study-days-data.js"
+PLAN_FILE = ROOT / "tracker" / "curriculum-v2.json"
 GOOGLE = "https://generativelanguage.googleapis.com/v1beta/models/"
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 MODEL_RE = re.compile(r"^[a-zA-Z0-9._-]{1,80}$")
@@ -119,6 +119,17 @@ def requests_today():
     return int(u.get(date.today().isoformat(), 0)) if isinstance(u, dict) else 0
 
 
+def reset_requests_today():
+    """Reset only this app's local request counter for the current day."""
+    with _LOCK:
+        u = _read_json(_usage_path(), {})
+        if not isinstance(u, dict):
+            u = {}
+        u.pop(date.today().isoformat(), None)
+        _write_private(_usage_path(), u)
+    return status()
+
+
 def count_request():
     with _LOCK:
         u = _read_json(_usage_path(), {})
@@ -167,7 +178,7 @@ def _find_day(ctx_day):
     except (TypeError, ValueError):
         return None
     plan = load_plan() or {}
-    for d in plan.get("days", []):
+    for d in plan.get("days", []) + plan.get("optionalDays", []):
         if d.get("day") == n:
             return d
     return None
@@ -177,11 +188,12 @@ def _clip(v, n):
     return v[:n] if isinstance(v, str) else ""
 
 
-PERSONA = """إنت "المِنتور": مدرّس علوم حاسب مصري، بتكلم طالب بيذاكر C++ والأساسيات (هو web developer أصلًا وعارف PHP/JS).
+PERSONA = """إنت "المِنتور": مدرّس علوم حاسب مصري، بتكلم web developer بيقوي C++ وحل المسائل والأنظمة وLaravel وReact عشان يبني منتجات ويستعد للمقابلات.
 - اتكلم بالعامية المصرية، باختصار ووضوح، والمصطلحات التقنية تفضل بالإنجليزي (pointer, reference, vector, time complexity...).
 - الكود والأوامر في code blocks بـ Markdown، ومن غير ما تترجم أسماء الـ identifiers.
 - شجّع التفكير قبل الإجابة، واسأل سؤال واحد يفتح دماغه لما يكون مفيد.
-- متطوّلش: نقط قصيرة أحسن من فقرات طويلة. متختلقش أرقام صفحات أو مصادر."""
+- متطوّلش: نقط قصيرة أحسن من فقرات طويلة. متختلقش أرقام صفحات أو مصادر.
+- مشاهدة كورس أو تعليم مهمة مكتملة مش دليل إتقان. فرّق بين الحل المستقل والمساعدة، والتقييم الذاتي والتحقق من منصة خارجية. الالتزام ١٥ ساعة أسبوعيًا والتقدم حسب الدليل، مش وعد بموعد توظيف."""
 
 MODE_RULES = {
     "chat": "الوضع: سؤال عام. جاوب على قد السؤال واربطه بخطة اليوم لو ليها علاقة.",
@@ -213,10 +225,20 @@ def system_instruction(mode, context):
         parts.append(MODE_RULES.get(mode, MODE_RULES["chat"]))
     plan = load_plan()
     if plan:
-        parts.append(f"المجلد: {plan.get('title', '')} ({len(plan.get('days', []))} يوم).")
+        parts.append(f"المنهج v{plan.get('version', 1)}: {plan.get('curriculum', {}).get('goal', plan.get('title', ''))} ({len(plan.get('days', []))} جلسة أساسية قابلة للتكرار).")
     d = _find_day(ctx.get("day"))
     if d:
-        lines = [f"اليوم الحالي {d.get('day')} (أسبوع {d.get('week')}): {d.get('title', '')}"]
+        lines = [f"الجلسة {d.get('sequence', 'اختيارية')}: {d.get('title', '')}"]
+        lesson = d.get("lesson")
+        if isinstance(lesson, dict):
+            for key, label in (("goal", "الهدف"), ("learn", "التعلم"), ("apply", "التطبيق"), ("evidence", "دليل الإنجاز")):
+                if lesson.get(key):
+                    lines.append(label + ": " + str(lesson[key]))
+            lines.append("المصادر المحددة: " + json.dumps(lesson.get("resources", []), ensure_ascii=False))
+        stage = next((s for s in (plan.get("curriculum") or {}).get("stages", []) if s.get("id") == d.get("stageId")), None)
+        if stage:
+            lines.append("بوابة إتقان المرحلة: " + " | ".join(stage.get("gate", [])))
+            lines.append("اختيار المصادر ونطاقها: " + json.dumps(stage.get("sources", []), ensure_ascii=False))
         if d.get("focus"):
             lines.append("ركّز على: " + " | ".join(map(str, d["focus"])))
         if d.get("problems"):

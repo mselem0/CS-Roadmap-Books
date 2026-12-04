@@ -1,8 +1,8 @@
 // The game, derived entirely from progress state: XP, level, title, streak + ❄️ saves, badges,
 // unlocks and user-defined real rewards. Nothing here is stored, so it can never drift.
 import { addDays, diffDays, today as todayIso } from './dates.js';
-import { dayDone, plannedDate } from './plan.js';
-import { logEntries, mockEntries, RESULTS } from './practice.js';
+import { dayDone, plannedDate, studyWeekdays, isStudyDate } from './plan.js';
+import { logEntries, mockEntries, RESULTS, problemSummary } from './practice.js';
 
 export const XP = { read: 30, solo: 40, hint: 25, solution: 10, retrySolo: 20, recall: 5, notes: 15, quizPerPoint: 4, day: 50, video: 80, phase: 500, logFail: 10, mock: 60, story: 15, prep: 10 };
 export const NOTES_MIN_WORDS = 150;
@@ -70,6 +70,9 @@ export function tally(plan, state) {
   add(mockEntries(state).length * XP.mock, 'مقابلة تجريبية', null);
   add(Object.values(state.practice?.stories || {}).filter(x => x?.done).length * XP.story, 'قصة STAR', null);
   add(Object.values(state.practice?.prep || {}).filter(x => x?.done).length * XP.prep, 'تجهيز', null);
+  const unique = problemSummary(state);
+  c.solved = unique.filter(p => p.solved).length;
+  c.solo = unique.filter(p => p.independent).length;
   const phaseDone = c.daysDone === plan.days.length && plan.days.length > 0;
   if (phaseDone) add(XP.phase, 'مرحلة كاملة', null);
   return { ledger, counters: c, phaseDone, xp: ledger.reduce((a, e) => a + e.xp, 0) };
@@ -91,7 +94,7 @@ export function streakInfo(plan, state, now = todayIso()) {
   const lastDay = diffDays(start, now);
   for (let i = 0; i <= lastDay; i++) {
     const date = addDays(start, i), n = i + 1;
-    const isStudy = planned.has(n) || n > span; // after the volume's weeks every day counts
+    const isStudy = plan.version >= 2 ? isStudyDate(date, studyWeekdays(state.settings)) : planned.has(n) || n > span; // after the volume's weeks every day counts
     const active = date in act;
     if (active) run++;
     else if (isStudy && date !== now) {
@@ -111,23 +114,23 @@ export function streakInfo(plan, state, now = todayIso()) {
 
 export const BADGES = [
   { id: 'first-step', icon: '👣', name: 'أول خطوة', desc: 'خلّصت أول يوم', test: g => g.c.daysDone >= 1 },
-  { id: 'week-one', icon: '🗓️', name: 'أسبوع كامل', desc: 'خلّصت أول ٦ أيام', test: g => g.c.daysDone >= 6 },
-  { id: 'streak-7', icon: '🔥', name: 'نار هادية', desc: '٧ أيام ورا بعض', test: g => g.s.longest >= 7 },
-  { id: 'streak-30', icon: '🌋', name: 'نار ما بتطفاش', desc: '٣٠ يوم ورا بعض', test: g => g.s.longest >= 30 },
+  { id: 'week-one', icon: '🗓️', name: 'أسبوع كامل', desc: 'خلّصت أول 6 أيام', test: g => g.c.daysDone >= 6 },
+  { id: 'streak-7', icon: '🔥', name: 'نار هادية', desc: '7 أيام ورا بعض', test: g => g.s.longest >= 7 },
+  { id: 'streak-30', icon: '🌋', name: 'نار ما بتطفاش', desc: '30 يوم ورا بعض', test: g => g.s.longest >= 30 },
   { id: 'clean-week', icon: '🧊', name: 'من غير إنقاذ', desc: 'أسبوع كامل من غير ما تصرف ❄️', test: g => g.s.cleanWeeks >= 1 },
-  { id: 'solved-10', icon: '🧩', name: 'عشرة', desc: '١٠ مسائل اتحلت', test: g => g.c.solved >= 10 },
-  { id: 'solved-50', icon: '🏔️', name: 'خمسين', desc: '٥٠ مسألة اتحلت', test: g => g.c.solved >= 50 },
-  { id: 'solved-100', icon: '💯', name: 'المية', desc: '١٠٠ مسألة اتحلت', test: g => g.c.solved >= 100 },
-  { id: 'solo-10', icon: '💪', name: 'لوحدي', desc: '١٠ مسائل من غير hint', test: g => g.c.solo >= 10 },
-  { id: 'solo-50', icon: '🦾', name: 'دماغ مستقلة', desc: '٥٠ مسألة من غير hint', test: g => g.c.solo >= 50 },
+  { id: 'solved-10', icon: '🧩', name: 'عشرة', desc: '10 مسائل اتحلت', test: g => g.c.solved >= 10 },
+  { id: 'solved-50', icon: '🏔️', name: 'خمسين', desc: '50 مسألة اتحلت', test: g => g.c.solved >= 50 },
+  { id: 'solved-100', icon: '💯', name: 'المية', desc: '100 مسألة اتحلت', test: g => g.c.solved >= 100 },
+  { id: 'solo-10', icon: '💪', name: 'لوحدي', desc: '10 مسائل من غير hint', test: g => g.c.solo >= 10 },
+  { id: 'solo-50', icon: '🦾', name: 'دماغ مستقلة', desc: '50 مسألة من غير hint', test: g => g.c.solo >= 50 },
   { id: 'hint-free', icon: '🎯', name: 'يوم نضيف', desc: 'كل مسائل يوم لوحدك', test: g => g.c.hintFreeDays >= 1 },
-  { id: 'retry-10', icon: '🔁', name: 'بيرجع أقوى', desc: '١٠ إعادات اتحلت لوحدك', test: g => g.c.retrySolo >= 10 },
+  { id: 'retry-10', icon: '🔁', name: 'بيرجع أقوى', desc: '10 إعادات اتحلت لوحدك', test: g => g.c.retrySolo >= 10 },
   { id: 'first-pointer', icon: '👉', name: 'أول pointer', desc: 'خلّصت يوم الـ pointers الأول', test: g => g.done(23) },
   { id: 'linked-list', icon: '🔗', name: 'Linked List من الصفر', desc: 'Reverse Linked List لوحدك', test: g => g.level('lc:reverse-linked-list') === 'solo' },
   { id: 'clear-mind', icon: '🧠', name: 'دماغ صافية', desc: 'كل أسئلة مراجعة يوم «فاهم»', test: g => g.c.allClearDays >= 1 },
   { id: 'quiz-100', icon: '🏅', name: 'كويز كامل', desc: 'جبت الدرجة النهائية في كويز', test: g => g.c.quizPerfect >= 1 },
-  { id: 'notes-10', icon: '📓', name: 'كشكول', desc: '١٠ أيام نوتس محترمة', test: g => g.c.notesDays >= 10 },
-  { id: 'deep-focus', icon: '⏳', name: 'تركيز عميق', desc: '٣ ساعات متسجلة في يوم', test: g => g.c.focus3h >= 1 },
+  { id: 'notes-10', icon: '📓', name: 'كشكول', desc: '10 أيام نوتس محترمة', test: g => g.c.notesDays >= 10 },
+  { id: 'deep-focus', icon: '⏳', name: 'تركيز عميق', desc: '3 ساعات متسجلة في يوم', test: g => g.c.focus3h >= 1 },
   { id: 'first-video', icon: '🎥', name: 'على الهوا', desc: 'سجّلت أول فيديو', test: g => g.c.videos >= 1 },
   { id: 'builder', icon: '🛠️', name: 'بنّاء', desc: 'خلّصت يوم المشروع', test: g => g.done(46) },
   { id: 'phase-cpp', icon: '🏁', name: 'قرية C++', desc: 'خلّصت مرحلة C++ كلها', test: g => g.phaseDone },

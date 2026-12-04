@@ -51,6 +51,7 @@ const TOOLS = [
   ['eraser', 'ممحاة', 'eraser', '0'],
 ];
 
+const CORE_TOOLS = new Set(['pan', 'highlight', 'note']);
 const INK_TOOLS = new Set(['highlight', 'pen', 'underline', 'rect', 'arrow']);
 
 const FILTERS = {
@@ -61,7 +62,7 @@ const FILTERS = {
 
 
 // «⋯ عرض»: view-mode, filter, ruler, stylus, crop and fullscreen live here (same handlers as before).
-function ViewMenu({ children }) {
+function ViewMenu({ children, label = 'عرض', title = 'خيارات العرض' }) {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState({ top: 0, left: 8 });
   const btn = useRef(null), box = useRef(null);
@@ -76,16 +77,54 @@ function ViewMenu({ children }) {
   const toggle = () => {
     if (!open && btn.current) {
       const r = btn.current.getBoundingClientRect();
-      setPos({ top: r.bottom + 6, left: Math.max(8, Math.min(r.left, window.innerWidth - 268)) });
+      const up = r.top > window.innerHeight / 2; // bottom toolbars open upwards
+      setPos({ ...(up ? { bottom: window.innerHeight - r.top + 6 } : { top: r.bottom + 6 }), left: Math.max(8, Math.min(r.left, window.innerWidth - 268)) });
     }
     setOpen(o => !o);
   };
   return (
     <span class="vm-wrap">
-      <button ref={btn} class={'btn sm ghost' + (open ? ' on' : '')} onClick={toggle} aria-haspopup="true" aria-expanded={open} title="خيارات العرض">
-        <span aria-hidden="true">⋯</span><span class="v-lbl">عرض</span>
+      <button ref={btn} class={'btn sm ghost' + (open ? ' on' : '')} onClick={toggle} aria-haspopup="true" aria-expanded={open} title={title}>
+        <Icon name="more" size={16} /><span class="v-lbl">{label}</span>
       </button>
-      {open && <div ref={box} class="vm-menu card" role="group" aria-label="خيارات العرض" style={{ top: pos.top + 'px', left: pos.left + 'px' }}>{children}</div>}
+      {open && <div ref={box} class="vm-menu card" role="group" aria-label={title} style={{ top: pos.top != null ? pos.top + 'px' : 'auto', bottom: pos.bottom != null ? pos.bottom + 'px' : 'auto', left: pos.left + 'px' }}>{children}</div>}
+    </span>
+  );
+}
+
+function AdvancedToolsMenu({ tool, onSelect }) {
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState({ top: 0, left: 8 });
+  const btn = useRef(null), box = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); btn.current?.focus(); } };
+    const onDown = e => { if (!box.current?.contains(e.target) && !btn.current?.contains(e.target)) setOpen(false); };
+    window.addEventListener('keydown', onKey, true);
+    document.addEventListener('pointerdown', onDown, true);
+    return () => { window.removeEventListener('keydown', onKey, true); document.removeEventListener('pointerdown', onDown, true); };
+  }, [open]);
+  const toggle = () => {
+    if (!open && btn.current) {
+      const r = btn.current.getBoundingClientRect();
+      const up = r.top > window.innerHeight / 2; // bottom toolbars open upwards
+      setPos({ ...(up ? { bottom: window.innerHeight - r.top + 6 } : { top: r.bottom + 6 }), left: Math.max(8, Math.min(r.left, window.innerWidth - 268)) });
+    }
+    setOpen(o => !o);
+  };
+  return (
+    <span class="vm-wrap v-tools-overflow">
+      <button ref={btn} type="button" class={'btn sm ghost' + (open ? ' on' : '')} onClick={toggle} aria-haspopup="true" aria-expanded={open} title="أدوات الرسم والإضافة">
+        <Icon name="more" size={16} /><span>المزيد</span>
+      </button>
+      {open && <div ref={box} class="vm-menu card v-advanced-menu" role="group" aria-label="أدوات الرسم والإضافة" style={{ top: pos.top != null ? pos.top + 'px' : 'auto', bottom: pos.bottom != null ? pos.bottom + 'px' : 'auto', left: pos.left + 'px' }}>
+        <div class="vm-label">أدوات الرسم والإضافة</div>
+        {TOOLS.filter(([id]) => !CORE_TOOLS.has(id)).map(([id, label, icon, keyHint]) => (
+          <button key={id} type="button" class={'btn sm vm-item ' + (tool === id ? 'filter-on' : 'ghost')} onClick={() => { onSelect(id); setOpen(false); btn.current?.focus(); }} aria-pressed={tool === id} title={`${label} (${keyHint})`}>
+            <Icon name={icon} size={15} /><span class="vm-t">{label}</span><span class="spacer" /><kbd>{keyHint}</kbd>
+          </button>
+        ))}
+      </div>}
     </span>
   );
 }
@@ -929,7 +968,7 @@ function PageSurface({
     >
       {showMetaHead && (
         <div class="v-page-head">
-          <span class="num">صفحة {AR(pageIdx + 1)} من {AR(total)} <small class="faint">· ص {AR(bookPage)}</small></span>
+          <span class="num">PDF {AR(pageIdx + 1)} من {AR(total)} <small class="faint">· الكتاب ص {AR(bookPage)}</small></span>
           <span class="spacer" />
           {(strokesCount > 0 || notesList.length > 0 || stampsList.length > 0 || textsList.length > 0) && (
             <span class="v-page-badges num">
@@ -1218,6 +1257,7 @@ function TranslationPopover({ state, onClose, onQuery, onAddToNote, onPlaceOnPag
 }
 
 export function Viewer({ pdf, pages, page, onPage, onLastPage, onText, onCrop, onAddToNote, done }) {
+  const [toolsOpen, setToolsOpen] = useState(true);
   const state = useStore();
   const stage = useRef(null);
   const jumpWrap = useRef(null);
@@ -1711,7 +1751,7 @@ export function Viewer({ pdf, pages, page, onPage, onLastPage, onText, onCrop, o
     <div class={'viewer' + (zen ? ' zen' : '')}>
       <div class="v-bar">
         <div class="v-group">
-          <button class="btn ghost icon" onClick={() => go(-1)} disabled={mode === 'spread' ? leftIdx === 0 : idx === 0} aria-label="الصفحة اللي قبل">→</button>
+          <button class="btn ghost icon" onClick={() => go(-1)} disabled={mode === 'spread' ? leftIdx === 0 : idx === 0} aria-label="الصفحة اللي قبل"><Icon name="back" size={18} /></button>
           <div class="v-jump-wrap" ref={jumpWrap}>
             <button
               class={'btn ghost sm v-count-btn' + (jumperOpen ? ' on' : '')}
@@ -1720,8 +1760,8 @@ export function Viewer({ pdf, pages, page, onPage, onLastPage, onText, onCrop, o
             >
               <span class="v-count num">
                 {mode === 'spread' && rightIdx !== null
-                  ? `صفحة ${AR(leftIdx + 1)}–${AR(rightIdx + 1)}`
-                  : `صفحة ${AR(idx + 1)}`}
+                  ? `PDF ${AR(leftIdx + 1)}–${AR(rightIdx + 1)}`
+                  : `PDF ${AR(idx + 1)}`}
                 {' '}
                 <span class="faint">من {AR(n)}</span>
               </span>
@@ -1743,8 +1783,8 @@ export function Viewer({ pdf, pages, page, onPage, onLastPage, onText, onCrop, o
                       class={'v-jump-item' + (m.i === idx ? ' on' : '')}
                       onClick={() => jumpTo(m.i)}
                     >
-                      <span class="num">صفحة {AR(m.i + 1)}</span>
-                      <small class="faint num">ص {AR(m.bp)}</small>
+                      <span class="num">PDF {AR(m.i + 1)}</span>
+                      <small class="faint num">الكتاب ص {AR(m.bp)}</small>
                       <span class="spacer" />
                       {m.bookmarked && <span title="علامة مرجعية">⭐</span>}
                       {m.strokes > 0 && <span class="num" title="تحديدات">{AR(m.strokes)} ✎</span>}
@@ -1757,7 +1797,7 @@ export function Viewer({ pdf, pages, page, onPage, onLastPage, onText, onCrop, o
               </div>
             )}
           </div>
-          <button class="btn ghost icon" onClick={() => go(1)} disabled={mode === 'spread' ? (rightIdx ?? leftIdx) >= n - 1 : idx >= n - 1} aria-label="الصفحة اللي بعد">←</button>
+          <button class="btn ghost icon" onClick={() => go(1)} disabled={mode === 'spread' ? (rightIdx ?? leftIdx) >= n - 1 : idx >= n - 1} aria-label="الصفحة اللي بعد"><Icon name="chevron" size={18} /></button>
         </div>
 
         <span class="spacer" />
@@ -1821,9 +1861,9 @@ export function Viewer({ pdf, pages, page, onPage, onLastPage, onText, onCrop, o
             <Icon name="bookmark" size={15} /><span class="vm-t">علامة مرجعية</span>
           </button>
             <div class="vm-zoom vm-narrow">
-          <button class="btn ghost icon" onClick={() => setZoom(z => z - 0.15)} aria-label="تصغير">−</button>
-          <button class="btn ghost sm num" onClick={() => setZoom(1)} title="ارجع للحجم الطبيعي">{AR(Math.round(zoom * 100))}%</button>
-          <button class="btn ghost icon" onClick={() => setZoom(z => z + 0.15)} aria-label="تكبير">+</button>
+          <button class="btn ghost icon" onClick={() => setZoom(z => z - 0.15)} disabled={zoom <= 0.6} aria-label="تصغير">−</button>
+          <button class="btn ghost sm num" onClick={() => setZoom(1)} title="ملاءمة عرض الصفحة">ملاءمة العرض · {AR(Math.round(zoom * 100))}%</button>
+          <button class="btn ghost icon" onClick={() => setZoom(z => z + 0.15)} disabled={zoom >= 2.6} aria-label="تكبير">+</button>
             </div>
             <div class="vm-label">طريقة العرض</div>
             <div class="seg v-modes" role="group" aria-label="طريقة العرض">
@@ -1878,31 +1918,35 @@ export function Viewer({ pdf, pages, page, onPage, onLastPage, onText, onCrop, o
           </button>
           </ViewMenu>
           <span class="v-wide">
-          <button class="btn ghost icon v-zoom" onClick={() => setZoom(z => z - 0.15)} aria-label="تصغير">−</button>
-          <button class="btn ghost sm v-zoom num v-zoom-pct" onClick={() => setZoom(1)} title="ارجع للحجم الطبيعي">{AR(Math.round(zoom * 100))}%</button>
-          <button class="btn ghost icon v-zoom" onClick={() => setZoom(z => z + 0.15)} aria-label="تكبير">+</button>
+          <button class="btn ghost icon v-zoom" onClick={() => setZoom(z => z - 0.15)} disabled={zoom <= 0.6} aria-label="تصغير">−</button>
+          <button class="btn ghost sm v-zoom num v-zoom-pct" onClick={() => setZoom(1)} title="ملاءمة عرض الصفحة">{AR(Math.round(zoom * 100))}%</button>
+          <button class="btn ghost icon v-zoom" onClick={() => setZoom(z => z + 0.15)} disabled={zoom >= 2.6} aria-label="تكبير">+</button>
           </span>
           {done
-            ? <span class="v-done">✓ متسجلة</span>
+            ? <button class="btn ghost sm v-finish" onClick={e => onLastPage(e.currentTarget)} title="إلغاء تسجيل القراءة"><Icon name="close" size={15} /><span class="v-lbl">إلغاء تسجيل القراءة</span></button>
             : <button class="btn ghost sm v-finish" onClick={e => onLastPage(e.currentTarget)} title="علّم قراءة النهارده خلصانة"><Icon name="check" size={15} /><span class="v-lbl">خلصت</span></button>}
         </div>
       </div>
 
-      <div class="v-tools-bar">
-        <div class="seg v-tools" role="group" aria-label="أدوات المذاكرة">
-          {TOOLS.map(([id, label, icon, keyHint]) => (
+      <div class={'v-tools-bar' + (toolsOpen ? '' : ' collapsed')}>
+        <button type="button" class="v-tools-toggle" onClick={() => setToolsOpen(o => !o)} aria-expanded={toolsOpen} aria-label="أدوات التعليم"><Icon name={toolsOpen ? 'close' : 'pen'} size={18} /></button>
+        <div class="seg v-tools" role="group" aria-label="أدوات القراءة الأساسية">
+          {TOOLS.filter(([id]) => CORE_TOOLS.has(id)).map(([id, label, icon, keyHint]) => (
             <button
+              type="button"
               key={id}
               class={tool === id ? 'on' : ''}
               onClick={() => selectTool(id)}
               title={`${label} (${keyHint})`}
               aria-label={label}
+              aria-pressed={tool === id}
             >
               <Icon name={icon} size={15} />
               <span class="v-tool-lbl">{label}</span>
             </button>
           ))}
         </div>
+        <AdvancedToolsMenu tool={tool} onSelect={selectTool} />
         <span class="spacer" />
         <div class="v-group v-history">
           <button class="btn ghost icon sm" disabled={!canUndo} onClick={() => undoPage(activeBookPage)} title="تراجع (Ctrl+Z)" aria-label="تراجع">
@@ -2066,7 +2110,7 @@ export function Viewer({ pdf, pages, page, onPage, onLastPage, onText, onCrop, o
       {atLastPage && (
         <div class="v-end">
           {done
-            ? <span>✓ القراءة متسجلة</span>
+            ? <><span>✓ القراءة متسجلة</span><button class="btn ghost sm" onClick={e => onLastPage(e.currentTarget)}>إلغاء تسجيل القراءة</button></>
             : <><span>آخر صفحة النهارده 👏</span><button class="btn seal sm" onClick={e => onLastPage(e.currentTarget)}>خلصت القراءة</button></>}
         </div>
       )}
