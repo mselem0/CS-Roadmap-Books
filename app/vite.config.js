@@ -4,7 +4,7 @@ import preact from '@preact/preset-vite';
 // Served by tracker/server.py at /app/. In dev, everything else is proxied to that server.
 const target = 'http://localhost:8765';
 export default defineConfig({
-  base: '/app/',
+  base: process.env.VITE_BASE || '/app/', // GitHub Pages build sets VITE_BASE
   plugins: [preact()],
   build: { outDir: 'dist', emptyOutDir: true, chunkSizeWarningLimit: 1500 },
   server: {
