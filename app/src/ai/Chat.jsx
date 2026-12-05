@@ -2,9 +2,11 @@
 // Includes token-saving Live Voice mode (on-device SpeechRecognition + TTS) and Voice Recording.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { chat, aiStatus } from './api.js';
+import { HINT_LEVELS, hintContext, hintRequestText, nextHintLevel } from './hint.js';
+import './hint.css';
 import { mdToHtml } from '../lib/md.js';
 import { Icon } from '../lib/ui.jsx';
-import { Button, Badge, EmptyState } from '../ui/components.jsx';
+import { Button, Badge, EmptyState, Bx, Sheet } from '../ui/components.jsx';
 import { IconButton } from '../ui/extra.jsx';
 const insertIntoNote = text => import('../editor/NoteEditor.jsx').then(m => m.insertIntoNote(text));
 import {
@@ -25,7 +27,57 @@ export function NoKey() {
   return <div class="ai-empty"><EmptyState icon="mentor" title="المرشد لسه نايم" text="حط مفتاح Gemini من الإعدادات، وهيصحى ويبقى جنبك في كل صفحة." /></div>;
 }
 
-export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], intro, canAddToNotes }) {
+const usedKey = k => 'rehlti-hint-used-' + k;
+const loadUsed = k => { try { return Math.min(5, Math.max(0, parseInt(localStorage.getItem(usedKey(k)) || '0', 10) || 0)); } catch { return 0; } };
+
+/** Compact 5-step ladder. Only the next level is enabled; level 4 needs pasted code; level 5 opens a confirm sheet. */
+function HintLadder({ problem, used, busy, code, setCode, onAsk }) {
+  const next = nextHintLevel(used), cur = next && HINT_LEVELS[next - 1];
+  const [confirm, setConfirm] = useState(false);
+  const state = n => (n <= used ? 'done' : n === next ? 'next' : 'locked');
+  const ask = n => { if (n === 5) setConfirm(true); else onAsk(n); };
+  return (
+    <div class="hint-bar">
+      <div class="hint-head"><b>سلّم التلميحات</b>{problem.name && <span class="muted"> — <Bx t={problem.name} /></span>}</div>
+      <div class="hint-steps" role="group" aria-label="سلّم التلميحات">
+        {HINT_LEVELS.map(l => {
+          const st = state(l.level), off = st === 'locked' || busy;
+          return (
+            <button key={l.level} type="button" class={'hint-step ' + st + (l.level === 5 ? ' sol' : '')} aria-disabled={st !== 'next' || busy ? 'true' : undefined}
+              aria-label={`المستوى ${l.level}: ${l.name}${st === 'done' ? '، تم استخدامه' : st === 'locked' ? '، مقفول لحد ما تستخدم اللي قبله' : ''}`}
+              title={l.desc} onClick={() => { if (st === 'next' && !busy && !(l.needsCode && !code.trim())) ask(l.level); }} data-off={off || undefined}>
+              <span class="n" aria-hidden="true">{st === 'done' ? '✓' : l.level}</span><span>{l.name}</span>
+            </button>
+          );
+        })}
+      </div>
+      {cur?.needsCode && (
+        <textarea class="hint-code" dir="ltr" rows={4} value={code} placeholder="الزق كودك هنا عشان المرشد يراجعه" aria-label="كودك للمراجعة" onInput={e => setCode(e.currentTarget.value)} />
+      )}
+      {cur && cur.level !== 5 && (
+        <Button size="sm" variant="tinted" icon="spark" disabled={busy || (cur.needsCode && !code.trim())} onClick={() => ask(cur.level)}>
+          {busy ? 'بيفكر…' : `اطلب تلميح: ${cur.name}`}
+        </Button>
+      )}
+      {cur?.level === 5 && <Button size="sm" variant="tinted" tone="danger" disabled={busy} onClick={() => ask(5)}>{busy ? 'بيفكر…' : 'اعرض الحل'}</Button>}
+      <Sheet open={confirm} onClose={() => setConfirm(false)} title="تشوف الحل الكامل؟" detents={['half']} variant="modal">
+        <div class="hint-confirm">
+          <p>الحل الكامل بيقلّل التعلم. جرّب التلميحات الأول، ولو شفته المحاولة هتتسجّل <b>«شوفت الحل»</b>.</p>
+          <div class="hint-confirm-actions">
+            <Button variant="plain" onClick={() => setConfirm(false)}>لا، هكمّل لوحدي</Button>
+            <Button tone="danger" onClick={() => { setConfirm(false); onAsk(5, true); }}>أيوه، شوفت الحل</Button>
+          </div>
+        </div>
+      </Sheet>
+    </div>
+  );
+}
+
+/**
+ * Props for the problem hint ladder: `problem` = { key, src, id, name, idea, url }; `onHintUsed(problemKey, level)` fires once a hint
+ * reply arrives (level 1..5; 5 = full solution, "شوفت الحل"). The consumer maps the max level to solo/hint/solution.
+ */
+export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], intro, canAddToNotes, problem, onHintUsed }) {
   const [msgs, setMsgs] = useState(() => load(persistKey));
   const [input, setInput] = useState(''), [busy, setBusy] = useState(false), [err, setErr] = useState(null);
   const [live, setLive] = useState(false);
@@ -33,6 +85,10 @@ export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], 
   const [liveTranscript, setLiveTranscript] = useState('');
   const [recState, setRecState] = useState(null); // null | { kind: 'stt' | 'audio', ms: number }
   const [speakingIdx, setSpeakingIdx] = useState(null);
+
+  const [used, setUsed] = useState(() => (problem ? loadUsed(problem.key) : 0));
+  const [code, setCode] = useState('');
+  useEffect(() => { setUsed(problem ? loadUsed(problem.key) : 0); setCode(''); }, [problem?.key]);
 
   const list = useRef(), abort = useRef(null);
   const speechRef = useRef(null), recorderRef = useRef(null), recTimerRef = useRef(0);
@@ -55,12 +111,12 @@ export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], 
     stopSpeaking();
   }, []);
 
-  async function send(text, { audio = null, voice = false, onReply = null } = {}) {
+  async function send(text, { audio = null, voice = false, onReply = null, hint = null, display = null } = {}) {
     const clean = (text ?? input).trim();
     if ((!clean && !audio) || busy) return;
     setErr(null);
     if (!audio && !voice) setInput('');
-    const displayUser = audio ? `🎤 رسالة صوتية (${formatDuration(audio.durationMs)})` : clean;
+    const displayUser = display || (audio ? `🎤 رسالة صوتية (${formatDuration(audio.durationMs)})` : clean);
     const nextStored = [...msgsRef.current, { role: 'user', text: displayUser }];
     // Only attach audio to the outgoing payload for this single turn (never persisted in history)
     const apiMsgs = (voice ? msgsRef.current.slice(-5) : msgsRef.current.slice(-11)).concat([
@@ -72,13 +128,15 @@ export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], 
     abort.current = new AbortController();
     let reply = '';
     try {
-      const ctx = { ...(getContext?.() || {}), ...(voice ? { voice: true } : {}) };
+      const base = { ...(getContext?.() || {}), ...(voice ? { voice: true } : {}) };
+      const prev = msgsRef.current.filter(m => m.role === 'model' && m.hint && m.text).map(m => m.text);
+      const ctx = hint ? hintContext(base, { problem, level: hint.level, code, previousHints: prev, confirm: hint.confirm }) : base;
       reply = await chat({
-        mode,
+        mode: hint ? 'hint' : mode,
         messages: apiMsgs,
         context: ctx,
         signal: abort.current.signal,
-        onText: (_, full) => setMsgs([...nextStored, { role: 'model', text: full }]),
+        onText: (_, full) => setMsgs([...nextStored, { role: 'model', text: full, ...(hint ? { hint: hint.level } : {}) }]),
       });
     } catch (e) {
       if (e.name !== 'AbortError') { setErr(e.message); setMsgs(nextStored); }
@@ -86,6 +144,16 @@ export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], 
     setBusy(false);
     setMsgs(m => { store(persistKey, m.filter(x => x.text)); return m; });
     if (reply) onReply?.(reply);
+    if (reply && hint && problem) {
+      try { localStorage.setItem(usedKey(problem.key), String(Math.max(loadUsed(problem.key), hint.level))); } catch { /* ignore */ }
+      setUsed(u => Math.max(u, hint.level));
+      onHintUsed?.(problem.key, hint.level);
+    }
+  }
+
+  function askHint(level, confirm = false) {
+    if (busy || !problem || level !== nextHintLevel(used)) return;
+    send(hintRequestText(level, problem.name), { hint: { level, confirm }, display: `${HINT_LEVELS[level - 1].name === 'الحل' ? 'شوفت الحل' : 'تلميح: ' + HINT_LEVELS[level - 1].name}` });
   }
 
   function stopLiveSession() {
@@ -181,9 +249,6 @@ export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], 
   async function startRecord() {
     if (busy || live) return;
     setErr(null);
-    if (canAudioRecorder) {
-      // Prefer direct audio clip when user taps record, or STT if audio recorder unavailable
-    }
     if (hasAudioRecorder()) {
       try {
         const rec = await createAudioRecorder();
@@ -257,6 +322,8 @@ export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], 
         {msgs.length > 0 && !busy && <Button size="sm" variant="plain" onClick={() => { stopSpeaking(); setMsgs([]); store(persistKey, []); }}>محادثة جديدة</Button>}
       </div>
 
+      {problem && <HintLadder problem={problem} used={used} busy={busy} code={code} setCode={setCode} onAsk={askHint} />}
+
       {live && (
         <div class={'live-panel ' + livePhase}>
           <div class="live-orb-wrap">
@@ -293,6 +360,7 @@ export function Chat({ mode = 'chat', persistKey, getContext, suggestions = [], 
           <div key={i} class={'msg ' + m.role}>
             {m.role === 'model'
               ? <>
+                  {m.hint === 5 && <Badge tone="orange">شوفت الحل</Badge>}
                   <div class="bubble" dangerouslySetInnerHTML={{ __html: mdToHtml(m.text) || '<span class="dots"><i></i><i></i><i></i></span>' }} />
                   {m.text && !busy && (
                     <div class="msg-foot">

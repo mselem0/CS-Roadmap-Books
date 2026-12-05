@@ -1,0 +1,16 @@
+/* Mistake picker + list (Problems, weekly review) and pattern badge row */
+.p-tags{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.btn-ui.lv.on{box-shadow:inset 0 0 0 2px currentColor}
+.pc-mentor{flex:1;min-height:60dvh;display:flex;flex-direction:column;margin-inline:calc(var(--sp-4) * -1)}
+.mk-panel{display:flex;flex-direction:column;gap:var(--sp-2)}
+.mk-box{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);border-radius:var(--radius-m);background:var(--red-soft)}
+.mk-q{margin:0;font-weight:700;color:var(--label)}
+.mk-chips{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.mk-chip{min-height:var(--target);padding:0 var(--sp-4);border:0;border-radius:var(--radius-pill);background:var(--surface);box-shadow:inset 0 0 0 .5px var(--separator-strong);color:var(--label);font-size:var(--t-subhead);cursor:pointer}
+.mk-chip[aria-pressed=true]{background:var(--tint-soft);box-shadow:inset 0 0 0 2px var(--tint);color:var(--tint);font-weight:600}
+.mk-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.mk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
+.mk-item{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding-inline-start:var(--sp-3);border-radius:var(--radius-s);background:var(--fill);min-height:var(--target)}
+.mk-item .icon-btn{width:var(--target);height:var(--target)}
+.mk-text{min-width:0;display:flex;flex-direction:column;font-size:var(--t-subhead)}
+.mk-note{color:var(--label-2);font-size:var(--t-footnote);overflow-wrap:anywhere}

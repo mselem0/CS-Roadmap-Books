@@ -2,6 +2,7 @@
 import { useStore, setUi } from '../sync/store.js';
 import { PLAN } from '../lib/game.js';
 import { todaySummary } from '../game/views.js';
+import { dueReviews } from '../game/fsrs.js';
 import { AR, Bx, Icon, fmtDate, mins } from '../lib/ui.jsx';
 import { Page, Card, Button, ListSection, ListRow, ProgressRing, Badge, EmptyState, Frac } from '../ui/index.js';
 import { openAccount } from '../ui/router.js';
@@ -15,6 +16,7 @@ const Stat = ({ icon, tone, value, label, onClick }) => {
 export function Today() {
   const state = useStore(), t = todaySummary(PLAN, state);
   const { cur, stage, gatePending } = t;
+  const reviewDue = dueReviews(state, PLAN).length; // plan + logged problems and recall cards
   const openStage = () => setUi({ screen: 'plan', stage: stage?.id });
   const start = (step = null) => setUi({ screen: 'study', viewDay: cur.day, step });
   const goal = cur?.lesson?.goal || (cur?.focus || []).slice(0, 2).join(' — ');
@@ -47,7 +49,7 @@ export function Today() {
     <section class="stats" aria-label="نظرة سريعة">
       <Stat icon="clock" value={mins(t.minutes)} label="آخر 7 أيام" />
       <Stat icon="flame" tone="orange" value={AR(t.streak)} label={t.streak === 1 ? 'يوم متتالي' : 'أيام متتالية'} />
-      <Stat icon="redo" tone={t.reviewDue ? 'tint' : ''} value={AR(t.reviewDue)} label="مراجعات مستحقة" onClick={() => setUi({ screen: 'practice' })} />
+      <Stat icon="redo" tone={reviewDue ? 'tint' : ''} value={AR(reviewDue)} label="مراجعات مستحقة" onClick={() => setUi({ screen: 'practice' })} />
     </section>
 
     {stage && <ListSection header="مرحلتك الحالية">

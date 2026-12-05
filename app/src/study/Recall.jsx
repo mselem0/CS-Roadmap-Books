@@ -8,6 +8,7 @@ import { aiJson, baseContext } from '../ai/api.js';
 import { Button, Card, Sheet } from '../ui/index.js';
 import { Check, pUrl } from './Problems.jsx';
 import { today } from '../game/dates.js';
+import { gradeRecall } from '../game/fsrs.js';
 import { PLAN } from '../lib/game.js';
 
 const GRADES = { yes: 'فاهم', partly: 'نص نص', no: 'لأ' };
@@ -50,13 +51,13 @@ export function RecallStep({ day }) {
   const s = state.days[day.day] || {};
   const [quiz, setQuiz] = useState(false), [grading, setGrading] = useState(false), [err, setErr] = useState(null);
   const setText = (i, v) => act(st => { const d = st.days[day.day] ||= {}; d.recall ||= {}; (d.recall[i] ||= {}).text = v; touch(d); });
-  const setGrade = (i, g, el) => act(st => { const d = st.days[day.day] ||= {}; d.recall ||= {}; const r = (d.recall[i] ||= {}); r.grade = r.grade === g ? null : g; touch(d); }, el);
+  const setGrade = (i, g, el) => act(st => { gradeRecall(st, day.day, i, st.days[day.day]?.recall?.[i]?.grade === g ? null : g, { date: today() }); }, el); // FSRS schedules the next review
   async function aiGrade() {
     setGrading(true); setErr(null);
     try {
       const questions = day.recall || [], answers = questions.map((_, i) => s.recall?.[i]?.text || '');
       const r = await aiJson('grade', baseContext({ dayNum: day.day, questions, answers }));
-      act(st => { const d = st.days[day.day] ||= {}; d.recall ||= {}; for (const it of r.items || []) { const x = (d.recall[it.index] ||= {}); x.ai = { verdict: it.verdict, feedback: it.feedback }; if (!x.grade && VERDICT[it.verdict]) x.grade = VERDICT[it.verdict][1]; } touch(d); });
+      act(st => { const d = st.days[day.day] ||= {}; d.recall ||= {}; for (const it of r.items || []) { const x = (d.recall[it.index] ||= {}); x.ai = { verdict: it.verdict, feedback: it.feedback }; if (!x.grade && VERDICT[it.verdict]) gradeRecall(st, day.day, it.index, VERDICT[it.verdict][1], { date: today() }); } touch(d); });
     } catch (e) { setErr(e.message); }
     setGrading(false);
   }
@@ -77,7 +78,7 @@ export function RecallStep({ day }) {
       })}
       {(day.recall || []).length > 0 && <div class="row"><Button variant="tinted" icon="mentor" disabled={grading || !answered} onClick={aiGrade}>{grading ? 'المرشد بيقرا…' : 'المرشد يصحّحلي'}</Button>{err && <span class="chat-err">{err}</span>}</div>}
       {day.kind === 'lesson' && <Card class="session-close"><b>اقفل الجلسة</b><p class="faint">سجّل دليل التطبيق في نوتسك، واكتب أصعب نقطة وأول خطوة للجلسة الجاية.</p><Check day={day} id="close">وثّقت الدليل والخطوة الجاية</Check></Card>}
-      {day.spaced && <Check day={day} id="sp">🔁 مسألة قديمة من غير ما تبص: <a href={pUrl(day.spaced[0], day.spaced[1])} target="_blank" rel="noopener"><bdi dir="ltr">{day.spaced[2]}</bdi> ↗</a></Check>}
+      {day.spaced && <Check day={day} id="sp">🔁 مسألة قديمة من غير ما تبص: <a href={pUrl(day.spaced[0], day.spaced[1])} target="_blank" rel="noopener"><Bx t={day.spaced[2]} /> ↗</a></Check>}
       {(day.checklist || []).length > 0 && <><h3 class="sec">✅ Checkpoint</h3>{day.checklist.map((t, i) => <Check key={i} day={day} id={'ck' + i}><Bx t={t} /></Check>)}</>}
       {quiz && <Quiz day={day} onClose={() => setQuiz(false)} />}
     </div>

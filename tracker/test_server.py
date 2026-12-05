@@ -316,7 +316,7 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(st, 200)
         self.assertTrue(h["Content-Type"].startswith("text/event-stream"))
         events = [json.loads(l[6:]) for l in raw.decode().split("\n") if l.startswith("data: ")]
-        self.assertEqual(events, [{"text": "أهلا "}, {"text": "pointer"}, {"done": True}])
+        self.assertEqual(events, [{"text": "أهلا pointer"}, {"done": True}])  # levels 1-3 are buffered for the code guard
         self.assertIn(":streamGenerateContent?alt=sse", seen["url"])
         self.assertIn("/models/gemini-3.5-flash-lite:", seen["url"])
         self.assertEqual(seen["key"], FAKE_KEY)
@@ -340,6 +340,76 @@ class ServerTest(unittest.TestCase):
         self.assertIn("403", ev[0]["error"])
         self.assertNotIn(FAKE_KEY.encode(), raw)
         ai.save_config({"apiKey": ""})
+
+    def _hint_sse(self, replies, context, body_extra=None):
+        """POST a hint chat with mocked Gemini returning each reply in turn; returns (events, payloads)."""
+        ai.save_config({"apiKey": FAKE_KEY})
+        payloads, it = [], iter(replies)
+
+        def fake_urlopen(req, timeout=None):
+            payloads.append(json.loads(req.data))
+            t = next(it)
+            return FakeResp([b"data: " + json.dumps({"candidates": [{"content": {"parts": [{"text": t}]}}]}).encode() + b"\r\n", b"\r\n"])
+
+        body = {"mode": "hint", "messages": [{"role": "user", "text": "ساعدني"}], "context": context}
+        body.update(body_extra or {})
+        try:
+            with mock.patch.object(ai.urllib.request, "urlopen", fake_urlopen):
+                st, h, raw = self.req("POST", "/api/ai/chat", body)
+        finally:
+            ai.save_config({"apiKey": ""})
+        self.assertEqual(st, 200)
+        self.assertNotIn(FAKE_KEY.encode(), raw)
+        return [json.loads(l[6:]) for l in raw.decode().split("\n") if l.startswith("data: ")], payloads
+
+    def test_hint_level_prompts(self):
+        for lvl, needle in ((1, "بسؤال"), (2, "الفكرة"), (3, "خطوات"), (4, "مراجعة كودك"), (5, "الحل")):
+            sysi = ai.system_instruction("hint", {"hintLevel": lvl, "code": "int main(){}"})
+            self.assertIn("مستوى التلميح " + "١٢٣٤٥"[lvl - 1], sysi)
+            self.assertIn(needle, sysi)
+        self.assertIn("ممنوع تمامًا أي كود", ai.system_instruction("hint", {"level": 1}))
+        self.assertIn("int main(){}", ai.system_instruction("hint", {"level": 4, "code": "int main(){}"}))
+        self.assertNotIn("int main(){}", ai.system_instruction("hint", {"level": 2, "code": "int main(){}"}))
+        self.assertEqual(ai.hint_level({"level": 99}), 5)
+        self.assertEqual(ai.hint_level({"level": "x"}), 1)
+        self.assertEqual(ai.hint_level({"hintLevel": 2}, level=4), 4)
+
+    def test_hint_guard_regenerates_once(self):
+        bad = "جرّب كده:\n```cpp\nint x;\n```"
+        ev, pl = self._hint_sse([bad, "فكّر في الـ prefix sums."], {"level": 2})
+        self.assertEqual(ev, [{"text": "فكّر في الـ prefix sums."}, {"done": True}])
+        self.assertEqual(len(pl), 2)
+        self.assertIn("ممنوع", pl[1]["systemInstruction"]["parts"][0]["text"])
+        self.assertNotIn("code block وده ممنوع", pl[0]["systemInstruction"]["parts"][0]["text"])
+
+    def test_hint_guard_strips_when_retry_still_codes(self):
+        bad = "ابدأ:\n```cpp\nint x;\n```\nوبعدين فكّر."
+        ev, pl = self._hint_sse([bad, bad + "\n```\nunclosed"], {"level": 3})
+        text = ev[0]["text"]
+        self.assertEqual(len(pl), 2)
+        self.assertNotIn("```", text)
+        self.assertNotIn("int x", text)
+        self.assertIn("وبعدين فكّر", text)
+
+    def test_hint_level_1_clean_single_call(self):
+        ev, pl = self._hint_sse(["لاحظ الـ constraints. إيه أصغر input ممكن؟"], {"level": 1})
+        self.assertEqual(len(pl), 1)
+        self.assertEqual(ev[-1], {"done": True})
+
+    def test_hint_level_4_and_5_not_guarded(self):
+        code = "الغلط في السطر ٣:\n```cpp\nint i = 0;\n```"
+        ev, pl = self._hint_sse([code], {"level": 4, "code": "for(int i=0;i<=n;i++)"})
+        self.assertEqual(len(pl), 1)
+        self.assertIn("```", ev[0]["text"])
+        self.assertIn("for(int i=0;i<=n;i++)", pl[0]["systemInstruction"]["parts"][0]["text"])
+
+    def test_hint_level_5_needs_confirm(self):
+        ev, pl = self._hint_sse([], {"level": 5})
+        self.assertEqual(pl, [])
+        self.assertIn("تأكيد", ev[0]["error"])
+        ev, pl = self._hint_sse(["```cpp\nint main(){}\n```"], {"level": 5, "confirmSolution": True})
+        self.assertEqual(len(pl), 1)
+        self.assertIn("```", ev[0]["text"])
 
     def test_ai_chat_without_key(self):
         st, h, raw = self.req("POST", "/api/ai/chat", {"mode": "chat", "messages": [{"role": "user", "text": "x"}]})

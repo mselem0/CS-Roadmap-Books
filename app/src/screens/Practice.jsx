@@ -1,4 +1,4 @@
-// تمرّن: solved/goal summary, "راجع النهارده" queue, suggested problem, recent log (detail sheet), mocks + STAR prep as sheets.
+// تمرّن: solved/goal summary, "راجع النهارده" FSRS queue (problems + recall), weak patterns, pattern drill, weekly review, suggested problem, recent log (detail sheet), mocks + STAR prep as sheets.
 import { useState } from 'preact/hooks';
 import { useStore, setUi, ui, touch } from '../sync/store.js';
 import { act } from '../lib/game.js';
@@ -10,6 +10,9 @@ import {
 import { AR, Bx, Icon, fmtDate, toast } from '../lib/ui.jsx';
 import { PLAN } from '../lib/game.js';
 import { LEVELS, pUrl } from '../study/Problems.jsx';
+import { dueReviews, gradeRecall } from '../game/fsrs.js';
+import { WeakSection, PatternDetail, DrillBody, WeeklyBody } from './PracticeInsights.jsx';
+import { patternName } from '../game/patterns.js';
 import { practiceInfo } from '../game/views.js';
 import { Page, Card, Button, ListSection, ListRow, ProgressRing, Badge, Sheet, SegmentedControl, EmptyState } from '../ui/index.js';
 import { Field, FieldGroup, IconButton } from '../ui/extra.jsx';
@@ -19,7 +22,8 @@ export { practiceInfo };
 
 const byDiff = Object.fromEntries(DIFFS);
 const newId = () => crypto.randomUUID?.() || String(Date.now());
-const Latin = ({ children }) => <bdi dir="ltr">{children}</bdi>;
+const Latin = ({ children }) => <Bx t={String(children)} />;
+const RECALL_GRADES = [['yes', 'فاهم'], ['partly', 'نص نص'], ['no', 'لأ']];
 const probName = r => (r.src === 'cf' ? `CF ${r.id} — ` : '') + r.name;
 
 /* ---------- summary ---------- */
@@ -41,24 +45,39 @@ function Summary({ info }) {
   </Card>;
 }
 
-/* ---------- review queue ---------- */
-function ReviewRow({ r }) {
+/* ---------- review queue (FSRS: plan retries, logged problems, recall cards) ---------- */
+const retrievHint = r => (r.overdue > 0 ? `متأخرة ${AR(r.overdue)} ${r.overdue === 1 ? 'يوم' : 'أيام'}` : `احتمال التذكر ${AR(Math.round(r.retrievability * 100))}%`);
+
+function RecallReviewRow({ r }) {
+  const grade = (g, el) => act(st => { gradeRecall(st, r.day, r.index, g, { date: today() }); }, el);
+  return <li class="pz-review" data-testid="review-recall">
+    <div class="pz-review-top"><span class="pz-name"><Bx t={r.name || 'سؤال استرجاع'} /></span></div>
+    <div class="pz-chips"><Badge>سؤال استرجاع · يوم {AR(r.day)}</Badge><Badge tone={r.overdue > 0 ? 'orange' : 'neutral'}>{retrievHint(r)}</Badge></div>
+    <div class="pz-answers" role="group" aria-label="افتكرتها إزاي؟">{RECALL_GRADES.map(([k, t]) => <Button key={k} variant="tinted" size="sm" onClick={e => grade(k, e.currentTarget)}>{t}</Button>)}</div>
+  </li>;
+}
+
+function ReviewRow({ r, state }) {
   const [accepted, setAccepted] = useState(true), [aiHelp, setAiHelp] = useState(false); // accepted defaults ON (solo/hint); fail never counts
-  const bag = st => (r.kind === 'log' ? st.practice.log : st.retry);
+  if (r.kind === 'recall') return <RecallReviewRow r={r} />;
+  const bag = st => (r.source === 'log' ? st.practice.log : st.retry);
+  const e = (r.source === 'log' ? state.practice?.log : state.retry)?.[r.key] || {};
   const solve = (level, el) => act(st => {
     const x = bag(st)[r.key];
     if (x) bag(st)[r.key] = { ...applyReview(x, level, today(), Date.now(), { accepted: accepted && level !== 'fail', aiHelp }), u: Date.now() };
   }, el);
   const defer = el => act(st => { const x = bag(st)[r.key]; if (x) { x.due = addDays(today(), 1); x.u = Date.now(); touch(x); } }, el);
-  const url = r.url || (r.src ? pUrl(r.src, r.id) : ''), was = LEVELS[r.level] || RESULTS[r.level] || RESULTS.fail;
-  return <li class="pz-review">
+  const url = e.url || (e.src ? pUrl(e.src, e.id) : ''), was = LEVELS[e.level] || RESULTS[e.level] || RESULTS.fail;
+  const title = e.src ? probName({ src: e.src, id: e.id, name: r.name }) : r.name;
+  return <li class="pz-review" data-testid="review-problem">
     <div class="pz-review-top">
-      {url ? <a class="pz-name" href={url} target="_blank" rel="noopener noreferrer"><Latin>{probName(r)}</Latin> ↗</a> : <span class="pz-name"><Latin>{probName(r)}</Latin></span>}
+      {url ? <a class="pz-name" href={url} target="_blank" rel="noopener noreferrer"><Latin>{title}</Latin> ↗</a> : <span class="pz-name"><Latin>{title}</Latin></span>}
       <Badge>{`آخر مرة: ${was.t}`}</Badge>
     </div>
+    <div class="pz-chips"><Badge tone={r.overdue > 0 ? 'orange' : 'neutral'}>{retrievHint(r)}</Badge></div>
     <div class="pz-chips" role="group" aria-label="تفاصيل المراجعة">
-      <button class="chip-btn" aria-pressed={accepted} onClick={() => setAccepted(!accepted)}>اتقبلت على المنصة</button>
-      <button class="chip-btn" aria-pressed={aiHelp} onClick={() => setAiHelp(!aiHelp)}><Bx t={"استخدمت AI"} /></button>
+      <button class="chip-btn pz-chip" aria-pressed={accepted} onClick={() => setAccepted(!accepted)}>اتقبلت على المنصة</button>
+      <button class="chip-btn pz-chip" aria-pressed={aiHelp} onClick={() => setAiHelp(!aiHelp)}><Bx t={"استخدمت AI"} /></button>
     </div>
     <div class="pz-answers" role="group" aria-label="حليتها تاني إزاي؟">
       {Object.entries(RESULTS).map(([k, v]) => <Button key={k} variant="tinted" size="sm" onClick={e => solve(k, e.currentTarget)}>{v.i} {k === 'hint' ? 'بـ hint' : v.t}</Button>)}
@@ -67,11 +86,11 @@ function ReviewRow({ r }) {
   </li>;
 }
 
-function ReviewList({ info }) {
-  const [all, setAll] = useState(false), q = info.queue;
+function ReviewList({ state }) {
+  const [all, setAll] = useState(false), q = dueReviews(state, PLAN, Date.now());
   if (!q.length) return <ListSection header="راجع النهارده" footer="مفيش مراجعة مستحقة النهارده."><ListRow icon="check" tone="green" title="خلّصت مراجعات النهارده" /></ListSection>;
-  return <ListSection header={<>راجع النهارده <Badge tone="orange">{AR(q.length)}</Badge></>} footer={q.length > 3 && !all ? 'ابدأ بثلاث مراجعات، والباقي محفوظ. أجّله بدل ما تزود حمل اليوم.' : null}>
-    {(all ? q : q.slice(0, 3)).map(r => <ReviewRow key={r.kind + r.key} r={r} />)}
+  return <ListSection header={<>راجع النهارده <Badge tone="orange">{AR(q.length)}</Badge></>} footer={q.length > 3 && !all ? 'ابدأ بثلاث مراجعات، والباقي محفوظ. الأضعف تذكرًا أولًا.' : null}>
+    {(all ? q : q.slice(0, 3)).map(r => <ReviewRow key={r.kind + r.key} r={r} state={state} />)}
     {q.length > 3 && <ListRow icon="redo" tone="plain" title={all ? 'اعرض أول ثلاث مراجعات' : `اعرض بقية المراجعات (${AR(q.length - 3)})`} onClick={() => setAll(!all)} />}
   </ListSection>;
 }
@@ -240,16 +259,21 @@ function BehavioralBody({ state }) {
 /* ---------- screen ---------- */
 export function Practice() {
   const state = useStore(), info = practiceInfo(state, today(), PLAN);
-  const [sheet, setSheet] = useState(null); // 'log' | 'mock' | 'behav'
-  const [detail, setDetail] = useState(null), [prefill, setPrefill] = useState('');
+  const [sheet, setSheet] = useState(null); // 'log' | 'mock' | 'behav' | 'drill' | 'weekly'
+  const [detail, setDetail] = useState(null), [prefill, setPrefill] = useState(''), [weak, setWeak] = useState(null);
   const [a, b] = behavioralProgress(state);
   const openLog = (text = '') => { setPrefill(text); setSheet('log'); };
   const close = () => setSheet(null);
   return <Page title="تمرّن" onAvatar={openAccount} data-testid="practice"
     trailing={<IconButton icon="plus" label="سجّل مسألة" onClick={() => openLog('')} />}>
     <Summary info={info} />
-    <ReviewList info={info} />
+    <ReviewList state={state} />
+    <WeakSection onOpen={setWeak} />
     <Suggested info={info} state={state} onLog={openLog} />
+    <ListSection header="تمرين ذكي">
+      <ListRow icon="target" title="تمرين الأنماط" subtitle="8 أسئلة: اختار نمط كل مسألة" chevron onClick={() => setSheet('drill')} />
+      <ListRow icon="calendar" tone="orange" title="مراجعة الأسبوع" subtitle="مسائل متنوعة وملخص أسبوعك" chevron onClick={() => setSheet('weekly')} />
+    </ListSection>
     <RecentLog state={state} onOpen={setDetail} />
     <ListSection header="مقابلات وتحضير">
       <ListRow icon="mic" title="مقابلة تجريبية" subtitle={info.mocks.open ? (info.mocks.doneThisWeek ? 'عملت مقابلة الأسبوع ده' : 'يُنصح بمقابلة تجريبية كل أسبوع') : <>يبدأ من مرحلة <Bx t={info.mocks.from} /></>} value={AR(mockEntries(state).length)} chevron onClick={() => setSheet('mock')} />
@@ -259,6 +283,9 @@ export function Practice() {
     <Sheet open={sheet === 'log'} onClose={close} title="سجّل مسألة"><LogForm key={prefill} initial={prefill} onDone={close} /></Sheet>
     <Sheet open={sheet === 'mock'} onClose={close} title="مقابلة تجريبية"><MockSheetBody state={state} /></Sheet>
     <Sheet open={sheet === 'behav'} onClose={close} title="تحضير Behavioral"><BehavioralBody state={state} /></Sheet>
+    <Sheet open={sheet === 'drill'} onClose={close} title="تمرين الأنماط">{sheet === 'drill' && <DrillBody onClose={close} />}</Sheet>
+    <Sheet open={sheet === 'weekly'} onClose={close} title="مراجعة الأسبوع">{sheet === 'weekly' && <WeeklyBody />}</Sheet>
+    <Sheet open={Boolean(weak)} onClose={() => setWeak(null)} title={weak ? `نمط: ${patternName(weak)}` : 'نمط'}>{weak && <PatternDetail id={weak} />}</Sheet>
     <Sheet open={Boolean(detail)} onClose={() => setDetail(null)} title="تفاصيل المحاولة">{detail && <EntryDetail id={detail} onClose={() => setDetail(null)} />}</Sheet>
   </Page>;
 }

@@ -33,3 +33,32 @@ a.pz-name{color:var(--tint)}
 .pz-opts{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
 .pz-opt{min-height:var(--target);border:0;border-radius:var(--radius-s);background:var(--surface);box-shadow:inset 0 0 0 .5px var(--separator-strong);color:var(--label);font-size:var(--t-callout);cursor:pointer}
 .pz-opt.on{background:var(--tint-soft);box-shadow:inset 0 0 0 2px var(--tint);color:var(--tint);font-weight:600}
+
+/* Review chips (44pt) + weak patterns */
+.pz-chip{min-height:var(--target);padding-inline:var(--sp-4)}
+.pz-weak-sub{display:flex;align-items:center;gap:var(--sp-3);width:100%}
+.pz-bar,.pz-meter{flex:1;display:block;height:8px;border-radius:99px;background:var(--fill);overflow:hidden}
+.pz-bar i,.pz-meter i{display:block;height:100%;border-radius:99px;background:var(--orange);transition:width var(--dur) var(--ease)}
+.pz-bar i.hi{background:var(--red)}
+.pz-meter i{background:var(--tint)}
+.pz-pad{padding-inline:var(--sp-4);margin-block-end:var(--sp-2)}
+
+/* Pattern drill */
+.pz-drill{display:flex;flex-direction:column;gap:var(--sp-4)}
+.pz-q{display:flex;flex-direction:column;gap:var(--sp-1)}
+.pz-choices{display:grid;gap:var(--sp-2)}
+.pz-choice{min-height:var(--target);padding:var(--sp-3) var(--sp-4);border:0;border-radius:var(--radius-m);background:var(--surface);box-shadow:inset 0 0 0 .5px var(--separator-strong);color:var(--label);font-size:var(--t-callout);text-align:start;cursor:pointer}
+.pz-choice[aria-disabled=true]{cursor:default}
+.pz-choice.right{background:var(--green-soft);box-shadow:inset 0 0 0 2px var(--green);color:var(--green);font-weight:600}
+.pz-choice.wrong{background:var(--red-soft);box-shadow:inset 0 0 0 2px var(--red);color:var(--red);font-weight:600}
+.pz-feedback{margin:0;min-height:1.6em;font-weight:600}.pz-feedback.ok{color:var(--green)}.pz-feedback.bad{color:var(--red)}
+.pz-score{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);text-align:center}
+.pz-big{margin:0;font-size:3rem;font-weight:700;line-height:1}.pz-big small{font-size:1.25rem;color:var(--label-2);font-weight:500}
+
+/* Weekly review */
+.pz-weekly{display:flex;flex-direction:column;gap:var(--sp-3)}
+.pz-wk-grid{margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-3)}
+.pz-wk-grid div{display:flex;flex-direction:column}
+.pz-wk-grid dt{font-size:var(--t-caption);color:var(--label-2)}
+.pz-wk-grid dd{margin:0;font-size:var(--t-title2);font-weight:700}
+.pz-review .p-tags{display:flex;flex-wrap:wrap;gap:var(--sp-2)}

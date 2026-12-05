@@ -4,7 +4,8 @@
 import { currentDay, dayDone, dayProgress, steps, schedule, studyWeekdays, isStudyDate, dayProblems } from './plan.js';
 import { stageProgress } from '../data/plan.js';
 import { addDays, today as todayIso } from './dates.js';
-import { problemSummary, solvedBetween, reviewQueue, safeSubmission, REVIEW_STEPS, practiceGoal, currentStage, weeklyTarget, practiceGates, suggestNext, mockThisWeek } from './practice.js';
+import { problemSummary, solvedBetween, reviewQueue, safeSubmission, practiceGoal, currentStage, weeklyTarget, practiceGates, suggestNext, mockThisWeek } from './practice.js';
+import { initCard, review, gradeFor, cardFromLegacy } from './fsrs-core.js';
 import { clearDayProgress, clearProgress, restoreProgress } from '../sync/store.js';
 
 const stamp = (o, now) => { if (o) o.u = now; return o; };
@@ -287,7 +288,7 @@ export function startProblem(st, dayNum, p, now = Date.now()) {
   stamp(d, now);
 }
 
-/** Record an attempt result (level: solo | hint | solution | fail) and schedule the spaced retries. */
+/** Record an attempt result (level: solo | hint | solution | fail) and schedule its next review with FSRS-5. */
 export function finishProblem(st, dayNum, p, level, evidence = {}, { now = Date.now(), date = todayIso(), id } = {}) {
   const d = st.days[dayNum], q = d.problems[p.key];
   const { accepted = false, aiHelp = false, submission = '', complexity = '' } = evidence;
@@ -302,8 +303,9 @@ export function finishProblem(st, dayNum, p, level, evidence = {}, { now = Date.
   if (attempt.accepted) { q.level = level; q.at = date; }
   else { delete q.level; q.at = date; }
   delete q.startedAt;
-  const plan = [...(REVIEW_STEPS[level] || REVIEW_STEPS.fail)];
-  st.retry[p.key] = { src: p.src, id: p.id, name: p.name, level, due: addDays(date, plan.shift()), rest: plan, attempts: st.retry[p.key]?.attempts || [], u: now };
+  const prev = st.retry[p.key], open = prev && !prev.cleared && !prev.deleted;
+  const card = review(open ? prev.card || (prev.due ? cardFromLegacy(prev) : initCard(date)) : initCard(date), gradeFor(level, { accepted: attempt.accepted, aiHelp: attempt.aiHelp, minutes }), date);
+  st.retry[p.key] = { src: p.src, id: p.id, name: p.name, level, due: card.due, card, attempts: prev?.attempts || [], u: now };
   stamp(d, now);
   return attempt;
 }

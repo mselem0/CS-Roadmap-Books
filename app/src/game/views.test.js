@@ -161,8 +161,8 @@ describe('practiceInfo with a plan', () => {
   });
   it('in-session attempts feed the totals and the review queue without double counting', () => {
     const s = state(), d = plan.days[0], p = { src: 'lc', id: 'a1-p', name: 'A1', key: 'lc:a1-p' };
-    s.days[d.day] = { items: {}, read: {}, problems: { [p.key]: { startedAt: 1 } }, recall: {}, u: 1 };
-    finishProblem(s, d.day, p, 'solo', { accepted: true }, { now: 5, date: '2026-12-05', id: 'x' });
+    s.days[d.day] = { items: {}, read: {}, problems: { [p.key]: {} }, recall: {}, u: 1 };
+    finishProblem(s, d.day, p, 'solo', { accepted: true }, { now: 5, date: '2026-12-03', id: 'x' });
     s.practice.log.l = { name: 'A1', url: 'https://leetcode.com/problems/a1-p/', result: 'solo', accepted: true, at: '2026-12-06', attempts: [], u: 1 };
     const i = practiceInfo(s, NOW, plan);
     expect(i).toMatchObject({ solved: 1, independent: 1, weekSolved: 1 });
@@ -231,7 +231,7 @@ describe('study mutators', () => {
     toggleFocusItem(s, 9, 'f0', 11);
     expect(s.days[9].items.f0).toBeUndefined();
   });
-  it('start -> finish records the attempt, minutes and the 1/7/21 retry plan', () => {
+  it('start -> finish records the attempt, minutes and its FSRS retry card', () => {
     const s = blank();
     startProblem(s, 3, p, 1_000_000);
     expect(s.days[3].problems[p.key].startedAt).toBe(1_000_000);
@@ -241,7 +241,7 @@ describe('study mutators', () => {
     expect(q.level).toBe('solo');
     expect(q.startedAt).toBeUndefined();
     expect(q.attempts).toHaveLength(1);
-    expect(s.retry[p.key]).toMatchObject({ due: '2026-12-07', rest: [7, 21], level: 'solo' });
+    expect(s.retry[p.key]).toMatchObject({ due: '2026-12-09', level: 'solo', card: { reps: 1, lapses: 0, due: '2026-12-09' } }); // Good on a first attempt: ~3 days
   });
   it('a non-accepted or failed attempt keeps history but does not set a level', () => {
     const s = blank();

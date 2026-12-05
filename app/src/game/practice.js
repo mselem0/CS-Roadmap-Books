@@ -2,6 +2,7 @@
 // Pure helpers (no store access) so the schedule is testable; the screens call them with state.
 import { addDays, diffDays } from './dates.js';
 import { currentDay } from './plan.js';
+import { initCard, review, gradeFor, cardFromLegacy, RETIRE_DAYS } from './fsrs-core.js';
 
 // Practice rules follow the curriculum's stages, not calendar weeks: the user's current stage
 // (the stage of the first unfinished session) decides the weekly target and which prep rows are "live".
@@ -12,7 +13,7 @@ export const PRACTICE = {
   storiesFromStage: 'backend',   // STAR stories + CV/apply checklist start here
 };
 
-/** Intervals from the last retrieval: 1, 7, then 21 days. Help restarts the cycle. */
+/** LEGACY fixed ladder (1, 7, 21 days), kept only to migrate old entries; scheduling is FSRS-5 now (fsrs-core.js). */
 export const REVIEW_STEPS = { solo: [1, 7, 21], hint: [1, 7, 21], solution: [1, 7, 21], help: [1, 7, 21], fail: [1, 7, 21] };
 /** What a logged result means. `solved` counts toward the goal; `review` queues it. */
 export const RESULTS = {
@@ -136,26 +137,27 @@ export function makeEntry(input, date, now = Date.now()) {
     accepted: input.accepted ?? result !== 'fail', aiHelp: Boolean(input.aiHelp),
     submission: safeSubmission(input.submission), complexity: input.complexity || '',
   };
-  if (RESULTS[result].review) { const [a, ...rest] = REVIEW_STEPS[result]; e.due = addDays(date, a); e.rest = rest; }
+  if (RESULTS[result].review) {
+    e.card = review(initCard(date), gradeFor(result, { accepted: e.accepted, aiHelp: e.aiHelp, minutes: e.minutes }), date);
+    e.due = e.card.due;
+  }
   return e;
 }
 
 /**
- * Record a re-solve of a queued item: solving alone moves it to its next interval (or clears it);
- * needing help or failing restarts the cycle. Works for plan retries and practice-log entries.
+ * Record a re-solve of a queued item and reschedule it with FSRS-5: the attempt is graded (solo+accepted Good/Easy,
+ * hint or AI help Hard, solution/fail Again), which sets stability, difficulty and the next due date. Works for plan retries and practice-log entries.
  */
 export function applyReview(x, level, date, now = Date.now(), evidence = {}) {
   if (x.at === date || x.attempts?.some(a => !a.deleted && a.at === date)) return x; // a same-day click is not spaced retrieval
   const accepted = evidence.accepted ?? (level === 'solo' || level === 'hint');
   const aiHelp = evidence.aiHelp ?? level !== 'solo';
   const r = { ...x, attempts: [...(x.attempts || []), { id: 'review-' + now, level, result: level, accepted, aiHelp, at: date }], level, u: now };
-  if (level === 'solo' && accepted && !aiHelp) {
-    if (r.rest?.length) { r.rest = [...r.rest]; r.due = addDays(date, r.rest.shift()); }
-    else { r.cleared = date; delete r.due; }
-  } else {
-    const [a, ...rest] = REVIEW_STEPS[level] || REVIEW_STEPS.help;
-    r.due = addDays(date, a); r.rest = rest; delete r.cleared;
-  }
+  const grade = gradeFor(level, { accepted, aiHelp, minutes: evidence.minutes });
+  const prev = x.card || (x.due && !x.cleared ? cardFromLegacy(x) : null);
+  r.card = review(prev, grade, date);
+  r.due = r.card.due; delete r.rest; delete r.cleared;
+  if (grade >= 3 && r.card.interval >= RETIRE_DAYS) { r.cleared = date; delete r.due; }
   return r;
 }
 

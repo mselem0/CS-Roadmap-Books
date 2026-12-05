@@ -11,14 +11,15 @@ const withLog = (...es) => base({ practice: { log: Object.fromEntries(es.map((e,
 describe('makeEntry', () => {
   it('solved alone still needs spaced retrieval', () => {
     const e = makeEntry({ name: 'Two Sum', result: 'solo' }, D);
-    expect(e.due).toBe('2026-11-03');
+    expect(e.due).toBe('2026-11-05'); // FSRS-5: first Good is ~3 days
+    expect(e.card).toMatchObject({ reps: 1, lapses: 0, due: e.due });
   });
-  it('help or failure restarts 1, 7, 21 day intervals', () => {
-    for (const result of ['hint', 'fail']) {
-      const e = makeEntry({ name: 'X', result }, D);
-      expect(e.due).toBe('2026-11-03');
-      expect(e.rest).toEqual([7, 21]);
-    }
+  it('help or failure comes back sooner than a clean solve', () => {
+    const solo = makeEntry({ name: 'X', result: 'solo' }, D);
+    const hint = makeEntry({ name: 'X', result: 'hint' }, D), fail = makeEntry({ name: 'X', result: 'fail' }, D);
+    expect(fail.due).toBe('2026-11-03');
+    expect(hint.due <= solo.due).toBe(true);
+    expect(fail.due <= hint.due).toBe(true);
   });
   it('keeps minutes only for timed solves', () => {
     expect(makeEntry({ name: 'a', timed: true, minutes: 24.4 }, D).minutes).toBe(24);
@@ -27,30 +28,33 @@ describe('makeEntry', () => {
 });
 
 describe('applyReview', () => {
-  it('walks 1 -> 7 -> 21 -> cleared when solved alone each time', () => {
-    let e = makeEntry({ name: 'X', result: 'fail' }, D);
-    e = applyReview(e, 'solo', '2026-11-05');
-    expect(e.due).toBe('2026-11-12');
-    expect(e.cleared).toBeUndefined();
-    e = applyReview(e, 'solo', '2026-11-12');
-    expect(e.due).toBe('2026-12-03');
-    e = applyReview(e, 'solo', '2026-12-03');
-    expect(e.cleared).toBe('2026-12-03');
+  it('Good reviews stretch the interval and eventually retire the card', () => {
+    let e = makeEntry({ name: 'X', result: 'fail' }, D), last = 1, date = '2026-11-03';
+    for (let i = 0; i < 12 && !e.cleared; i++) {
+      e = applyReview(e, 'solo', date);
+      if (!e.cleared) { expect(e.card.interval).toBeGreaterThan(last); last = e.card.interval; date = e.due; }
+    }
+    expect(e.cleared).toBe(date);
     expect(e.due).toBeUndefined();
-    expect(e.attempts).toHaveLength(3);
   });
-  it('restarts the cycle when help is needed again', () => {
+  it('failing again shrinks the interval and counts a lapse', () => {
     let e = makeEntry({ name: 'X', result: 'hint' }, D);
-    e = applyReview(e, 'solo', '2026-11-05');
-    e = applyReview(e, 'fail', '2026-11-12');
-    expect(e.due).toBe('2026-11-13');
-    expect(e.rest).toEqual([7, 21]);
+    e = applyReview(e, 'solo', e.due);
+    const before = e.card.interval;
+    e = applyReview(e, 'fail', e.due);
+    expect(e.card.interval).toBe(1);
+    expect(e.card.interval).toBeLessThan(before);
+    expect(e.card.lapses).toBe(1);
+  });
+  it('migrates a legacy entry (due + rest) without a card', () => {
+    const r = applyReview({ name: 'X', level: 'solo', at: D, due: '2026-11-08', rest: [21], attempts: [], u: 1 }, 'solo', '2026-11-08');
+    expect(r.card.reps).toBe(3);
+    expect(r.card.interval).toBeGreaterThan(7);
   });
   it('does not mutate the original', () => {
-    const e = makeEntry({ name: 'X', result: 'hint' }, D);
+    const e = makeEntry({ name: 'X', result: 'hint' }, D), snap = structuredClone(e);
     applyReview(e, 'solo', '2026-11-05');
-    expect(e.attempts).toEqual([]);
-    expect(e.rest).toEqual([7, 21]);
+    expect(e).toEqual(snap);
   });
 });
 
@@ -240,9 +244,10 @@ describe('canonical evidence and mastery', () => {
   it('AI-assisted or unaccepted reviews restart retrieval and cannot prove mastery', () => {
     const e = makeEntry({ name: 'X', result: 'solo' }, D);
     const r = applyReview(e, 'solo', '2026-11-10', 5, { accepted: true, aiHelp: true });
-    expect(r.due).toBe('2026-11-11');
+    const clean = applyReview(e, 'solo', '2026-11-10', 5, { accepted: true });
+    expect(r.card.interval).toBeLessThan(clean.card.interval); // AI help is a Hard answer
     expect(problemSummary(withLog(r))[0].mastered).toBe(false);
-    expect(applyReview(e, 'solo', '2026-11-10', 6, { accepted: false }).due).toBe('2026-11-11');
+    expect(applyReview(e, 'solo', '2026-11-10', 6, { accepted: false }).due).toBe('2026-11-11'); // Again
   });
   it('deduplicates repeated assignments and an external log by platform identity', () => {
     const st = withLog(makeEntry({ name: 'Two Sum', url: 'https://leetcode.com/problems/two-sum/description/', result: 'solo', accepted: true }, D));

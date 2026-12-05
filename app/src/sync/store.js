@@ -4,6 +4,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { DEFAULT_BLOCKS } from '../game/plan.js';
 import { today } from '../game/dates.js';
 import { blankPractice } from '../game/practice.js';
+import { cardFromLegacy } from '../game/fsrs-core.js';
 import { normalizeUiPatch } from '../ui/routes.js';
 
 const LOCAL_KEY = 'rehlti-v6-local';
@@ -13,7 +14,7 @@ const OLD_V4 = 'study-tracker-v4';
 export const blank = () => ({
   version: 6,
   settings: { start: null, blocks: { ...DEFAULT_BLOCKS }, theme: 'system', themeReset: 1, sound: 'soft', muted: true, early: null, pdfMode: 'single', pdfZoom: 1, pdfFilter: 'none', u: 0 },
-  curriculumVersion: 2, assessments: {}, timer: null, days: {}, retry: {}, activity: {}, rewards: {}, annotations: {}, practice: blankPractice(), seen: { badges: {}, level: 1, u: 0 },
+  curriculumVersion: 2, assessments: {}, mistakes: {}, timer: null, days: {}, retry: {}, activity: {}, rewards: {}, annotations: {}, practice: blankPractice(), seen: { badges: {}, level: 1, u: 0 },
 });
 
 let state = blank(), rev = 0, online = false, dirty = false, saving = false, saveTimer = null;
@@ -24,6 +25,19 @@ const emit = () => subs.forEach(f => f());
 export const getState = () => state;
 export const isOnline = () => online;
 export const syncStatus = () => storageError ? 'تعذّر الحفظ على الجهاز — صدّر نسخة' : !online ? 'محفوظ على الجهاز · أوفلاين' : syncError ? 'تعذّرت المزامنة · هنعيد المحاولة' : saving || dirty ? 'جاري المزامنة…' : 'محفوظ ومتزامن';
+
+/** Pre-FSRS review entries get a derived card (pure, so every device migrates identically; `u` is left alone). */
+const withCard = e => (e && !e.card && e.due && !e.cleared && !e.deleted ? { ...e, card: cardFromLegacy(e) } : e);
+
+/** Union of two mistake entry lists by id; a tombstone (`deleted`) or the later `u` wins. */
+function mergeMistakes(a, b) {
+  const byId = new Map();
+  for (const m of [...(a?.entries || []), ...(b?.entries || [])]) {
+    const old = byId.get(m.id);
+    if (!old || (m.u || 0) > (old.u || 0) || (m.u === old.u && m.deleted)) byId.set(m.id, m);
+  }
+  return { entries: [...byId.values()].sort((x, y) => (x.u || 0) - (y.u || 0) || x.id.localeCompare(y.id)), u: Math.max(a?.u || 0, b?.u || 0) };
+}
 
 /** Upgrade any older shape (v5 from tracker/app.js) to v6. */
 export function upgrade(x) {
@@ -44,7 +58,10 @@ export function upgrade(x) {
   out.curriculumVersion = 2;
   out.practice = { ...blankPractice(), ...(x.practice || {}) };
   for (const k of Object.keys(blankPractice())) out.practice[k] = { ...(out.practice[k] || {}) };
-  for (const r of Object.values(out.retry || {})) r.attempts ||= [];
+  out.retry = { ...(out.retry || {}) };
+  for (const [k, r] of Object.entries(out.retry)) out.retry[k] = withCard({ ...r, attempts: r.attempts || [] });
+  for (const [k, e] of Object.entries(out.practice.log)) out.practice.log[k] = withCard(e);
+  out.mistakes = { ...(x.mistakes || {}) };
   return out;
 }
 
@@ -67,6 +84,8 @@ export function merge(remote, local) {
     out[bag] ||= {};
     for (const k of new Set([...Object.keys(out[bag]), ...Object.keys(local[bag] || {})])) out[bag][k] = pick(out[bag][k], local[bag]?.[k]);
   }
+  out.mistakes ||= {};
+  for (const k of new Set([...Object.keys(out.mistakes), ...Object.keys(local.mistakes || {})])) out.mistakes[k] = mergeMistakes(out.mistakes[k], local.mistakes?.[k]);
   out.practice ||= blankPractice();
   for (const bag of Object.keys(blankPractice())) {
     out.practice[bag] ||= {};
@@ -94,7 +113,7 @@ export function clearDayProgress(st, n, now = Date.now()) {
 export function clearProgress(st, now = Date.now()) {
   const stamp = Math.max(now, (st.progressReset || 0) + 1);
   st.progressReset = stamp;
-  st.days = {}; st.retry = {}; st.activity = {}; st.practice = blankPractice();
+  st.days = {}; st.retry = {}; st.activity = {}; st.mistakes = {}; st.practice = blankPractice();
   st.assessments = {};
   st.timer = { stopped: true, u: stamp };
   st.seen = { init: true, badges: {}, rewards: {}, level: 1, u: stamp };

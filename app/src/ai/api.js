@@ -24,7 +24,7 @@ export function baseContext(extra = {}) {
  * Throws Error(message in Arabic) on failure.
  */
 export async function chat({ mode = 'chat', messages, context, onText, signal }) {
-  const r = await fetch('/api/ai/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode, messages, context }), signal });
+  const r = await fetch('/api/ai/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode, messages, context, ...(mode === 'hint' && context?.level ? { level: context.level } : {}) }), signal });
   if (!r.ok || !r.body) throw new Error(r.status === 404 ? 'السيرفر لسه مش فيه Gemini — حدّث السيرفر.' : 'مقدرتش أوصل لـ Gemini دلوقتي.');
   const reader = r.body.getReader(), dec = new TextDecoder();
   let buf = '', full = '';
@@ -52,3 +52,5 @@ export async function aiJson(mode, context) {
   if (!r.ok || body.error) throw new Error(body.error || 'Gemini مردش.');
   return body;
 }
+
+export * from './hint.js';

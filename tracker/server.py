@@ -291,7 +291,7 @@ class Handler(SimpleHTTPRequestHandler):
             body = self._read_json()
             if not isinstance(body, dict):
                 return self._json(400, {"error": "bad body"})
-            return self._sse(ai.chat_stream(body.get("mode"), body.get("messages"), body.get("context")))
+            return self._sse(ai.chat_stream(body.get("mode"), body.get("messages"), body.get("context"), level=body.get("level")))
         if path == "/api/ai/json":
             body = self._read_json()
             if not isinstance(body, dict):
