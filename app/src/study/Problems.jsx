@@ -1,9 +1,10 @@
 // Problem cards: start → live timer → finish as 💪 solo / 💡 hint / 📖 solution, with spaced retries (FSRS),
 // the mentor's 5-step hint ladder (opened in a sheet), a pattern badge and a quick "why did I fail?" mistake log.
 import { useEffect, useState } from 'preact/hooks';
-import { useStore, touch } from '../sync/store.js';
-import { act } from '../lib/game.js';
-import { AR, Bx, mmss, mins } from '../lib/ui.jsx';
+import { useStore, touch, setUi } from '../sync/store.js';
+import { act, PLAN } from '../lib/game.js';
+import { saveWriteup } from './writeup.js';
+import { AR, Bx, mmss, mins, toast } from '../lib/ui.jsx';
 import { addDays, today } from '../game/dates.js';
 import { dayProblems } from '../game/plan.js';
 import { RESULTS, applyReview, reviewQueue, deletePlanAttempt } from '../game/practice.js';
@@ -82,6 +83,11 @@ export function ProblemCard({ day, p }) {
     act(st => startProblem(st, day.day, p));
   };
   const finish = (level, el) => { act(st => { finishProblem(st, day.day, p, level, { accepted, aiHelp: aiHelp || maxHint >= 1, submission, complexity }); }, el); setMaxHint(0); setPick(null); };
+  const writeup = async () => {
+    const r = await saveWriteup(PLAN.id, day, { title: p.name, url: pUrl(p.src, p.id), pattern: patternName(pattern) });
+    toast('✓', r.saved === 'exists' ? 'الحل مكتوب قبل كده' : 'اتضاف قالب الحل للنوتس', r.saved === 'local' ? 'محفوظ على الجهاز لحد ما السيرفر يرجع.' : 'كمّل كتابته في النوتس.');
+    setUi({ screen: 'notes', noteDay: day.day });
+  };
   const reset = () => { setMaxHint(0); setPick(null); act(st => resetProblem(st, day.day, p.key)); };
   return (
     <Card as="article" class={'pcard' + (s.level ? ' done' : '') + (running ? ' running' : '') + (elapsed > 40 * 60000 ? ' hint-ok' : '')}>
@@ -89,7 +95,7 @@ export function ProblemCard({ day, p }) {
       <div class="p-tags"><PatternBadge id={pattern} /></div>
       {p.idea && <p class="p-idea"><Bx t={p.idea} /></p>}
       <div class="p-act">
-        {s.level ? <><span class={'lvl ' + LEVELS[s.level].c}>{LEVELS[s.level].i} {LEVELS[s.level].t}{s.minutes ? ' · ' + mins(s.minutes) : ''}</span><span class="spacer" /><Button variant="plain" size="sm" onClick={reset}>تعديل</Button></>
+        {s.level ? <><span class={'lvl ' + LEVELS[s.level].c}>{LEVELS[s.level].i} {LEVELS[s.level].t}{s.minutes ? ' · ' + mins(s.minutes) : ''}</span><span class="spacer" /><Button variant="tinted" size="sm" icon="notes" onClick={writeup}>اكتب الحل</Button><Button variant="plain" size="sm" onClick={reset}>تعديل</Button></>
           : running ? <>
             <span class="p-clock num">{mmss(elapsed)}</span>
             {elapsed > 40 * 60000 && <span class="p-hint-ok"><Bx t={"عدّى 40 دقيقة — مسموح hint"} /></span>}

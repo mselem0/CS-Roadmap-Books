@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { computeGame, levelFromXp, xpForLevel, streakInfo, tally, XP } from './engine.js';
+import { computeGame, levelFromXp, xpForLevel, streakInfo, streakFor, tally, XP } from './engine.js';
 import { addDays } from './dates.js';
 
 // A tiny plan: week 1 = study days 1-5, review 6, rest 7; week 2 = day 8.
@@ -74,6 +74,18 @@ describe('streak and saves', () => {
     const long = { id: 'l', days: Array.from({ length: 27 }, (_, i) => i + 1).filter(n => n % 7).map(n => ({ day: n, week: Math.ceil(n / 7), kind: 'study' })) };
     const act = Object.fromEntries(Array.from({ length: 28 }, (_, i) => [addDays(START, i), 10]));
     expect(streakInfo(long, base({ activity: act }), addDays(START, 27)).freezes).toBe(2);
+  });
+});
+
+describe('one streak source', () => {
+  it('streakFor (plan-less) matches streakInfo on a v2-style plan', () => {
+    const v2 = { ...plan, version: 2 };
+    const st = base({ settings: { start: '2026-11-02', weekdays: [0, 1, 2, 3, 4] }, activity: Object.fromEntries([0, 1, 2, 3, 6, 7, 8].map(i => [addDays(START, i), 20])) });
+    expect(streakFor(st, addDays(START, 8))).toEqual(streakInfo(v2, st, addDays(START, 8)));
+  });
+  it('doneAt counts as activity and no start means no streak', () => {
+    expect(streakFor(base({ days: { 1: { doneAt: START } } }), START).current).toBe(1);
+    expect(streakFor(base({ settings: {} }), START).current).toBe(0);
   });
 });
 

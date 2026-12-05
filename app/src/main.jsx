@@ -58,7 +58,7 @@ function App() {
   const rk = routeKey();
   useLayoutEffect(() => { scrollKey = null; window.scrollTo({ top: scrollAt.get(rk) || 0, left: 0, behavior: 'instant' }); scrollKey = rk; }, [rk]);
   if (!state.settings.start) return <Setup />;
-  const pick = id => (id === cur && id === 'plan' ? setUi({ screen: id, stage: null, planDay: null }) : setUi({ screen: id })); // tapping the active tab pops to its root
+  const pick = id => (id === cur && id === 'plan' ? setUi({ screen: id, stage: null, planDay: null }) : id === cur && id === 'practice' ? setUi({ screen: id, interview: false, company: null }) : setUi({ screen: id })); // tapping the active tab pops to its root
   const cur = SCREENS[ui.screen] || ui.screen === 'study' ? ui.screen : 'today';
   const account = <Sheet open={ui.account} onClose={closeAccount} title="حسابك"><div class="account-sheet"><Me /></div></Sheet>;
   if (cur === 'study') return <div class="shell screen-study"><main class="main" id="main"><Study /></main>{account}</div>;
@@ -86,3 +86,10 @@ boot(PLAN).then(() => {
   }
   render(<App />, document.getElementById('root'));
 });
+
+// Offline PWA: the service worker lives next to index.html, so its scope follows the deploy base
+// (/app/ on the local tracker, /CS-Roadmap-Books/app/ on GitHub Pages). Never registered in dev.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  const base = import.meta.env.BASE_URL;
+  window.addEventListener('load', () => { navigator.serviceWorker.register(base + 'sw.js', { scope: base }).catch(() => {}); });
+}

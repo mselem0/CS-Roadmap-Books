@@ -13,3 +13,4 @@
 .ac-file{cursor:pointer}
 .chip-btn.danger{background:var(--red-soft);color:var(--red)}
 .ac-danger .list-header{color:var(--red)}
+.ac-offline{background:var(--orange-soft);color:var(--orange);font-size:var(--t-footnote)}.ac-offline b{font-size:var(--t-callout)}

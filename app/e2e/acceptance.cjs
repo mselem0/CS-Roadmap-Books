@@ -103,7 +103,7 @@ async page => {
   check(!Object.keys(reset.days).length && !Object.keys(reset.activity).length && reset.progressReset > 0, 'Full reset failed');
   check(reset.annotations.fixture.strokes[0] === 'keep', 'Reset removed PDF annotations');
   await page.evaluate(() => { window.confirm = () => true; });
-  await page.locator('input[type=file][accept="application/json,.json"]').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
+  await page.locator('input[type=file][accept="application/json,.json"]:not([data-testid=merge-input])').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
   await page.waitForFunction(() => JSON.parse(localStorage.getItem('rehlti-v6-local')).days[1]?.minutes === 12);
   check((await cached()).progressReset > reset.progressReset, 'Restore did not start a fresh sync generation');
   await page.keyboard.press('Escape');

@@ -5,6 +5,7 @@ import { currentDay, dayDone, dayProgress, steps, schedule, studyWeekdays, isStu
 import { stageProgress } from '../data/plan.js';
 import { addDays, today as todayIso } from './dates.js';
 import { problemSummary, solvedBetween, reviewQueue, safeSubmission, practiceGoal, currentStage, weeklyTarget, practiceGates, suggestNext, mockThisWeek } from './practice.js';
+import { streakFor, streakInfo } from './engine.js';
 import { initCard, review, gradeFor, cardFromLegacy } from './fsrs-core.js';
 import { clearDayProgress, clearProgress, restoreProgress } from '../sync/store.js';
 
@@ -13,23 +14,8 @@ const sum = (xs, f) => xs.reduce((n, x) => n + f(x), 0);
 
 /* ------------------------------------------------------------------ Today */
 
-/**
- * Consecutive study days with recorded activity, ending today. Rest days (not one of the study
- * weekdays) are skipped without breaking the run, and a study day that has no activity yet today
- * doesn't break it either (the day is still in progress).
- */
-export function streakDays(state, now = todayIso()) {
-  const weekdays = studyWeekdays(state.settings), activity = state.activity || {};
-  let n = 0, d = now;
-  for (let i = 0; i < 400; i++, d = addDays(d, -1)) {
-    if (activity[d] > 0 || (state.days && hasDoneStamp(state, d))) { n++; continue; }
-    if (!isStudyDate(d, weekdays)) continue;
-    if (d === now) continue;
-    break;
-  }
-  return n;
-}
-const hasDoneStamp = (state, date) => Object.values(state.days || {}).some(x => x?.doneAt === date);
+/** Current streak (rest days neutral, ❄️ saves kept): same source of truth as the badges, see `streakCore`. */
+export const streakDays = (state, now = todayIso()) => streakFor(state, now).current;
 
 /** Everything the Today screen shows, from the plan + state. */
 export function todaySummary(plan, state, now = todayIso()) {
@@ -61,7 +47,7 @@ export function todaySummary(plan, state, now = todayIso()) {
     steps: stepRows, totalMinutes, gatePending, started: doneTasks > 0,
     minutes, weekSolved: solvedBetween(state, weekFrom, now), mastered,
     todayMinutes: state.activity?.[now] || 0, doneToday,
-    streak: streakDays(state, now), reviewDue: queue.length,
+    streak: streakInfo(plan, state, now).current, reviewDue: queue.length,
     completedSessions, remainingSessions: plan.days.length - completedSessions,
     passedStages, remainingStages: stages.length - passedStages,
     sessionPercent: plan.days.length ? Math.round(completedSessions / plan.days.length * 100) : 0,
@@ -202,7 +188,7 @@ export function searchPlan(plan, state, query, now = todayIso()) {
 export function practiceInfo(state, t = todayIso(), plan = null) {
   const problems = problemSummary(state), from = addDays(t, -6);
   const stage = plan ? currentStage(plan, state) : null;
-  const gates = plan && stage ? practiceGates(plan, stage.id) : null;
+  const gates = plan && stage ? practiceGates(plan, stage.id, state) : null;
   return {
     t, solved: problems.filter(p => p.solved).length,
     independent: problems.filter(p => p.independent).length,

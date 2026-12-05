@@ -79,30 +79,30 @@ export function tally(plan, state) {
 }
 
 /**
- * Streak over calendar dates. A planned study date with no activity uses a ❄️ save if one is
- * available, otherwise the streak resets. Planned rest days are neutral. A week whose 6 planned
- * study dates were all active earns a save (max 2).
+ * The one streak implementation (badges, XP, Today, weekly report and the heatmap all read it).
+ * Walks calendar dates from the start: a date with activity (or a day finished that date) extends
+ * the run; a planned rest day is neutral; a missed study day spends a ❄️ save if one is available,
+ * otherwise the run resets (today never breaks it). A calendar week whose study days were all
+ * active earns a save (max 2). `isStudy(date, n)` says whether `date` (the n-th calendar day) is a study day.
  */
-export function streakInfo(plan, state, now = todayIso()) {
-  const start = state.settings?.start;
+export function streakCore(state, now, isStudy, start = state.settings?.start) {
   const act = state.activity || {};
-  const planned = new Set(plan.days.map(d => d.day));
-  const span = Math.ceil(Math.max(...planned) / 7) * 7;
+  const stamped = new Set(Object.values(state.days || {}).map(x => x?.doneAt).filter(Boolean));
   const res = { current: 0, longest: 0, freezes: 0, used: [], cleanWeeks: 0 };
   if (!start || diffDays(start, now) < 0) return res;
   let run = 0, weekActive = 0, weekStudy = 0, weekFroze = false;
   const lastDay = diffDays(start, now);
   for (let i = 0; i <= lastDay; i++) {
     const date = addDays(start, i), n = i + 1;
-    const isStudy = plan.version >= 2 ? isStudyDate(date, studyWeekdays(state.settings)) : planned.has(n) || n > span; // after the volume's weeks every day counts
-    const active = date in act;
+    const study = isStudy(date, n);
+    const active = date in act || stamped.has(date);
     if (active) run++;
-    else if (isStudy && date !== now) {
+    else if (study && date !== now) {
       if (res.freezes > 0) { res.freezes--; res.used.push(date); weekFroze = true; }
       else run = 0;
     }
     res.longest = Math.max(res.longest, run);
-    if (isStudy) { weekStudy++; if (active) weekActive++; }
+    if (study) { weekStudy++; if (active) weekActive++; }
     if (n % 7 === 0) {
       if (weekStudy > 0 && weekActive === weekStudy) { res.freezes = Math.min(MAX_FREEZES, res.freezes + 1); if (!weekFroze) res.cleanWeeks++; }
       weekActive = 0; weekStudy = 0; weekFroze = false;
@@ -110,6 +110,20 @@ export function streakInfo(plan, state, now = todayIso()) {
   }
   res.current = run;
   return res;
+}
+
+/** Plan-aware streak: v2 plans follow the chosen study weekdays; legacy plans follow the planned day numbers. */
+export function streakInfo(plan, state, now = todayIso()) {
+  const planned = new Set(plan.days.map(d => d.day));
+  const span = Math.ceil(Math.max(...planned) / 7) * 7;
+  const weekdays = studyWeekdays(state.settings);
+  return streakCore(state, now, (date, n) => (plan.version >= 2 ? isStudyDate(date, weekdays) : planned.has(n) || n > span)); // after the volume's weeks every day counts
+}
+
+/** Plan-less streak (weekly report, heatmap): study days are the chosen weekdays. */
+export function streakFor(state, now = todayIso()) {
+  const weekdays = studyWeekdays(state.settings);
+  return streakCore(state, now, date => isStudyDate(date, weekdays));
 }
 
 export const BADGES = [

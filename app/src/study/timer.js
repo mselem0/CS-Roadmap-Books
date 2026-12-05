@@ -5,6 +5,7 @@ import { today } from '../game/dates.js';
 import { steps } from '../game/plan.js';
 import { BY_NUM } from '../lib/game.js';
 import { play } from '../lib/ui.jsx';
+import { showBlockEnd } from './notify.js';
 
 export const timerActive = t => Boolean(t && !t.stopped && t.day);
 export const timerElapsed = t => (t ? t.acc + (t.running ? Date.now() - t.startedAt : 0) : 0);
@@ -52,7 +53,9 @@ export function tickTimer() {
   update(st => { st.timer.alerted = true; touch(st.timer); });
   play(s.settings.sound, 'up', s.settings.muted);
   const d = BY_NUM.get(t.day), list = steps(d, s.settings.blocks), i = list.findIndex(x => x.id === t.step);
-  onBlockEnd?.({ day: t.day, step: list[i], next: list[i + 1] || null });
+  const info = { day: t.day, step: list[i], next: list[i + 1] || null };
+  onBlockEnd?.(info);
+  if (info.step) showBlockEnd(info, s.settings, import.meta.env?.BASE_URL || '/');
 }
 
 export { dayState };

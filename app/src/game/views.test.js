@@ -83,6 +83,20 @@ describe('streakDays', () => {
     expect(streakDays(s, '2026-12-03')).toBe(1);
   });
   it('is zero without activity', () => expect(streakDays(state(), NOW)).toBe(0));
+  it('keeps the run through a missed study day when a ❄️ save was earned', () => {
+    // start 2026-11-02 (Mon): week 1 fully active earns a save, Mon 9 Nov missed, then active again
+    const act = Object.fromEntries(['02', '03', '04', '05', '06', '07', '08'].map(d => [`2026-11-${d}`, 20]));
+    const s = state({ activity: { ...act, '2026-11-10': 20 } }); s.settings.start = '2026-11-02';
+    expect(streakDays(s, '2026-11-10')).toBe(8);
+  });
+  it('is the same number the Today summary and the badges use', () => {
+    const s = state({ activity: { '2026-12-03': 20, '2026-12-02': 20 } });
+    expect(todaySummary(plan, s, '2026-12-06').streak).toBe(streakDays(s, '2026-12-06'));
+  });
+  it('counts a finished-day stamp as activity', () => {
+    const s = state({ days: { 1: { doneAt: '2026-12-02', items: {}, read: {}, problems: {}, recall: {} } } });
+    expect(streakDays(s, '2026-12-02')).toBe(1);
+  });
 });
 
 describe('planView', () => {

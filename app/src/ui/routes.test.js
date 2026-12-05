@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseHash, formatHash, normalizeUiPatch, planDepth, TABS } from './routes.js';
+import { parseHash, formatHash, normalizeUiPatch, planDepth, interviewDepth, TABS } from './routes.js';
 
 describe('routes', () => {
   it('has the four tabs in order', () => expect(TABS.map(t => t.id)).toEqual(['today', 'plan', 'practice', 'notes']));
@@ -19,6 +19,12 @@ describe('routes', () => {
     expect(parseHash('#/study/12')).toEqual({ screen: 'study', viewDay: 12, account: false });
     expect(parseHash('#/notes')).toEqual({ screen: 'notes', noteDay: null, account: false });
     expect(parseHash('#/notes/12')).toEqual({ screen: 'notes', noteDay: 12, account: false });
+    expect(parseHash('#/practice')).toEqual({ screen: 'practice', interview: false, company: null, account: false });
+    expect(parseHash('#/practice/interview')).toEqual({ screen: 'practice', interview: true, company: null, account: false });
+    expect(parseHash('#/practice/interview/amazon')).toEqual({ screen: 'practice', interview: true, company: 'amazon', account: false });
+    expect(formatHash({ screen: 'practice', interview: true, company: 'google' })).toBe('#/practice/interview/google');
+    expect(formatHash({ screen: 'practice', interview: true })).toBe('#/practice/interview');
+    expect(interviewDepth({ interview: true, company: 'meta' })).toBe(2);
     expect(parseHash('#/account')).toEqual({ account: true });
     expect(parseHash('')).toBeNull();
     expect(parseHash('#/nope')).toBeNull();

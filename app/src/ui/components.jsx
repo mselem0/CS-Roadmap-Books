@@ -25,6 +25,23 @@ export function useScrolled(threshold = 24) {
   }, [threshold]);
   return on;
 }
+/** true once scrolled down past `threshold`; flips back to false on any upward scroll (rAF, direction-tracking). */
+export function useScrollCompact(threshold = 60) {
+  const [on, set] = useState(false);
+  useEffect(() => {
+    let raf = 0, last = window.scrollY;
+    const f = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+      const y = window.scrollY, d = y - last;
+      if (y <= threshold) set(false);
+      else if (d > 4) set(true);
+      else if (d < -4) set(false);
+      if (Math.abs(d) > 4) last = y;
+    }); };
+    window.addEventListener('scroll', f, { passive: true });
+    return () => { window.removeEventListener('scroll', f); cancelAnimationFrame(raf); };
+  }, [threshold]);
+  return [on, set];
+}
 export function Avatar({ onClick, label = 'حسابك' }) {
   return <button class="avatar" onClick={onClick} aria-label={label}><Icon name="user" size={20} /></button>;
 }
@@ -63,7 +80,8 @@ export function Page({ title, leading, trailing, onAvatar, large = true, wide, c
 
 /* ---- TabBar / Sidebar ---- */
 export function TabBar({ tabs, current, onSelect }) {
-  return <nav class="tabbar" aria-label="الشاشات">{tabs.map(t => <button key={t.id} aria-current={current === t.id ? 'page' : undefined} onClick={() => onSelect(t.id)}><Icon name={t.icon} size={24} /><span>{t.label}</span></button>)}</nav>;
+  const [compact, setCompact] = useScrollCompact(60);
+  return <nav class={cx('tabbar', compact && 'is-compact')} aria-label="الشاشات" onFocusIn={() => setCompact(false)}>{tabs.map(t => <button key={t.id} aria-current={current === t.id ? 'page' : undefined} onClick={() => onSelect(t.id)}><Icon name={t.icon} size={24} /><span>{t.label}</span></button>)}</nav>;
 }
 export function Sidebar({ tabs, current, onSelect, onAccount, status, timer }) {
   return <aside class="sidebar">

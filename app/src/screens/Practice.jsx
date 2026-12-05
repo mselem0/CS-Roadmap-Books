@@ -4,8 +4,8 @@ import { useStore, setUi, ui, touch } from '../sync/store.js';
 import { act } from '../lib/game.js';
 import { addDays, today } from '../game/dates.js';
 import {
-  RESULTS, DIFFS, PATTERNS, MOCK_PLACES, STORIES, PREP,
-  parseProblem, makeEntry, applyReview, logEntries, mockEntries, storyDone, prepDone, behavioralProgress,
+  RESULTS, DIFFS, PATTERNS, MOCK_PLACES, PREP,
+  parseProblem, makeEntry, applyReview, logEntries, mockEntries, prepDone, behavioralProgress,
 } from '../game/practice.js';
 import { AR, Bx, Icon, fmtDate, toast } from '../lib/ui.jsx';
 import { PLAN } from '../lib/game.js';
@@ -14,7 +14,12 @@ import { dueReviews, gradeRecall } from '../game/fsrs.js';
 import { WeakSection, PatternDetail, DrillBody, WeeklyBody } from './PracticeInsights.jsx';
 import { patternName } from '../game/patterns.js';
 import { practiceInfo } from '../game/views.js';
-import { Page, Card, Button, ListSection, ListRow, ProgressRing, Badge, Sheet, SegmentedControl, EmptyState } from '../ui/index.js';
+import { Page, Card, Button, ListSection, ListRow, ProgressRing, Badge, Sheet, SegmentedControl, EmptyState, RouteView } from '../ui/index.js';
+import { ProgressCard } from './PracticeProgress.jsx';
+import { Interview } from './Interview.jsx';
+import { StoryBank } from './StoryBank.jsx';
+import { COMPANIES } from '../data/companies.js';
+import { readiness, storyList } from '../game/stories.js';
 import { Field, FieldGroup, IconButton } from '../ui/extra.jsx';
 import { openAccount } from '../ui/router.js';
 import '../ui/practice.css';
@@ -235,29 +240,30 @@ function MockSheetBody({ state }) {
 
 /* ---------- behavioral ---------- */
 function BehavioralBody({ state }) {
-  const [a, b] = behavioralProgress(state), [openStory, setOpenStory] = useState(null);
-  const toggleStory = (id, on) => act(st => { const x = st.practice.stories[id] ||= {}; x.done = on; touch(x); });
-  const setStoryText = (id, text) => act(st => { const x = st.practice.stories[id] ||= {}; x.text = text; touch(x); });
+  const [a, b] = behavioralProgress(state), [bank, setBank] = useState(false);
   const togglePrep = (id, on) => act(st => { const x = st.practice.prep[id] ||= {}; x.done = on ? today() : null; touch(x); });
-  if (openStory) {
-    const s = STORIES.find(x => x.id === openStory), st = state.practice.stories[s.id] || {};
-    return <>
-      <Button variant="plain" icon="back" onClick={() => setOpenStory(null)}>كل القصص</Button>
-      <h3 class="pz-detail-title"><Latin>{s.en}</Latin></h3><p class="pz-sub">{s.ar}</p>
-      <Field label="نقاط القصة" hint="Situation · Task · Action · Result — قولها بالإنجليزي بصوت عالي."><textarea rows="7" dir="auto" value={st.text || ''} onInput={e => setStoryText(s.id, e.currentTarget.value)} placeholder="S: …  T: …  A: …  R: …" /></Field>
-      <ListSection><ListRow title="جاهزة (قلتها بصوت عالي)" aria-label={`قصة ${s.ar} جاهزة`} toggle={{ checked: storyDone(state, s.id), onChange: v => toggleStory(s.id, v) }} /></ListSection>
-    </>;
-  }
+  if (bank) return <><Button variant="plain" icon="back" onClick={() => setBank(false)}>رجوع للتحضير</Button><StoryBank /></>;
+  const stories = storyList(state);
   return <>
-    <div class="pz-prog"><ProgressRing value={b ? a / b : 0} size={64} stroke={8} label="تقدم التحضير"><span class="num pz-ring-s">{AR(a)}<small>/{AR(b)}</small></span></ProgressRing><p class="pz-sub"><Bx t={"قصة = Situation · Task · Action · Result. اكتب نقاطها وقولها بالإنجليزي بصوت عالي."} /></p></div>
-    <ListSection header="8 قصص STAR">{STORIES.map(s => { const st = state.practice.stories[s.id] || {};
-      return <ListRow key={s.id} title={<Latin>{s.en}</Latin>} subtitle={st.text ? <span dir="auto" class="pz-note">{st.text}</span> : s.ar} value={storyDone(state, s.id) ? <Badge tone="green">جاهزة</Badge> : null} chevron onClick={() => setOpenStory(s.id)} />; })}</ListSection>
+    <div class="pz-prog"><ProgressRing value={b ? a / b : 0} size={64} stroke={8} label="تقدم التحضير"><span class="num pz-ring-s">{AR(a)}<small>/{AR(b)}</small></span></ProgressRing><p class="pz-sub"><Bx t={"قصة = Situation · Task · Action · Result. اكتب قصصك في بنك القصص وقولها بالإنجليزي بصوت عالي."} /></p></div>
+    <ListSection header="بنك القصص (STAR)"><ListRow icon="user" tone="orange" title="بنك القصص" subtitle={stories.length ? `${stories.length} قصة، مع فحص تلقائي وربط بقيم الشركات` : 'اكتب قصصك وربطها بقيم Amazon وGoogle وغيرهم'} chevron onClick={() => setBank(true)} data-testid="open-story-bank" /></ListSection>
     <ListSection header="CV وتقديم">{PREP.map(p => <ListRow key={p.id} title={<Bx t={p.t} />} aria-label={p.t} toggle={{ checked: prepDone(state, p.id), onChange: v => togglePrep(p.id, v) }} />)}</ListSection>
   </>;
 }
 
+/* ---------- FAANG readiness entry ---------- */
+function ReadinessCard({ state }) {
+  const rs = COMPANIES.map(c => readiness(state, PLAN, c.id).score), best = Math.max(0, ...rs);
+  return <Card class="pz-faang" data-testid="faang-card" onClick={() => setUi({ interview: true, company: null })} role="button" tabindex="0" aria-label="جاهز لشركات FAANG"
+    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setUi({ interview: true, company: null }); } }}>
+    <ProgressRing value={best / 100} size={64} stroke={7} label="أعلى جاهزية"><span class="num pz-ring-s">{AR(best)}</span></ProgressRing>
+    <div class="pz-faang-main"><p class="pz-kicker">مقابلات الشركات الكبيرة</p><h2 class="pz-h">جاهز لشركات FAANG</h2><p class="pz-sub">جاهزيتك لكل شركة، بنك القصص، ومقابلة AI تجريبية.</p></div>
+    <Icon name="chevron" size={18} />
+  </Card>;
+}
+
 /* ---------- screen ---------- */
-export function Practice() {
+function PracticeHome() {
   const state = useStore(), info = practiceInfo(state, today(), PLAN);
   const [sheet, setSheet] = useState(null); // 'log' | 'mock' | 'behav' | 'drill' | 'weekly'
   const [detail, setDetail] = useState(null), [prefill, setPrefill] = useState(''), [weak, setWeak] = useState(null);
@@ -267,6 +273,8 @@ export function Practice() {
   return <Page title="تمرّن" onAvatar={openAccount} data-testid="practice"
     trailing={<IconButton icon="plus" label="سجّل مسألة" onClick={() => openLog('')} />}>
     <Summary info={info} />
+    <ProgressCard />
+    <ReadinessCard state={state} />
     <ReviewList state={state} />
     <WeakSection onOpen={setWeak} />
     <Suggested info={info} state={state} onLog={openLog} />
@@ -288,4 +296,9 @@ export function Practice() {
     <Sheet open={Boolean(weak)} onClose={() => setWeak(null)} title={weak ? `نمط: ${patternName(weak)}` : 'نمط'}>{weak && <PatternDetail id={weak} />}</Sheet>
     <Sheet open={Boolean(detail)} onClose={() => setDetail(null)} title="تفاصيل المحاولة">{detail && <EntryDetail id={detail} onClose={() => setDetail(null)} />}</Sheet>
   </Page>;
+}
+
+export function Practice() {
+  useStore();
+  return ui.interview ? <RouteView k="interview" depth={1}><Interview /></RouteView> : <PracticeHome />;
 }

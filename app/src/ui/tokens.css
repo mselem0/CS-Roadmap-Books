@@ -52,3 +52,23 @@
 }
 @font-face{font-family:"Sys Latin";src:local("SF Pro Text"),local("Helvetica Neue"),local("Segoe UI"),local("Roboto"),local("Arial");unicode-range:U+0030-0039,U+0041-005A,U+0061-007A,U+00C0-024F}
 @media (prefers-reduced-motion:reduce){:root{--dur:.01ms}}
+
+/* ---- Accessibility media ---- */
+/* Reduced transparency: solid surfaces, no backdrop blur. */
+@media (prefers-reduced-transparency:reduce){
+  :root,:root:not([data-theme=light]),:root[data-theme=dark]{--blur:none;--material:var(--surface)}
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+/* Increased contrast: stronger separators, secondary labels and focus rings. */
+@media (prefers-contrast:more){
+  :root{--separator:rgba(60,60,67,.55); --separator-strong:rgba(60,60,67,.8); --label-2:#2F3237; --label-3:#3F4349}
+  :focus-visible{outline-width:3px!important;outline-offset:3px!important}
+  .tabbar,.card,.list-section .list,.menu-pop,.toast{border:1px solid var(--separator-strong)}
+}
+@media (prefers-contrast:more) and (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){--separator:rgba(255,255,255,.5); --separator-strong:rgba(255,255,255,.8); --label-2:#E3E7E5; --label-3:#CDD2D0}
+}
+@media (prefers-contrast:more){
+  :root[data-theme=dark]{--separator:rgba(255,255,255,.5); --separator-strong:rgba(255,255,255,.8); --label-2:#E3E7E5; --label-3:#CDD2D0}
+  :root[data-theme=light]{--separator:rgba(60,60,67,.55); --separator-strong:rgba(60,60,67,.8); --label-2:#2F3237; --label-3:#3F4349}
+}

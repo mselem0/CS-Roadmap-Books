@@ -62,3 +62,17 @@ a.pz-name{color:var(--tint)}
 .pz-wk-grid dt{font-size:var(--t-caption);color:var(--label-2)}
 .pz-wk-grid dd{margin:0;font-size:var(--t-title2);font-weight:700}
 .pz-review .p-tags{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+
+/* ---- تقدمك: progress card ---- */
+.pp-card{display:flex;flex-direction:column;gap:var(--sp-3)}
+.pp-title{margin:0;font-size:var(--t-headline);font-weight:700}
+.pp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.pp-row{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr) 3.25rem;align-items:center;gap:var(--sp-3);font-size:var(--t-footnote)}
+.pp-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--label)}
+.pp-num{color:var(--label-2);text-align:end;font-variant-numeric:tabular-nums}
+.pp-bar{display:block;width:100%;height:8px}
+.pp-track{fill:var(--fill)}
+.pp-fill{fill:var(--tint)}
+.pp-bar.ok .pp-fill{fill:var(--green)}
+.pp-fill{transition:width var(--dur) var(--ease)}
+.pp-toggle{display:flex;align-items:center;justify-content:space-between;min-height:var(--target);padding:0;border:0;border-block-start:.5px solid var(--separator);background:none;color:var(--tint);font:inherit;font-size:var(--t-subhead);font-weight:600;cursor:pointer}

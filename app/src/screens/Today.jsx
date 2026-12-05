@@ -6,6 +6,8 @@ import { dueReviews } from '../game/fsrs.js';
 import { AR, Bx, Icon, fmtDate, mins } from '../lib/ui.jsx';
 import { Page, Card, Button, ListSection, ListRow, ProgressRing, Badge, EmptyState, Frac } from '../ui/index.js';
 import { openAccount } from '../ui/router.js';
+import { Heatmap } from '../ui/Heatmap.jsx';
+import { today } from '../game/dates.js';
 import '../ui/today.css';
 
 const Stat = ({ icon, tone, value, label, onClick }) => {
@@ -51,6 +53,8 @@ export function Today() {
       <Stat icon="flame" tone="orange" value={AR(t.streak)} label={t.streak === 1 ? 'يوم متتالي' : 'أيام متتالية'} />
       <Stat icon="redo" tone={reviewDue ? 'tint' : ''} value={AR(reviewDue)} label="مراجعات مستحقة" onClick={() => setUi({ screen: 'practice' })} />
     </section>
+
+    <section class="hm-card" aria-labelledby="hm-h" data-testid="heatmap-today"><h2 id="hm-h">آخر {AR(12)} أسبوع</h2><Heatmap state={state} now={today()} weeks={12} compact label="خريطة المذاكرة لآخر 12 أسبوع" /></section>
 
     {stage && <ListSection header="مرحلتك الحالية">
       <ListRow leading={<ProgressRing value={stage.percent / 100} size={38} stroke={5} label="تقدم المرحلة"><span class="ring-mini num">{AR(stage.percent)}</span></ProgressRing>} title={<Bx t={stage.title} />}

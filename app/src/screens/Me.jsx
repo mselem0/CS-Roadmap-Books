@@ -1,11 +1,15 @@
 // Account sheet content: profile header, grouped settings, backup, AI, and the danger zone.
 import { useEffect, useState } from 'preact/hooks';
-import { useStore, update, getState, setUi } from '../sync/store.js';
+import { useStore, update, getState, setUi, isOnline, syncStatus } from '../sync/store.js';
 import { PLAN } from '../lib/game.js';
 import { studyWeekdays } from '../game/plan.js';
 import { applySetting, setBlocks, setWeekdays, toggleWeekday, setTheme, setMuted, recordedDays, clearDay as clearDayEvidence, resetAllProgress, validateBackup, restoreBackup, todaySummary } from '../game/views.js';
 import { today } from '../game/dates.js';
 import { aiStatus } from '../ai/api.js';
+import { mergeBackup, summaryText } from '../game/backup.js';
+import { weeklyIcs } from '../study/ics.js';
+import { notifySupported, notifyPermission, enableNotifications } from '../study/notify.js';
+import { Heatmap } from '../ui/Heatmap.jsx';
 import { AR, Bx, Icon, play, toast } from '../lib/ui.jsx';
 import { ListSection, ListRow, SegmentedControl, Button, ProgressRing } from '../ui/index.js';
 import { Field, FieldGroup } from '../ui/extra.jsx';
@@ -19,6 +23,21 @@ const downloadBackup = () => {
   const a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(getState(), null, 2)], { type: 'application/json' }));
   a.href = url; a.download = `rehlti-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
+
+const downloadIcs = (settings, time) => {
+  const text = weeklyIcs({ start: settings.start, settings, time }), a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
+  a.href = url; a.download = 'rehlti-schedule.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return text;
+};
+
+/** Shown instead of a silent failure when /api is unreachable: sync then goes through files. */
+function OfflineMode() {
+  if (isOnline()) return <ListSection header="المزامنة"><ListRow icon="live" tone="green" title="السيرفر شغال" subtitle={syncStatus()} /></ListSection>;
+  return <ListSection header="المزامنة" footer="من غير سيرفر مفيش مزامنة تلقائية بين الأجهزة. صدّر نسخة JSON من جهاز، وادمجها في الجهاز التاني من «النسخ الاحتياطي». كل حاجة بتتحفظ على الجهاز ده في الأوقات دي.">
+    <li class="ac-pad ac-offline" role="status" data-testid="offline-banner"><b>وضع بدون سيرفر</b><span>{syncStatus()}. المزامنة بتتم عن طريق الملفات.</span></li>
+  </ListSection>;
+}
 
 function Header({ state }) {
   const t = todaySummary(PLAN, state);
@@ -43,6 +62,23 @@ function Settings({ state }) {
       downloadBackup(); update(st => restoreBackup(st, data)); toast('✓', 'تم استرجاع السجل', 'راجع تقدمك وأيام المذاكرة.');
     } catch (err) { toast('!', 'تعذر الاسترجاع', err.message); } finally { input.value = ''; }
   };
+  const [mergeMsg, setMergeMsg] = useState(''), [time, setTime] = useState('20:00'), [perm, setPerm] = useState(notifyPermission());
+  const mergeJson = async e => {
+    const input = e.currentTarget, file = input.files?.[0]; if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      const { merged, summary } = mergeBackup(getState(), data, file.size);
+      update(st => { Object.assign(st, merged); });
+      const text = summaryText(summary); setMergeMsg(text); toast('✓', 'تم دمج النسخة', text);
+    } catch (err) { setMergeMsg(''); toast('!', 'تعذر الدمج', err.message); } finally { input.value = ''; }
+  };
+  const toggleNotify = async on => {
+    if (!on) { setSetting(st => { st.notify = false; }); return; }
+    const r = await enableNotifications(); setPerm(r);
+    if (r === 'granted') { setSetting(st => { st.notify = true; }); toast('🔔', 'التنبيهات شغالة', 'هيجيلك إشعار لما البلوك يخلص.'); }
+    else toast('!', r === 'unsupported' ? 'المتصفح مش بيدعم الإشعارات' : 'الإذن مرفوض', 'فعّل الإشعارات للموقع من إعدادات المتصفح.');
+  };
+  const exportIcs = () => { try { downloadIcs(s, time); toast('📅', 'اتصدّر ملف التقويم', 'افتحه في تطبيق التقويم.'); } catch (err) { toast('!', 'تعذر التصدير', err.message); } };
   useEffect(() => {
     fetch('/api/net').then(r => (r.ok ? r.json() : null)).then(d => d?.url && setNet(d)).catch(() => {});
     aiStatus().then(x => { setAi(x); setModel(x.model || ''); }).catch(() => {});
@@ -70,6 +106,14 @@ function Settings({ state }) {
       </li>
     </ListSection>
 
+    <ListSection header="التذكيرات" footer="التنبيه بيظهر لما البلوك يخلص والتطبيق مفتوح أو شغال في الخلفية. التذكير المجدول (push) محتاج سيرفر وغير مدعوم هنا؛ ملف التقويم بيخلّي تقويم جهازك هو اللي يفكّرك قبل كل بلوك بـ 10 دقايق.">
+      <ListRow icon="clock" tone="orange" title="إشعار آخر البلوك" subtitle={!notifySupported() ? 'المتصفح مش بيدعم الإشعارات' : perm === 'denied' ? 'الإذن مرفوض من المتصفح' : null} aria-label="إشعار آخر البلوك" toggle={{ checked: Boolean(s.notify) && perm === 'granted', onChange: toggleNotify }} />
+      <li class="ac-pad">
+        <Field label="وقت بداية المذاكرة"><input type="time" value={time} onInput={e => setTime(e.currentTarget.value)} /></Field>
+        <Button variant="tinted" size="sm" disabled={!s.start || !time} onClick={exportIcs}>تصدير جدول الأسبوع (.ics)</Button>
+      </li>
+    </ListSection>
+
     <ListSection header="المظهر">
       <li class="ac-pad"><SegmentedControl label="المظهر" items={[{ id: 'system', label: 'تلقائي' }, { id: 'light', label: 'فاتح' }, { id: 'dark', label: 'غامق' }]} value={s.theme || 'system'} onChange={k => update(st => setTheme(st, k))} /></li>
     </ListSection>
@@ -92,6 +136,8 @@ function Settings({ state }) {
     <ListSection header="النسخ الاحتياطي" footer="السجل محفوظ محليًا على الماك ومعاه نسخة يومية.">
       <ListRow icon="copy" tone="plain" title="صدّر التقدم JSON" chevron onClick={downloadBackup} />
       <li class="row"><label class="row-hit ac-file"><span class="row-icon plain"><Icon name="redo" size={20} /></span><span class="row-main"><span class="row-title"><Bx t={"استرجاع نسخة JSON"} /></span></span><Icon name="chevron" size={16} class="row-chev" /><input type="file" accept="application/json,.json" hidden onChange={importJson} /></label></li>
+      <li class="row"><label class="row-hit ac-file"><span class="row-icon plain"><Icon name="copy" size={20} /></span><span class="row-main"><span class="row-title">دمج نسخة من جهاز تاني</span></span><Icon name="chevron" size={16} class="row-chev" /><input type="file" accept="application/json,.json" hidden data-testid="merge-input" onChange={mergeJson} /></label></li>
+      {mergeMsg && <li class="ac-pad"><p class="ac-msg" role="status" data-testid="merge-summary">اتدمج: {mergeMsg}</p></li>}
       {net?.url && <ListRow icon="live" tone="plain" title="لينك الموبايل" value={<bdi class="mono" dir="ltr">{net.ip}:{net.port}</bdi>} chevron onClick={copyNet} />}
     </ListSection>
   </>;
@@ -127,5 +173,7 @@ function Danger({ state }) {
 
 export function Me() {
   const state = useStore();
-  return <div class="ac-stack"><Header state={state} /><Settings state={state} /><Danger state={state} /></div>;
+  return <div class="ac-stack"><Header state={state} /><OfflineMode />
+    <section class="hm-card" aria-labelledby="hm-year" data-testid="heatmap-year"><h2 id="hm-year">سنة مذاكرة</h2><Heatmap state={state} now={today()} weeks={53} label="خريطة المذاكرة للسنة" /></section>
+    <Settings state={state} /><Danger state={state} /></div>;
 }

@@ -53,4 +53,15 @@ export async function aiJson(mode, context) {
   return body;
 }
 
+/** Stream the mock interviewer (English). Same contract as chat(): onText(chunk, full), resolves with the full text. */
+export function interviewChat({ messages, context, onText, signal }) {
+  return chat({ mode: 'interviewer', messages, context, onText, signal });
+}
+
+/** Grade a finished mock interview. kind: 'behavioral' | 'design'. context: { company, values, question, transcript, level }. */
+export function gradeInterview(kind, context) {
+  return aiJson(kind === 'design' ? 'design_grade' : 'behavioral_grade', context);
+}
+
 export * from './hint.js';
+export * from './interviewer.js';

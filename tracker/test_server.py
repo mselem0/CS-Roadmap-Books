@@ -341,6 +341,90 @@ class ServerTest(unittest.TestCase):
         self.assertNotIn(FAKE_KEY.encode(), raw)
         ai.save_config({"apiKey": ""})
 
+    # ---------- mock interviews ----------
+    IV_CTX = {"company": {"id": "amz", "name": "Amazon", "levelName": "SDE I"},
+              "values": [{"id": "ownership", "en": "Ownership", "what": "Act like an owner"},
+                         {"id": "dive-deep", "en": "Dive Deep", "what": "Know the details"}],
+              "question": "Tell me about a time you missed a deadline.", "level": "L4", "kind": "behavioral",
+              "transcript": [{"role": "model", "text": "Tell me about a time."}, {"role": "user", "text": "I led a migration."}]}
+
+    def _json_with(self, mode, reply_obj=None, raw_text=None, ctx=None):
+        ai.save_config({"apiKey": FAKE_KEY})
+        text = raw_text if raw_text is not None else json.dumps(reply_obj)
+        seen = {}
+
+        def fake_open(req, timeout=None):
+            seen["payload"] = json.loads(req.data)
+            return FakeResp(body=json.dumps({"candidates": [{"content": {"parts": [{"text": text}]}}]}).encode())
+
+        with mock.patch.object(ai.urllib.request, "urlopen", fake_open):
+            st, out = self.jreq("POST", "/api/ai/json", {"mode": mode, "context": ctx or self.IV_CTX})
+        ai.save_config({"apiKey": ""})
+        return st, out, seen.get("payload")
+
+    def test_interviewer_prompt_has_company_values(self):
+        sysi = ai.system_instruction("interviewer", self.IV_CTX)
+        self.assertIn("Amazon", sysi)
+        self.assertIn("ownership: Ownership - Act like an owner", sysi)
+        self.assertIn("dive-deep", sysi)
+        self.assertIn(ai.END_PHRASE, sysi)
+        self.assertIn("English", sysi)
+        self.assertNotIn("المِنتور", sysi)
+        d = ai.system_instruction("interviewer", {**self.IV_CTX, "kind": "design"})
+        self.assertIn("system design", d)
+        c = ai.system_instruction("interviewer", {**self.IV_CTX, "kind": "coding"})
+        self.assertIn("Never give the solution", c)
+
+    def test_interviewer_chat_route(self):
+        ai.save_config({"apiKey": FAKE_KEY})
+        seen = {}
+        lines = [b'data: {"candidates":[{"content":{"parts":[{"text":"Walk me through it."}]}}]}\r\n', b"\r\n"]
+
+        def fake_urlopen(req, timeout=None):
+            seen["payload"] = json.loads(req.data)
+            return FakeResp(lines)
+
+        with mock.patch.object(ai.urllib.request, "urlopen", fake_urlopen):
+            st, h, raw = self.req("POST", "/api/ai/chat", {"mode": "interviewer", "messages": [{"role": "user", "text": "Begin."}], "context": self.IV_CTX})
+        ai.save_config({"apiKey": ""})
+        events = [json.loads(l[6:]) for l in raw.decode().split("\n") if l.startswith("data: ")]
+        self.assertEqual(events[0], {"text": "Walk me through it."})
+        self.assertIn("Dive Deep", seen["payload"]["systemInstruction"]["parts"][0]["text"])
+
+    def test_behavioral_grade_clamped_and_validated(self):
+        st, out, payload = self._json_with("behavioral_grade", {
+            "scores": {"star": 9, "ownership": 0, "impact": "3", "values": 2.6, "level": -5},
+            "overall": 99, "valuesShown": ["ownership", "bogus", "ownership", 7, "dive-deep"],
+            "strengths": ["كويس", "", 5], "gaps": ["محتاج أرقام"], "outline": ["Situation", "Action"],
+            "redFlags": []})
+        self.assertEqual(st, 200)
+        self.assertEqual(out["scores"], {"star": 4, "ownership": 1, "impact": 3, "values": 3, "level": 1})
+        self.assertEqual(out["overall"], 4)
+        self.assertEqual(out["valuesShown"], ["ownership", "dive-deep"])  # unknown ids + dupes dropped
+        self.assertEqual(out["strengths"], ["كويس"])
+        self.assertEqual(out["outline"], ["Situation", "Action"])
+        self.assertEqual(out["redFlags"], [])
+        self.assertIn("Amazon", payload["systemInstruction"]["parts"][0]["text"])
+        self.assertIn("I led a migration.", payload["contents"][0]["parts"][0]["text"])
+
+    def test_design_grade_clamped(self):
+        st, out, _ = self._json_with("design_grade", {
+            "scores": {"requirements": 5, "api": 2, "data": 3, "scale": 0, "tradeoffs": 4}, "overall": 3.4,
+            "strengths": ["a"], "gaps": ["b"]}, ctx={**self.IV_CTX, "kind": "design"})
+        self.assertEqual(st, 200)
+        self.assertEqual(out["scores"], {"requirements": 4, "api": 2, "data": 3, "scale": 1, "tradeoffs": 4})
+        self.assertEqual(out["overall"], 3)
+        self.assertNotIn("valuesShown", out)
+
+    def test_grade_bad_model_json_is_graceful(self):
+        for kw in ({"raw_text": "{not json"}, {"reply_obj": {"overall": 3}}, {"reply_obj": {"scores": {"star": 3}}},
+                   {"reply_obj": ["x"]}):
+            st, out, _ = self._json_with("behavioral_grade", **kw)
+            self.assertIn("error", out)
+            self.assertNotIn("Traceback", json.dumps(out))
+        st, out, _ = self._json_with("behavioral_grade", {"scores": {}}, ctx={**self.IV_CTX, "transcript": []})
+        self.assertIn("error", out)
+
     def _hint_sse(self, replies, context, body_extra=None):
         """POST a hint chat with mocked Gemini returning each reply in turn; returns (events, payloads)."""
         ai.save_config({"apiKey": FAKE_KEY})

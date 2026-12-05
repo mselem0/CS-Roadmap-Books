@@ -13,6 +13,7 @@ const Viewer = lazyView(() => import('../study/Viewer.jsx').then(m => m.Viewer),
 import { SidePanel } from '../study/SidePanel.jsx';
 import { SolveStep, Check, pUrl } from '../study/Problems.jsx';
 import { RecallStep } from '../study/Recall.jsx';
+import { Focus } from '../study/Focus.jsx';
 import { startTimer, toggleTimer, stopTimer, extendTimer, timerActive, timerLeft, setBlockEndHandler } from '../study/timer.js';
 
 const KIND = { study: 'مذاكرة', practice: 'يوم مسائل', review: 'مراجعة + فيديو', project: 'يوم المشروع', lesson: 'جلسة تطبيق' };
@@ -35,7 +36,7 @@ function BlockEnd({ info, onClose }) {
   );
 }
 
-function TimerBox({ day, step, state }) {
+function TimerBox({ day, step, state, onFocus }) {
   const t = state.timer, mine = timerActive(t) && t.day === day.day && t.step === step.id;
   const [, f] = useState(0);
   useEffect(() => { if (!mine) return; const id = setInterval(() => f(x => x + 1), 1000); return () => clearInterval(id); }, [mine]);
@@ -46,12 +47,13 @@ function TimerBox({ day, step, state }) {
       <svg viewBox="0 0 36 36" class="ring" aria-hidden="true"><circle cx="18" cy="18" r="15.5" /><circle cx="18" cy="18" r="15.5" class="fg" style={{ strokeDashoffset: 97.4 * (1 - pct / 100) }} /></svg>
       <span class="clock num">{left < 0 ? '+' : ''}{mmss(Math.abs(left))}</span>
       <button class="sb-ico" onClick={toggleTimer} aria-label={t.running ? 'إيقاف مؤقت' : 'كمّل'}><Icon name={t.running ? 'pause' : 'play'} size={15} /></button>
+      <button class="sb-ico focus-open" onClick={onFocus} aria-label="تركيز" title="وضع التركيز"><Icon name="target" size={15} /><span>تركيز</span></button>
       <button class="sb-ico" onClick={stopTimer} aria-label="إنهاء البلوك"><Icon name="close" size={14} /></button>
     </div>
   );
 }
 
-function StudyBar({ day, list, step, state, current }) {
+function StudyBar({ day, list, step, state, current, onFocus }) {
   const ds = day && state.days[day.day];
   const index = day ? PLAN.days.findIndex(d => d.day === day.day) : -1;
   const prev = PLAN.days[index - 1], next = PLAN.days[index + 1];
@@ -70,7 +72,7 @@ function StudyBar({ day, list, step, state, current }) {
         <IconButton icon="chevron" label="اليوم التالي" tone="plain" disabled={!next} onClick={() => next && go(next)} />
       </nav>}
       <span class="spacer" />
-      {day && step && <TimerBox day={day} step={step} state={state} />}
+      {day && step && <TimerBox day={day} step={step} state={state} onFocus={onFocus} />}
       {list && <nav class="sb-steps" aria-label="خطوات اليوم">{list.map(st => {
         const [a, b] = stepProgress(day, ds, st), done = stepDone(day, ds, st);
         return <button key={st.id} class={'pill' + (st.id === step.id ? ' on' : '') + (done ? ' done' : '')} aria-current={st.id === step.id ? 'step' : 'false'} onClick={() => setUi({ step: st.id, viewDay: ui.viewDay })}>
@@ -144,7 +146,7 @@ function DoneToday({ prev, next, state }) {
 export function Study() {
   const state = useStore();
   const pageText = useRef('');
-  const [blockEnd, setBlockEnd] = useState(null);
+  const [blockEnd, setBlockEnd] = useState(null), [focus, setFocus] = useState(false);
   const [narrow, setNarrow] = useState(window.innerWidth < 1000);
   useEffect(() => { setBlockEndHandler(setBlockEnd); const r = () => setNarrow(window.innerWidth < 1000); window.addEventListener('resize', r); return () => { setBlockEndHandler(null); window.removeEventListener('resize', r); }; }, []);
 
@@ -161,7 +163,7 @@ export function Study() {
   const isRead = step.id === 'read';
   return (
     <div class={'study' + (isRead ? ' reading' : '')}>
-      <StudyBar day={day} list={list} step={step} state={state} current={cur} />
+      <StudyBar day={day} list={list} step={step} state={state} current={cur} onFocus={() => setFocus(true)} />
       <div class={'study-body' + (ui.panelOpen ? ' with-panel' : '')} style={{ '--w': ui.panelW + 'px' }}>
         <section class="study-main" aria-label={isRead ? 'قارئ الكتاب' : 'محتوى الجلسة'}>
           {isRead && <ReadStep key={day.day} day={day} state={state} pageText={pageText} narrow={narrow} />}
@@ -177,6 +179,7 @@ export function Study() {
         </section>
         <SidePanel key={day.day} day={day} pageText={pageText} floating={!isRead || narrow} showFocus={isRead} narrow={narrow} />
       </div>
+      {focus && <Focus day={day} step={step} state={state} onClose={() => setFocus(false)} />}
       {blockEnd && <BlockEnd info={blockEnd} onClose={() => setBlockEnd(null)} />}
     </div>
   );

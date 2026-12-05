@@ -25,6 +25,12 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 .tabbar button[aria-current=page] svg{stroke-width:2.1}
 .tabbar button:active svg{transform:scale(.9)}
 .tabbar svg{transition:transform .15s var(--ease)}
+.tabbar{transition:inset-inline var(--dur) var(--ease),inset-block-end var(--dur) var(--ease),padding var(--dur) var(--ease),border-radius var(--dur) var(--ease)}
+.tabbar button span{display:block;max-height:1.5em;overflow:hidden;transition:max-height var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.tabbar.is-compact{inset-inline:var(--sp-8);inset-block-end:calc(var(--sp-2) + var(--safe-bottom));padding:3px var(--sp-2);border-radius:var(--radius-pill);border:.5px solid var(--separator);box-shadow:var(--shadow-sheet)}
+.tabbar.is-compact button{gap:0;min-height:var(--target);justify-content:center}
+.tabbar.is-compact button span{max-height:0;opacity:0}
+@media (prefers-reduced-motion:reduce){.tabbar,.tabbar button span{transition:none}}
 
 /* Sidebar (>=1024) */
 @media (min-width:1024px){

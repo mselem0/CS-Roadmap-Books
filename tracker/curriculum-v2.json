@@ -8657,6 +8657,279 @@
       "week": 26
     },
     {
+      "day": 850953135,
+      "id": "alg.math.counting",
+      "stageId": "algorithms",
+      "sourceVersion": 2,
+      "title": "رياضيات المقابلات: العدّ والاحتمال",
+      "kind": "lesson",
+      "lesson": {
+        "id": "alg.math.counting",
+        "title": "رياضيات المقابلات: العدّ والاحتمال",
+        "goal": "استخدام التوافيق والاحتمال لتحليل المسائل وتصميم خوارزميات عدّ وعشوائية صحيحة.",
+        "prerequisites": [
+          "alg.math"
+        ],
+        "learn": "الجداء والجمع في العدّ، التباديل والتوافيق، factorial number system، الاحتمال الشرطي والتوقع (linearity of expectation)، rejection sampling وuniform sampling، وربط ذلك بـ DP للعدّ.",
+        "apply": "لكل مسألة اكتب أولًا صيغة العدّ أو الاحتمال بالورقة وتحقق منها على مثال صغير بـ brute force، ثم نفذ الحل؛ اشرح بالإنجليزية لماذا التوزيع منتظم أو لماذا العدّ لا يكرر.",
+        "recall": "ما الفرق بين التباديل والتوافيق؟ لماذا يعطي rejection sampling توزيعًا منتظمًا؟ كيف أتحقق من صيغة عدّ؟",
+        "evidence": "ثلاثة حلول مع صيغة كل منها وتحقق brute force على n صغير وشرح الصحة.",
+        "resources": [
+          {
+            "title": "CPH chapter 22 (Combinatorics) و24 (Probability)",
+            "url": "https://cses.fi/book/book.pdf",
+            "why": "أساس العدّ والاحتمال في مصدر الجلسة الأساسي. (القراءة الأساسية للجلسة)",
+            "minutes": 60,
+            "kind": "link"
+          },
+          {
+            "title": "MIT 6.042J: Mathematics for Computer Science",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+            "why": "مرجع مجاني لعدّ واحتمال للحاسوب؛ اقرأ الفصول ذات الصلة فقط.",
+            "minutes": 45,
+            "kind": "link"
+          },
+          {
+            "title": "NeetCode practice",
+            "url": "https://neetcode.io/practice",
+            "why": "مسائل Math & Geometry.",
+            "minutes": 30,
+            "kind": "link"
+          }
+        ],
+        "problems": [
+          [
+            "lc",
+            "permutation-sequence",
+            "Permutation Sequence",
+            "factorial number system لإيجاد التبديل رقم k دون توليد الكل."
+          ],
+          [
+            "lc",
+            "knight-probability-in-chessboard",
+            "Knight Probability in Chessboard",
+            "DP احتمالي: ضرب الاحتمالات وجمعها عبر الخطوات."
+          ],
+          [
+            "lc",
+            "implement-rand10-using-rand7",
+            "Implement Rand10() Using Rand7()",
+            "rejection sampling لتوزيع منتظم صحيح."
+          ]
+        ],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [
+        [
+          "lc",
+          "permutation-sequence",
+          "Permutation Sequence",
+          "factorial number system لإيجاد التبديل رقم k دون توليد الكل."
+        ],
+        [
+          "lc",
+          "knight-probability-in-chessboard",
+          "Knight Probability in Chessboard",
+          "DP احتمالي: ضرب الاحتمالات وجمعها عبر الخطوات."
+        ],
+        [
+          "lc",
+          "implement-rand10-using-rand7",
+          "Implement Rand10() Using Rand7()",
+          "rejection sampling لتوزيع منتظم صحيح."
+        ]
+      ],
+      "extra": "لكل مسألة اكتب أولًا صيغة العدّ أو الاحتمال بالورقة وتحقق منها على مثال صغير بـ brute force، ثم نفذ الحل؛ اشرح بالإنجليزية لماذا التوزيع منتظم أو لماذا العدّ لا يكرر.",
+      "recall": [
+        "ما الفرق بين التباديل والتوافيق؟ لماذا يعطي rejection sampling توزيعًا منتظمًا؟ كيف أتحقق من صيغة عدّ؟"
+      ],
+      "sequence": 127,
+      "week": 26
+    },
+    {
+      "day": 2512648770,
+      "id": "alg.math.bits",
+      "stageId": "algorithms",
+      "sourceVersion": 2,
+      "title": "رياضيات المقابلات: البتات والحساب المودولي",
+      "kind": "lesson",
+      "lesson": {
+        "id": "alg.math.bits",
+        "title": "رياضيات المقابلات: البتات والحساب المودولي",
+        "goal": "التفكير في الأعداد بالبتات والمودولو: masks وshifts وحدود overflow وقوة modular.",
+        "prerequisites": [
+          "alg.math.counting"
+        ],
+        "learn": "bitwise tricks (common prefix، shift، mask)، تمثيل المكمّل الثنائي (two complement) وحالات الحدود، modular arithmetic: خصائص الجمع والضرب، fast exponentiation، modular inverse عند وجود modulus أولي، وحذر overflow بين 32/64 بت.",
+        "apply": "لكل مسألة اكتب الثابت (invariant) على البتات أو الباقي، واختبر الحالات الحدية (INT_MIN، 0، 1، سالب)؛ اشرح بالإنجليزية لماذا لا يحدث overflow وكيف يُختصر التعقيد إلى O(log n).",
+        "recall": "لماذا abs(INT_MIN) خطر؟ كيف يعمل fast exponentiation؟ متى أطبق mod داخل الحلقة؟",
+        "evidence": "ثلاثة حلول مع جدول حالات حدية (INT_MIN وصفر وسالب) وشرح تعقيد O(log n) لكل منها.",
+        "resources": [
+          {
+            "title": "CPH chapter 10 (Bit manipulation) و21 (Number theory)",
+            "url": "https://cses.fi/book/book.pdf",
+            "why": "العمليات على البتات والحساب المودولي والقسمة السريعة. (القراءة الأساسية للجلسة)",
+            "minutes": 60,
+            "kind": "link"
+          },
+          {
+            "title": "cp-algorithms: Binary Exponentiation",
+            "url": "https://cp-algorithms.com/algebra/binary-exp.html",
+            "why": "شرح الأسّ السريع مع التطبيقات المودولية.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "NeetCode practice",
+            "url": "https://neetcode.io/practice",
+            "why": "مسائل Bit Manipulation.",
+            "minutes": 30,
+            "kind": "link"
+          }
+        ],
+        "problems": [
+          [
+            "lc",
+            "bitwise-and-of-numbers-range",
+            "Bitwise AND of Numbers Range",
+            "البادئة المشتركة للبتات؛ الإزاحة حتى يتساوى الطرفان."
+          ],
+          [
+            "lc",
+            "divide-two-integers",
+            "Divide Two Integers",
+            "قسمة بالطرح المضاعف بالإزاحة مع حالات INT_MIN."
+          ],
+          [
+            "lc",
+            "super-pow",
+            "Super Pow",
+            "أسّ مودولي سريع مع أسّ ضخم يُعطى كمصفوفة أرقام."
+          ]
+        ],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [
+        [
+          "lc",
+          "bitwise-and-of-numbers-range",
+          "Bitwise AND of Numbers Range",
+          "البادئة المشتركة للبتات؛ الإزاحة حتى يتساوى الطرفان."
+        ],
+        [
+          "lc",
+          "divide-two-integers",
+          "Divide Two Integers",
+          "قسمة بالطرح المضاعف بالإزاحة مع حالات INT_MIN."
+        ],
+        [
+          "lc",
+          "super-pow",
+          "Super Pow",
+          "أسّ مودولي سريع مع أسّ ضخم يُعطى كمصفوفة أرقام."
+        ]
+      ],
+      "extra": "لكل مسألة اكتب الثابت (invariant) على البتات أو الباقي، واختبر الحالات الحدية (INT_MIN، 0، 1، سالب)؛ اشرح بالإنجليزية لماذا لا يحدث overflow وكيف يُختصر التعقيد إلى O(log n).",
+      "recall": [
+        "لماذا abs(INT_MIN) خطر؟ كيف يعمل fast exponentiation؟ متى أطبق mod داخل الحلقة؟"
+      ],
+      "sequence": 128,
+      "week": 26
+    },
+    {
+      "day": 1291857899,
+      "id": "alg.math.proofs",
+      "stageId": "algorithms",
+      "sourceVersion": 2,
+      "title": "رياضيات المقابلات: invariants والاستقراء",
+      "kind": "lesson",
+      "lesson": {
+        "id": "alg.math.proofs",
+        "title": "رياضيات المقابلات: invariants والاستقراء",
+        "goal": "إثبات صحة خوارزمية بـ invariant واستقراء قبل الكتابة وصياغة الإثبات بالإنجليزية بإيجاز.",
+        "prerequisites": [
+          "alg.math.bits"
+        ],
+        "learn": "loop invariant (initialization، maintenance، termination)، induction البسيط والقوي، exchange argument للـ greedy، واستخدام recurrence على مسألة كبيرة مبنية من أصغر منها.",
+        "apply": "لكل مسألة اكتب الـ invariant أو خطوة الاستقراء بجملتين قبل الكود، ثم اختبر الحل على مثال صغير يدويًا؛ سجل أين كاد الإثبات أن يفشل ولماذا.",
+        "recall": "ما الـ invariant هنا؟ كيف أثبت maintenance؟ هل يصلح الاستقراء على n الأصغر؟",
+        "evidence": "ثلاثة حلول مع كتابة invariant أو خطوة استقراء وتحقق يدوي على n صغير.",
+        "resources": [
+          {
+            "title": "CPH chapter 6 (Greedy) و7 (Dynamic programming)",
+            "url": "https://cses.fi/book/book.pdf",
+            "why": "نماذج لإثبات صحة greedy والتعاود. (القراءة الأساسية للجلسة)",
+            "minutes": 45,
+            "kind": "link"
+          },
+          {
+            "title": "MIT 6.006 lectures",
+            "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-videos/",
+            "why": "محاضرات تركز على الإثبات بالاستقراء والـ invariants.",
+            "minutes": 45,
+            "kind": "link"
+          },
+          {
+            "title": "MIT 6.042J: Mathematics for Computer Science",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+            "why": "فصول الاستقراء والـ invariants من مرجع مجاني.",
+            "minutes": 45,
+            "kind": "link"
+          }
+        ],
+        "problems": [
+          [
+            "lc",
+            "elimination-game",
+            "Elimination Game",
+            "استقراء على أول عنصر وخطوة المضاعفة؛ يُشتق recurrence ويُثبت."
+          ],
+          [
+            "lc",
+            "bulb-switcher",
+            "Bulb Switcher",
+            "إثبات أن المصباح يبقى مضاءً إن كان عدد قواسمه فرديًا أي مربعًا كاملًا."
+          ],
+          [
+            "lc",
+            "maximum-swap",
+            "Maximum Swap",
+            "invariant greedy: أكبر رقم متأخر يُبدَّل مع أول رقم أصغر منه."
+          ]
+        ],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [
+        [
+          "lc",
+          "elimination-game",
+          "Elimination Game",
+          "استقراء على أول عنصر وخطوة المضاعفة؛ يُشتق recurrence ويُثبت."
+        ],
+        [
+          "lc",
+          "bulb-switcher",
+          "Bulb Switcher",
+          "إثبات أن المصباح يبقى مضاءً إن كان عدد قواسمه فرديًا أي مربعًا كاملًا."
+        ],
+        [
+          "lc",
+          "maximum-swap",
+          "Maximum Swap",
+          "invariant greedy: أكبر رقم متأخر يُبدَّل مع أول رقم أصغر منه."
+        ]
+      ],
+      "extra": "لكل مسألة اكتب الـ invariant أو خطوة الاستقراء بجملتين قبل الكود، ثم اختبر الحل على مثال صغير يدويًا؛ سجل أين كاد الإثبات أن يفشل ولماذا.",
+      "recall": [
+        "ما الـ invariant هنا؟ كيف أثبت maintenance؟ هل يصلح الاستقراء على n الأصغر؟"
+      ],
+      "sequence": 129,
+      "week": 26
+    },
+    {
       "day": 3876803377,
       "id": "alg.two-pointers",
       "stageId": "algorithms",
@@ -8668,7 +8941,7 @@
         "title": "نافذة متغيرة متقدمة ومؤشرات",
         "goal": "حل مسائل نافذة صعبة بحالة مركبة.",
         "prerequisites": [
-          "alg.math"
+          "alg.math.proofs"
         ],
         "learn": "CPH 8.1–8.3 مراجعة two pointers وsliding window؛ NeetCode: minimum window substring، max consecutive ones III، trapping rain water.",
         "apply": "اكتب invariant النافذة والحالة (عدّادات) قبل الكود لكل مسألة.",
@@ -8737,7 +9010,7 @@
       "recall": [
         "ما invariant النافذة؟ متى يلزم فرز المدخل؟"
       ],
-      "sequence": 127,
+      "sequence": 130,
       "week": 26
     },
     {
@@ -8814,8 +9087,8 @@
       "recall": [
         "ما المجال الذي يظل مرشحًا بعد كل خطوة؟"
       ],
-      "sequence": 128,
-      "week": 26
+      "sequence": 131,
+      "week": 27
     },
     {
       "day": 2649654884,
@@ -8879,8 +9152,8 @@
       "recall": [
         "ما الفرق بين رسم ضمني وصريح؟"
       ],
-      "sequence": 129,
-      "week": 26
+      "sequence": 132,
+      "week": 27
     },
     {
       "day": 633818661,
@@ -8956,8 +9229,8 @@
       "recall": [
         "لماذا يعطي BFS أقصر مسار غير موزون؟"
       ],
-      "sequence": 130,
-      "week": 26
+      "sequence": 133,
+      "week": 27
     },
     {
       "day": 633820583,
@@ -9033,7 +9306,7 @@
       "recall": [
         "ما معنى اللون الرمادي في DFS؟"
       ],
-      "sequence": 131,
+      "sequence": 134,
       "week": 27
     },
     {
@@ -9110,7 +9383,7 @@
       "recall": [
         "متى أختار BFS ومتى DFS ومتى DSU لمسألة اتصال؟"
       ],
-      "sequence": 132,
+      "sequence": 135,
       "week": 27
     },
     {
@@ -9175,8 +9448,8 @@
       "recall": [
         "لماذا تكفي n-1 جولة؟ كيف تكشف الدورة السالبة؟"
       ],
-      "sequence": 133,
-      "week": 27
+      "sequence": 136,
+      "week": 28
     },
     {
       "day": 1921114352,
@@ -9252,8 +9525,8 @@
       "recall": [
         "ما شرط Dijkstra؟ لماذا نتجاهل المدخل المتقادم؟"
       ],
-      "sequence": 134,
-      "week": 27
+      "sequence": 137,
+      "week": 28
     },
     {
       "day": 3512257322,
@@ -9317,8 +9590,8 @@
       "recall": [
         "متى Floyd أنسب من تكرار Dijkstra؟"
       ],
-      "sequence": 135,
-      "week": 27
+      "sequence": 138,
+      "week": 28
     },
     {
       "day": 1179248444,
@@ -9382,7 +9655,7 @@
       "recall": [
         "ما معيار الاختيار بين Dijkstra وMST؟"
       ],
-      "sequence": 136,
+      "sequence": 139,
       "week": 28
     },
     {
@@ -9447,7 +9720,7 @@
       "recall": [
         "لماذا يجد DFS مرتين القطر؟ كيف يعمل binary lifting؟"
       ],
-      "sequence": 137,
+      "sequence": 140,
       "week": 28
     },
     {
@@ -9512,8 +9785,8 @@
       "recall": [
         "لماذا يعمل Kruskal؟ متى Prim أفضل؟"
       ],
-      "sequence": 138,
-      "week": 28
+      "sequence": 141,
+      "week": 29
     },
     {
       "day": 2144129378,
@@ -9577,8 +9850,8 @@
       "recall": [
         "متى لا يوجد ترتيب طوبولوجي؟"
       ],
-      "sequence": 139,
-      "week": 28
+      "sequence": 142,
+      "week": 29
     },
     {
       "day": 2568098583,
@@ -9642,8 +9915,8 @@
       "recall": [
         "ما الخوارزمية المناسبة لكل نوع رسم؟"
       ],
-      "sequence": 140,
-      "week": 28
+      "sequence": 143,
+      "week": 29
     },
     {
       "day": 1401668589,
@@ -9714,7 +9987,7 @@
       "recall": [
         "ما النمط الذي لم أتعرف عليه بسرعة؟"
       ],
-      "sequence": 141,
+      "sequence": 144,
       "week": 29
     },
     {
@@ -9786,7 +10059,7 @@
       "recall": [
         "هل تكررت أخطاء المسابقة السابقة؟"
       ],
-      "sequence": 142,
+      "sequence": 145,
       "week": 29
     },
     {
@@ -9858,8 +10131,8 @@
       "recall": [
         "ما أضعف نمط لدي الآن؟"
       ],
-      "sequence": 143,
-      "week": 29
+      "sequence": 146,
+      "week": 30
     },
     {
       "day": 3882452033,
@@ -9923,8 +10196,8 @@
       "recall": [
         "هل شرحت القيود والتعقيد قبل الكتابة؟"
       ],
-      "sequence": 144,
-      "week": 29
+      "sequence": 147,
+      "week": 30
     },
     {
       "day": 2074796158,
@@ -9988,8 +10261,8 @@
       "recall": [
         "ما حالات الحدود للقائمة الفارغة؟"
       ],
-      "sequence": 145,
-      "week": 29
+      "sequence": 148,
+      "week": 30
     },
     {
       "day": 2082438526,
@@ -10053,7 +10326,7 @@
       "recall": [
         "ما حدود validate BST؟"
       ],
-      "sequence": 146,
+      "sequence": 149,
       "week": 30
     },
     {
@@ -10118,7 +10391,7 @@
       "recall": [
         "كيف تنتقل من recursion إلى memoization؟"
       ],
-      "sequence": 147,
+      "sequence": 150,
       "week": 30
     },
     {
@@ -10183,8 +10456,8 @@
       "recall": [
         "هل تستطيع شرح التعقيد والحالات الحدية دون تلميح؟"
       ],
-      "sequence": 148,
-      "week": 30
+      "sequence": 151,
+      "week": 31
     },
     {
       "day": 2689361578,
@@ -10248,8 +10521,8 @@
       "recall": [
         "ما الفرق بين working tree وstaging area وHEAD؟ كيف أكتشف الملفات staged؟"
       ],
-      "sequence": 149,
-      "week": 30
+      "sequence": 152,
+      "week": 31
     },
     {
       "day": 3377047228,
@@ -10315,8 +10588,8 @@
       "recall": [
         "لماذا يكون الفرع رخيصًا؟ متى يحدث fast-forward ومتى merge commit؟"
       ],
-      "sequence": 150,
-      "week": 30
+      "sequence": 153,
+      "week": 31
     },
     {
       "day": 3886664728,
@@ -10382,7 +10655,7 @@
       "recall": [
         "متى يكون rebase خطرًا؟ ما معنى علامات <<<<<<< و>>>>>>>؟"
       ],
-      "sequence": 151,
+      "sequence": 154,
       "week": 31
     },
     {
@@ -10449,7 +10722,7 @@
       "recall": [
         "ما الذي يجعل PR سهل المراجعة؟ متى أقسّمه؟"
       ],
-      "sequence": 152,
+      "sequence": 155,
       "week": 31
     },
     {
@@ -10509,8 +10782,8 @@
       "recall": [
         "اشرح بصوت عال الفرق بين merge وrebase وreset --soft/--hard."
       ],
-      "sequence": 153,
-      "week": 31
+      "sequence": 156,
+      "week": 32
     },
     {
       "day": 3212060921,
@@ -10569,8 +10842,8 @@
       "recall": [
         "ما السلوك العام الذي يثبته الاختبار؟ لماذا الاسم الجيد جزء من الاختبار؟"
       ],
-      "sequence": 154,
-      "week": 31
+      "sequence": 157,
+      "week": 32
     },
     {
       "day": 2666546271,
@@ -10629,8 +10902,8 @@
       "recall": [
         "متى يكفي unit ومتى أحتاج integration؟ ما كلفة كل منهما؟"
       ],
-      "sequence": 155,
-      "week": 31
+      "sequence": 158,
+      "week": 32
     },
     {
       "day": 4024426879,
@@ -10689,7 +10962,7 @@
       "recall": [
         "لماذا يجب أن أرى الاختبار يفشل أولًا؟ متى لا يناسب TDD؟"
       ],
-      "sequence": 156,
+      "sequence": 159,
       "week": 32
     },
     {
@@ -10756,7 +11029,7 @@
       "recall": [
         "متى يصبح mock عبئًا؟ ما الذي يجب ألا أمزقه (mock) أبدًا؟"
       ],
-      "sequence": 157,
+      "sequence": 160,
       "week": 32
     },
     {
@@ -10823,8 +11096,8 @@
       "recall": [
         "متى 201 مقابل 200؟ كيف يختلف 401 عن 403؟ ما معنى idempotent؟"
       ],
-      "sequence": 158,
-      "week": 32
+      "sequence": 161,
+      "week": 33
     },
     {
       "day": 1027703890,
@@ -10890,8 +11163,8 @@
       "recall": [
         "متى cursor أفضل من offset؟ كيف أعبّر عن خطأ validation بشكل ثابت؟"
       ],
-      "sequence": 159,
-      "week": 32
+      "sequence": 162,
+      "week": 33
     },
     {
       "day": 1027212838,
@@ -10957,8 +11230,8 @@
       "recall": [
         "لماذا HttpOnly؟ ما الفرق بين CSRF وCORS؟ متى token وليس cookie؟"
       ],
-      "sequence": 160,
-      "week": 32
+      "sequence": 163,
+      "week": 33
     },
     {
       "day": 1632526003,
@@ -11024,7 +11297,7 @@
       "recall": [
         "ما التغيير الذي يكسر العميل؟ كيف يمنع idempotency-key الحجز المزدوج؟"
       ],
-      "sequence": 161,
+      "sequence": 164,
       "week": 33
     },
     {
@@ -11084,7 +11357,7 @@
       "recall": [
         "اذكر 5 حالات ترد بها 4xx وسبب كل واحد."
       ],
-      "sequence": 162,
+      "sequence": 165,
       "week": 33
     },
     {
@@ -11144,8 +11417,8 @@
       "recall": [
         "ما الفرق بين symptom وroot cause؟ كيف أقسّم المشكلة بالنصف؟"
       ],
-      "sequence": 163,
-      "week": 33
+      "sequence": 166,
+      "week": 34
     },
     {
       "day": 3164297628,
@@ -11204,8 +11477,8 @@
       "recall": [
         "ما البيانات التي لا ينبغي تسجيلها؟ متى warning وليس error؟"
       ],
-      "sequence": 164,
-      "week": 33
+      "sequence": 167,
+      "week": 34
     },
     {
       "day": 1034152280,
@@ -11264,8 +11537,8 @@
       "recall": [
         "كيف أثبت أن الإصلاح أزال المشكلة؟ ما أول خطوة عند بطء endpoint؟"
       ],
-      "sequence": 165,
-      "week": 33
+      "sequence": 168,
+      "week": 34
     },
     {
       "day": 2689357816,
@@ -11324,7 +11597,7 @@
       "recall": [
         "ماذا تفعل | و> و>>؟ ما معنى 755؟"
       ],
-      "sequence": 166,
+      "sequence": 169,
       "week": 34
     },
     {
@@ -11384,7 +11657,7 @@
       "recall": [
         "ماذا يفعل set -e؟ لماذا نقتبس المتغيرات؟"
       ],
-      "sequence": 167,
+      "sequence": 170,
       "week": 34
     },
     {
@@ -11451,8 +11724,8 @@
       "recall": [
         "ما الفرق بين image وcontainer؟ لماذا ترتيب طبقات Dockerfile مهم؟"
       ],
-      "sequence": 168,
-      "week": 34
+      "sequence": 171,
+      "week": 35
     },
     {
       "day": 1123404476,
@@ -11511,8 +11784,8 @@
       "recall": [
         "كيف يجد app قاعدة البيانات؟ ما الذي يجب ألا يوضع داخل الصورة؟"
       ],
-      "sequence": 169,
-      "week": 34
+      "sequence": 172,
+      "week": 35
     },
     {
       "day": 2996248414,
@@ -11571,8 +11844,8 @@
       "recall": [
         "لماذا يجب أن يكون CI سريعًا ومحدد النتيجة؟ أين تُحفظ الأسرار؟"
       ],
-      "sequence": 170,
-      "week": 34
+      "sequence": 173,
+      "week": 35
     },
     {
       "day": 331533494,
@@ -11624,7 +11897,7 @@
       "recall": [
         "ما أصغر abstraction تحسن التغيير التالي؟"
       ],
-      "sequence": 171,
+      "sequence": 174,
       "week": 35
     },
     {
@@ -11684,7 +11957,7 @@
       "recall": [
         "هل يستطيع شخص جديد تشغيل المشروع دون أسرار محلية؟"
       ],
-      "sequence": 172,
+      "sequence": 175,
       "week": 35
     },
     {
@@ -11744,8 +12017,8 @@
       "recall": [
         "أي قواعد تبقى صحيحة مهما كان endpoint؟"
       ],
-      "sequence": 173,
-      "week": 35
+      "sequence": 176,
+      "week": 36
     },
     {
       "day": 4238692946,
@@ -11797,8 +12070,8 @@
       "recall": [
         "ما الاسم الذي يخبرني بما لا يخبره التعليق؟"
       ],
-      "sequence": 174,
-      "week": 35
+      "sequence": 177,
+      "week": 36
     },
     {
       "day": 1901915531,
@@ -11857,8 +12130,8 @@
       "recall": [
         "أي نوع تغير يبرر الحد؟ ما كلفة abstraction؟"
       ],
-      "sequence": 175,
-      "week": 35
+      "sequence": 178,
+      "week": 36
     },
     {
       "day": 542384549,
@@ -11910,7 +12183,7 @@
       "recall": [
         "كيف أعرف أن الدالة تفعل أكثر من شيء؟"
       ],
-      "sequence": 176,
+      "sequence": 179,
       "week": 36
     },
     {
@@ -11977,7 +12250,7 @@
       "recall": [
         "متى يصبح observer مخفيًا يصعب تتبعه؟"
       ],
-      "sequence": 177,
+      "sequence": 180,
       "week": 36
     },
     {
@@ -12030,8 +12303,8 @@
       "recall": [
         "متى يكون التعليق ضروريًا؟"
       ],
-      "sequence": 178,
-      "week": 36
+      "sequence": 181,
+      "week": 37
     },
     {
       "day": 4065639411,
@@ -12090,8 +12363,8 @@
       "recall": [
         "متى يكون decorator أثقل من الحاجة؟"
       ],
-      "sequence": 179,
-      "week": 36
+      "sequence": 182,
+      "week": 37
     },
     {
       "day": 3320392593,
@@ -12143,8 +12416,8 @@
       "recall": [
         "متى أفضل if بسيطًا على نمط؟"
       ],
-      "sequence": 180,
-      "week": 36
+      "sequence": 183,
+      "week": 37
     },
     {
       "day": 1934538999,
@@ -12210,7 +12483,7 @@
       "recall": [
         "كيف يحسن injection الاختبار؟ متى يصير factory عبئًا؟"
       ],
-      "sequence": 181,
+      "sequence": 184,
       "week": 37
     },
     {
@@ -12263,7 +12536,7 @@
       "recall": [
         "متى أستخدم DTO وليس كائنًا غنيًا؟"
       ],
-      "sequence": 182,
+      "sequence": 185,
       "week": 37
     },
     {
@@ -12323,8 +12596,8 @@
       "recall": [
         "لماذا يضر global state بالاختبار؟"
       ],
-      "sequence": 183,
-      "week": 37
+      "sequence": 186,
+      "week": 38
     },
     {
       "day": 3170834179,
@@ -12390,8 +12663,8 @@
       "recall": [
         "متى أحتاج command وليس استدعاء دالة؟"
       ],
-      "sequence": 184,
-      "week": 37
+      "sequence": 187,
+      "week": 38
     },
     {
       "day": 2308628593,
@@ -12443,8 +12716,8 @@
       "recall": [
         "لماذا لا أمرر null؟ أين أضع حد المكتبة الخارجية؟"
       ],
-      "sequence": 185,
-      "week": 37
+      "sequence": 188,
+      "week": 38
     },
     {
       "day": 3103068444,
@@ -12510,7 +12783,7 @@
       "recall": [
         "ما الذي تمنعه الطبقة من التسرب إلى المجال؟"
       ],
-      "sequence": 186,
+      "sequence": 189,
       "week": 38
     },
     {
@@ -12570,7 +12843,7 @@
       "recall": [
         "متى يفضّل strategy على template؟"
       ],
-      "sequence": 187,
+      "sequence": 190,
       "week": 38
     },
     {
@@ -12623,8 +12896,8 @@
       "recall": [
         "ما علامات class بأكثر من سبب للتغير؟"
       ],
-      "sequence": 188,
-      "week": 38
+      "sequence": 191,
+      "week": 39
     },
     {
       "day": 1296650886,
@@ -12690,8 +12963,8 @@
       "recall": [
         "متى يصبح composite تعقيدًا زائدًا؟"
       ],
-      "sequence": 189,
-      "week": 38
+      "sequence": 192,
+      "week": 39
     },
     {
       "day": 675197001,
@@ -12750,8 +13023,8 @@
       "recall": [
         "متى يكفي enum مع match؟"
       ],
-      "sequence": 190,
-      "week": 38
+      "sequence": 193,
+      "week": 39
     },
     {
       "day": 3320392594,
@@ -12803,7 +13076,7 @@
       "recall": [
         "أي نمط وضعته قبل الحاجة؟"
       ],
-      "sequence": 191,
+      "sequence": 194,
       "week": 39
     },
     {
@@ -12870,7 +13143,7 @@
       "recall": [
         "ما الفرق بين proxy وdecorator؟"
       ],
-      "sequence": 192,
+      "sequence": 195,
       "week": 39
     },
     {
@@ -12930,8 +13203,8 @@
       "recall": [
         "أي نمط يعمل داخل Laravel دون أن أكتبه؟"
       ],
-      "sequence": 193,
-      "week": 39
+      "sequence": 196,
+      "week": 40
     },
     {
       "day": 2183234534,
@@ -12990,8 +13263,8 @@
       "recall": [
         "ما المقصود بـ سبب واحد للتغيير؟"
       ],
-      "sequence": 194,
-      "week": 39
+      "sequence": 197,
+      "week": 40
     },
     {
       "day": 2183227838,
@@ -13050,8 +13323,8 @@
       "recall": [
         "ما علامة انتهاك LSP؟"
       ],
-      "sequence": 195,
-      "week": 39
+      "sequence": 198,
+      "week": 40
     },
     {
       "day": 2589593262,
@@ -13103,7 +13376,7 @@
       "recall": [
         "ما ترتيب أولويات قواعد التصميم البسيط؟"
       ],
-      "sequence": 196,
+      "sequence": 199,
       "week": 40
     },
     {
@@ -13163,7 +13436,7 @@
       "recall": [
         "هل التغيير بنيوي أم وظيفي؟ كيف تثبت عدم تغير السلوك؟"
       ],
-      "sequence": 197,
+      "sequence": 200,
       "week": 40
     },
     {
@@ -13223,8 +13496,8 @@
       "recall": [
         "كيف أتجنب over-engineering أثناء refactor؟"
       ],
-      "sequence": 198,
-      "week": 40
+      "sequence": 201,
+      "week": 41
     },
     {
       "day": 2285125649,
@@ -13283,8 +13556,8 @@
       "recall": [
         "أي جزء سيكسر أولًا إذا تغير المتطلب؟"
       ],
-      "sequence": 199,
-      "week": 40
+      "sequence": 202,
+      "week": 41
     },
     {
       "day": 1217270949,
@@ -13336,8 +13609,8 @@
       "recall": [
         "ما القرار الذي ستغيره لو زاد الاستخدام عشرة أضعاف؟"
       ],
-      "sequence": 200,
-      "week": 40
+      "sequence": 203,
+      "week": 41
     },
     {
       "day": 3709341040,
@@ -13389,7 +13662,7 @@
       "recall": [
         "أي قرار تصميمي في مشروعك أقل مرونة أمام تغيير الاستخدام، وما نمط بديل مبرر؟"
       ],
-      "sequence": 201,
+      "sequence": 204,
       "week": 41
     },
     {
@@ -13468,7 +13741,7 @@
       "recall": [
         "متى يعيد LEFT JOIN صفوفًا بـ NULL؟ ما الفرق بين شرط ON وشرط WHERE في LEFT JOIN؟"
       ],
-      "sequence": 202,
+      "sequence": 205,
       "week": 41
     },
     {
@@ -13547,8 +13820,8 @@
       "recall": [
         "لماذا لا يُسمح بعمود غير مجمّع في SELECT مع GROUP BY؟ متى يختلف RANK عن DENSE_RANK؟"
       ],
-      "sequence": 203,
-      "week": 41
+      "sequence": 206,
+      "week": 42
     },
     {
       "day": 686770107,
@@ -13626,8 +13899,8 @@
       "recall": [
         "متى يكون NOT IN خطرًا بوجود NULL؟ ما الذي يميز recursive CTE؟"
       ],
-      "sequence": 204,
-      "week": 41
+      "sequence": 207,
+      "week": 42
     },
     {
       "day": 3051793258,
@@ -13705,8 +13978,8 @@
       "recall": [
         "ما anomaly التي يمنعها كل مستوى تطبيع؟ ما invariant يستحق constraint في DB لا في الكود فقط؟"
       ],
-      "sequence": 205,
-      "week": 41
+      "sequence": 208,
+      "week": 42
     },
     {
       "day": 3055604011,
@@ -13772,7 +14045,7 @@
       "recall": [
         "لماذا عمق الشجرة صغير حتى مع ملايين الصفوف؟ ما كلفة index على INSERT/UPDATE؟"
       ],
-      "sequence": 206,
+      "sequence": 209,
       "week": 42
     },
     {
@@ -13839,7 +14112,7 @@
       "recall": [
         "لماذا ترتيب الأعمدة مهم؟ متى يفقد WHERE function(col) إمكانية استخدام index؟"
       ],
-      "sequence": 207,
+      "sequence": 210,
       "week": 42
     },
     {
@@ -13906,8 +14179,8 @@
       "recall": [
         "ما معنى rows مقابل actual rows؟ لماذا قد يتجاهل المحسّن index موجودًا؟"
       ],
-      "sequence": 208,
-      "week": 42
+      "sequence": 211,
+      "week": 43
     },
     {
       "day": 779146015,
@@ -13973,8 +14246,8 @@
       "recall": [
         "لماذا يزداد OFFSET بطءًا؟ ما عيب keyset (القفز لصفحة عشوائية)؟"
       ],
-      "sequence": 209,
-      "week": 42
+      "sequence": 212,
+      "week": 43
     },
     {
       "day": 4150215649,
@@ -14045,8 +14318,8 @@
       "recall": [
         "اشرح لشخص آخر لماذا اخترت ترتيب أعمدة الـ index وما الاستعلام الذي يتضرر منه."
       ],
-      "sequence": 210,
-      "week": 42
+      "sequence": 213,
+      "week": 43
     },
     {
       "day": 2481073854,
@@ -14112,7 +14385,7 @@
       "recall": [
         "ما الذي يضمنه atomicity وما الذي لا يضمنه؟ ما الذي يعنيه consistency في ACID حقًا؟"
       ],
-      "sequence": 211,
+      "sequence": 214,
       "week": 43
     },
     {
@@ -14179,7 +14452,7 @@
       "recall": [
         "ما الفرق بين snapshot isolation وserializable؟ لماذا write skew لا تمنعه snapshot isolation؟"
       ],
-      "sequence": 212,
+      "sequence": 215,
       "week": 43
     },
     {
@@ -14246,8 +14519,8 @@
       "recall": [
         "متى يفيد lockForUpdate ومتى يسبب انتظارًا؟ ما الذي يحدث إذا لم يوجد الصف (gap lock)؟"
       ],
-      "sequence": 213,
-      "week": 43
+      "sequence": 216,
+      "week": 44
     },
     {
       "day": 1653315072,
@@ -14313,8 +14586,8 @@
       "recall": [
         "ما الذي يكسر الانتظار الدائري؟ لماذا يجب أن يكون retry محدودًا ومعه jitter؟"
       ],
-      "sequence": 214,
-      "week": 43
+      "sequence": 217,
+      "week": 44
     },
     {
       "day": 841261731,
@@ -14373,8 +14646,8 @@
       "recall": [
         "أي قياس يميز CPU عن DB wait؟ متى تزيد workers الحمل بدل تخفيفه؟"
       ],
-      "sequence": 215,
-      "week": 43
+      "sequence": 218,
+      "week": 44
     },
     {
       "day": 1237434184,
@@ -14433,7 +14706,7 @@
       "recall": [
         "ما race condition ولماذا count++ ليست atomic؟ ما الفرق بين process وthread؟"
       ],
-      "sequence": 216,
+      "sequence": 219,
       "week": 44
     },
     {
@@ -14493,7 +14766,7 @@
       "recall": [
         "لماذا spin lock قد يضيع CPU؟ ما أثر قفل واحد كبير مقابل أقفال دقيقة؟"
       ],
-      "sequence": 217,
+      "sequence": 220,
       "week": 44
     },
     {
@@ -14553,8 +14826,8 @@
       "recall": [
         "لماذا يُلف wait بحلقة while؟ ماذا يحدث عند missed signal؟"
       ],
-      "sequence": 218,
-      "week": 44
+      "sequence": 221,
+      "week": 45
     },
     {
       "day": 1433779959,
@@ -14613,8 +14886,8 @@
       "recall": [
         "متى تختار semaphore على mutex+cv؟ ما خطر reader-writer lock (starvation)؟"
       ],
-      "sequence": 219,
-      "week": 44
+      "sequence": 222,
+      "week": 45
     },
     {
       "day": 1433288720,
@@ -14673,8 +14946,8 @@
       "recall": [
         "ما الفرق بين atomicity violation وorder violation؟ كيف يتجنب event-based model الأقفال؟"
       ],
-      "sequence": 220,
-      "week": 44
+      "sequence": 223,
+      "week": 45
     },
     {
       "day": 2904825409,
@@ -14745,8 +15018,301 @@
       "recall": [
         "اشرح بدون ملاحظات: lost update, deadlock, condition variable, وكيف يمنع كل منها double booking."
       ],
-      "sequence": 221,
+      "sequence": 224,
       "week": 45
+    },
+    {
+      "day": 3981292791,
+      "id": "sys.build.shell",
+      "stageId": "systems",
+      "sourceVersion": 2,
+      "title": "مشروع: Unix shell بـ fork/exec وpipes",
+      "kind": "lesson",
+      "lesson": {
+        "id": "sys.build.shell",
+        "title": "مشروع: Unix shell بـ fork/exec وpipes",
+        "goal": "بناء shell صغير يشغّل أوامر ويدعم pipes وredirects وbuilt-ins، لتثبيت فهم العمليات وfile descriptors.",
+        "prerequisites": [
+          "sys.review.os"
+        ],
+        "learn": "OSTEP الفصل 5 (Process API: fork, exec, wait) والفصل 39 (Files and Directories)؛ فكرة pipe/dup2 وكيف يربط shell stdout لعملية بـ stdin لأخرى؛ معالجة الإشارات (SIGINT) وإعادة جمع العمليات الميتة (zombies).",
+        "apply": "milestones: (1) حلقة prompt وقراءة سطر وتقطيعه، (2) fork/execvp/waitpid لأمر بسيط، (3) built-ins: cd وexit وexport وpwd، (4) redirects: > و>> و<، (5) pipes: a | b | c، (6) التعامل مع Ctrl-C دون إنهاء الـ shell. Tests: سكربت يقارن ناتج shell بناتج bash على 15 أمرًا (pipelines وredirects)، ومراجعة الـ fds المفتوحة بـ lsof بعد التنفيذ، وعدم وجود zombies. Stretch: background jobs بـ & مع jobs/fg، أو تاريخ الأوامر، أو الاقتباس والمتغيرات.",
+        "recall": "لماذا يجب أن يكون cd built-in؟ ماذا يفعل dup2؟ لماذا نغلق أطراف pipe غير المستخدمة؟",
+        "evidence": "مستودع C++ أو C يبني ويمرر سكربت 15 اختبارًا مقارنًا ببash، مع README يشرح كل milestone ونتيجة lsof وغياب zombies.",
+        "resources": [
+          {
+            "title": "OSTEP chapter 5 (Process API) و39 (Files and Directories)",
+            "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+            "why": "القراءة الأساسية قبل البناء: fork/exec/wait وملفات الواصفات.",
+            "minutes": 60,
+            "kind": "link"
+          },
+          {
+            "title": "Tutorial: Write a Shell in C",
+            "url": "https://brennan.io/2015/01/16/write-a-shell-in-c/",
+            "why": "شرح مختصر لحلقة shell الأساسية كنقطة بداية.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "CodeCrafters: Build your own Shell (اختياري)",
+            "url": "https://codecrafters.io/challenges/shell",
+            "why": "تحدي بمراحل واختبارات جاهزة؛ بعضه مدفوع، والمحتوى المجاني كافٍ كمرجع.",
+            "minutes": 90,
+            "kind": "link"
+          },
+          {
+            "title": "roadmap.sh: Backend projects (اختياري)",
+            "url": "https://roadmap.sh/backend/projects",
+            "why": "أفكار مشاريع backend إضافية للتوسع.",
+            "minutes": 15,
+            "kind": "link"
+          }
+        ],
+        "problems": [],
+        "minutes": 180,
+        "sessionScope": "تقدير محتوى الجلسة: 180 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [],
+      "extra": "milestones: (1) حلقة prompt وقراءة سطر وتقطيعه، (2) fork/execvp/waitpid لأمر بسيط، (3) built-ins: cd وexit وexport وpwd، (4) redirects: > و>> و<، (5) pipes: a | b | c، (6) التعامل مع Ctrl-C دون إنهاء الـ shell. Tests: سكربت يقارن ناتج shell بناتج bash على 15 أمرًا (pipelines وredirects)، ومراجعة الـ fds المفتوحة بـ lsof بعد التنفيذ، وعدم وجود zombies. Stretch: background jobs بـ & مع jobs/fg، أو تاريخ الأوامر، أو الاقتباس والمتغيرات.",
+      "recall": [
+        "لماذا يجب أن يكون cd built-in؟ ماذا يفعل dup2؟ لماذا نغلق أطراف pipe غير المستخدمة؟"
+      ],
+      "sequence": 225,
+      "week": 45
+    },
+    {
+      "day": 208073175,
+      "id": "sys.net.tcp",
+      "stageId": "systems",
+      "sourceVersion": 2,
+      "title": "الشبكات 1: TCP/IP وsockets",
+      "kind": "lesson",
+      "lesson": {
+        "id": "sys.net.tcp",
+        "title": "الشبكات 1: TCP/IP وsockets",
+        "goal": "فهم طبقات TCP/IP وكيف يعمل socket من الداخل وكتابة client/server بسيط.",
+        "prerequisites": [
+          "sys.build.shell"
+        ],
+        "learn": "Beej Guide to Network Programming: socket, bind, listen, accept, connect, send, recv؛ TCP مقابل UDP، three-way handshake، flow control وcongestion control بشكل مبسط، وحدود الرسائل (framing) فوق stream.",
+        "apply": "اكتب echo server وclient بـ C/C++ بالـ sockets، ثم عدّله ليتعامل مع رسائل مجزأة ويعالج أكثر من عميل بـ select/poll؛ التقط الحزم بـ tcpdump أو Wireshark وحدد SYN/ACK وFIN.",
+        "recall": "لماذا لا يحافظ TCP على حدود الرسائل؟ ما الفرق بين listen وaccept؟ ماذا يحدث في TIME_WAIT؟",
+        "evidence": "echo server يقبل عدة عملاء مع اختبار رسائل مجزأة، ولقطة حزم موسومة بالـ handshake والإغلاق.",
+        "resources": [
+          {
+            "title": "Beej Guide to Network Programming",
+            "url": "https://beej.us/guide/bgnet/",
+            "why": "المرجع الأساسي المجاني لبرمجة sockets بـ C؛ اقرأ الفصول 2–7.",
+            "minutes": 90,
+            "kind": "link"
+          },
+          {
+            "title": "Linux man pages: poll(2)",
+            "url": "https://man7.org/linux/man-pages/man2/poll.2.html",
+            "why": "مرجع poll لخدمة عدة عملاء في خيط واحد.",
+            "minutes": 20,
+            "kind": "link"
+          },
+          {
+            "title": "Linux man pages: socket(7), tcp(7)",
+            "url": "https://man7.org/linux/man-pages/man7/tcp.7.html",
+            "why": "مرجع خيارات TCP وسلوك النواة.",
+            "minutes": 20,
+            "kind": "link"
+          }
+        ],
+        "problems": [],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [],
+      "extra": "اكتب echo server وclient بـ C/C++ بالـ sockets، ثم عدّله ليتعامل مع رسائل مجزأة ويعالج أكثر من عميل بـ select/poll؛ التقط الحزم بـ tcpdump أو Wireshark وحدد SYN/ACK وFIN.",
+      "recall": [
+        "لماذا لا يحافظ TCP على حدود الرسائل؟ ما الفرق بين listen وaccept؟ ماذا يحدث في TIME_WAIT؟"
+      ],
+      "sequence": 226,
+      "week": 46
+    },
+    {
+      "day": 208076106,
+      "id": "sys.net.web",
+      "stageId": "systems",
+      "sourceVersion": 2,
+      "title": "الشبكات 2: DNS وHTTP وTLS",
+      "kind": "lesson",
+      "lesson": {
+        "id": "sys.net.web",
+        "title": "الشبكات 2: DNS وHTTP وTLS",
+        "goal": "تتبع طلب ويب كاملًا من الاسم إلى الاتصال المشفر إلى الاستجابة وفهم كل مرحلة وكلفتها.",
+        "prerequisites": [
+          "sys.net.tcp"
+        ],
+        "learn": "DNS (recursive resolver، TTL، سجلات A/CNAME)، HTTP/1.1 مقابل HTTP/2 وHTTP/3 (keep-alive، multiplexing)، حالات الاستجابة والـ headers (cache-control، content-length)، وTLS handshake وشهادات وrole الـ SNI.",
+        "apply": "تتبع طلب حقيقي بـ dig وcurl -v وopenssl s_client وسجل زمن كل مرحلة (DNS، TCP، TLS، TTFB)؛ ثم اكتب جدولًا يشرح كيف يقلل keep-alive وcaching كل كلفة.",
+        "recall": "ماذا يحدث بين كتابة الرابط ووصول أول byte؟ لماذا TLS 1.3 أسرع؟ متى يُعاد استخدام الاتصال؟",
+        "evidence": "تتبع زمني لطلب حقيقي (DNS/TCP/TLS/TTFB) وجدول يشرح تأثير keep-alive وcache-control.",
+        "resources": [
+          {
+            "title": "How DNS works (illustrated)",
+            "url": "https://howdns.works/",
+            "why": "شرح مصوّر لتسلسل الاستعلامات من resolver إلى authoritative.",
+            "minutes": 20,
+            "kind": "link"
+          },
+          {
+            "title": "MDN: HTTP overview",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+            "why": "مرجع HTTP: methods، headers، caching، connection management.",
+            "minutes": 60,
+            "kind": "link"
+          },
+          {
+            "title": "The Illustrated TLS 1.3 Connection",
+            "url": "https://tls13.xargs.org/",
+            "why": "تفكيك byte-by-byte لـ TLS handshake.",
+            "minutes": 45,
+            "kind": "link"
+          },
+          {
+            "title": "RFC 9112: HTTP/1.1",
+            "url": "https://www.rfc-editor.org/rfc/rfc9112",
+            "why": "المواصفة الرسمية؛ ستحتاجها لمشروع HTTP server.",
+            "minutes": 30,
+            "kind": "link"
+          }
+        ],
+        "problems": [],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [],
+      "extra": "تتبع طلب حقيقي بـ dig وcurl -v وopenssl s_client وسجل زمن كل مرحلة (DNS، TCP، TLS، TTFB)؛ ثم اكتب جدولًا يشرح كيف يقلل keep-alive وcaching كل كلفة.",
+      "recall": [
+        "ماذا يحدث بين كتابة الرابط ووصول أول byte؟ لماذا TLS 1.3 أسرع؟ متى يُعاد استخدام الاتصال؟"
+      ],
+      "sequence": 227,
+      "week": 46
+    },
+    {
+      "day": 2387931072,
+      "id": "sys.net.scale",
+      "stageId": "systems",
+      "sourceVersion": 2,
+      "title": "الشبكات 3: أرقام الكمون وload balancers وCDN",
+      "kind": "lesson",
+      "lesson": {
+        "id": "sys.net.scale",
+        "title": "الشبكات 3: أرقام الكمون وload balancers وCDN",
+        "goal": "استخدام أرقام الكمون في التقدير وفهم موازنة الحمل وCDN كأدوات للتحجيم.",
+        "prerequisites": [
+          "sys.net.web"
+        ],
+        "learn": "Latency numbers every programmer should know (ذاكرة، SSD، شبكة داخل مركز البيانات وبين القارات)، موازنة L4 مقابل L7، خوارزميات round robin وleast connections وconsistent hashing، health checks، وCDN وcache hierarchy وinvalidation.",
+        "apply": "احسب زمن طلب يمر بـ CDN ثم LB ثم تطبيق ثم DB بأرقام الكمون، وقارن حالة cache hit وmiss؛ ثم صمم LB بسيطًا (reverse proxy) أو اضبط nginx بخادمين وأسقط أحدهما وراقب health check.",
+        "recall": "ما الفرق بين L4 وL7 load balancing؟ متى يضر cache invalidation؟ كم يستغرق round trip عبر قارتين؟",
+        "evidence": "جدول زمن طلب بأرقام الكمون لحالتي hit/miss، وتجربة nginx موثقة مع سقوط خادم وتعافيه.",
+        "resources": [
+          {
+            "title": "Latency numbers every programmer should know",
+            "url": "https://gist.github.com/jboner/2841832",
+            "why": "جدول مرجعي للتقدير السريع في التصميم.",
+            "minutes": 20,
+            "kind": "link"
+          },
+          {
+            "title": "Cloudflare Learning: What is load balancing?",
+            "url": "https://www.cloudflare.com/learning/performance/what-is-load-balancing/",
+            "why": "شرح مبسط لخوارزميات وأنواع الموازنة.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "Cloudflare Learning: What is a CDN?",
+            "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/",
+            "why": "كيف يخفض CDN الكمون ويخفف الحمل عن الأصل.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "Alex Xu, System Design Interview Chapter 1: Scale from zero to millions of users",
+            "url": "https://bytebytego.com/courses/system-design-interview",
+            "why": "تطبيق الأدوات على مسار تحجيم تدريجي.",
+            "minutes": 45,
+            "kind": "link"
+          }
+        ],
+        "problems": [],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [],
+      "extra": "احسب زمن طلب يمر بـ CDN ثم LB ثم تطبيق ثم DB بأرقام الكمون، وقارن حالة cache hit وmiss؛ ثم صمم LB بسيطًا (reverse proxy) أو اضبط nginx بخادمين وأسقط أحدهما وراقب health check.",
+      "recall": [
+        "ما الفرق بين L4 وL7 load balancing؟ متى يضر cache invalidation؟ كم يستغرق round trip عبر قارتين؟"
+      ],
+      "sequence": 228,
+      "week": 46
+    },
+    {
+      "day": 1236492721,
+      "id": "sys.build.http",
+      "stageId": "systems",
+      "sourceVersion": 2,
+      "title": "مشروع: HTTP/1.1 server من الـ sockets",
+      "kind": "lesson",
+      "lesson": {
+        "id": "sys.build.http",
+        "title": "مشروع: HTTP/1.1 server من الـ sockets",
+        "goal": "بناء خادم HTTP/1.1 من sockets بدون مكتبات جاهزة يدعم keep-alive وملفات ثابتة وتزامنًا.",
+        "prerequisites": [
+          "sys.net.scale"
+        ],
+        "learn": "RFC 9112: صيغة request line وheaders وcontent-length وchunked، persistent connections، status codes؛ نماذج التزامن: thread-per-connection، thread pool، أو epoll/kqueue event loop، ومخاطر path traversal.",
+        "apply": "milestones: (1) استقبال GET وإرجاع 200 ثابتًا، (2) تحليل request line وheaders بدقة مع 400 للمشوّه، (3) خدمة ملفات ثابتة مع content-type وETag و404، (4) keep-alive مع timeout، (5) concurrency بـ thread pool أو event loop، (6) حماية من ../ وحدود حجم الـ headers. Tests: curl وab/wrk على 100 اتصال متزامن بلا أخطاء، اختبار pipelined requests، اختبار path traversal يعيد 403 أو 404، اختبار request مجزأ على عدة packets. Stretch: دعم POST مع body، أو chunked responses، أو TLS عبر OpenSSL، أو HTTP/2 مبسط.",
+        "recall": "كيف تعرف نهاية الـ request؟ متى تغلق الاتصال؟ كيف تمنع قراءة ملفات خارج الجذر؟",
+        "evidence": "مستودع يبني ويمرر اختبارات curl/wrk الموثقة، مع قياس طلبات/ثانية قبل وبعد التزامن وREADME بالمفاضلات.",
+        "resources": [
+          {
+            "title": "RFC 9112: HTTP/1.1",
+            "url": "https://www.rfc-editor.org/rfc/rfc9112",
+            "why": "المواصفة الرسمية لصيغة الرسائل والاتصالات المستمرة.",
+            "minutes": 60,
+            "kind": "link"
+          },
+          {
+            "title": "Beej Guide to Network Programming",
+            "url": "https://beej.us/guide/bgnet/",
+            "why": "مرجع sockets أثناء البناء.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "CodeCrafters: Build your own HTTP server (اختياري)",
+            "url": "https://codecrafters.io/challenges/http-server",
+            "why": "تحدي بمراحل واختبارات؛ بعض المحتوى مدفوع.",
+            "minutes": 90,
+            "kind": "link"
+          },
+          {
+            "title": "roadmap.sh: Backend projects (اختياري)",
+            "url": "https://roadmap.sh/backend/projects",
+            "why": "أفكار مشاريع backend للتوسع.",
+            "minutes": 15,
+            "kind": "link"
+          }
+        ],
+        "problems": [],
+        "minutes": 180,
+        "sessionScope": "تقدير محتوى الجلسة: 180 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [],
+      "extra": "milestones: (1) استقبال GET وإرجاع 200 ثابتًا، (2) تحليل request line وheaders بدقة مع 400 للمشوّه، (3) خدمة ملفات ثابتة مع content-type وETag و404، (4) keep-alive مع timeout، (5) concurrency بـ thread pool أو event loop، (6) حماية من ../ وحدود حجم الـ headers. Tests: curl وab/wrk على 100 اتصال متزامن بلا أخطاء، اختبار pipelined requests، اختبار path traversal يعيد 403 أو 404، اختبار request مجزأ على عدة packets. Stretch: دعم POST مع body، أو chunked responses، أو TLS عبر OpenSSL، أو HTTP/2 مبسط.",
+      "recall": [
+        "كيف تعرف نهاية الـ request؟ متى تغلق الاتصال؟ كيف تمنع قراءة ملفات خارج الجذر؟"
+      ],
+      "sequence": 229,
+      "week": 46
     },
     {
       "day": 4063959195,
@@ -14760,7 +15326,7 @@
         "title": "DDIA 1: Trade-offs في معمارية البيانات",
         "goal": "التفريق بين OLTP وOLAP وبين single-node وdistributed قبل اختيار أداة.",
         "prerequisites": [
-          "sys.review.os"
+          "sys.build.http"
         ],
         "learn": "DDIA 2e الفصل 1: Analytical vs Operational Systems، Cloud vs Self-Hosting، Distributed vs Single-Node Systems، Data Systems, Law, and Society (قراءة سريعة).",
         "apply": "صنّف مكونات مشروع الحجز (Laravel/MySQL/Redis/queue) إلى operational/analytical، واكتب سطرين يبرران بقاء النظام على node واحدة الآن.",
@@ -14805,8 +15371,8 @@
       "recall": [
         "متى يبرر distributed system تعقيده؟ ما الفرق بين OLTP وOLAP؟"
       ],
-      "sequence": 222,
-      "week": 45
+      "sequence": 230,
+      "week": 46
     },
     {
       "day": 1682989101,
@@ -14865,8 +15431,8 @@
       "recall": [
         "لماذا percentiles أفضل من المتوسط؟ ما tail latency amplification؟"
       ],
-      "sequence": 223,
-      "week": 45
+      "sequence": 231,
+      "week": 47
     },
     {
       "day": 2856339911,
@@ -14925,8 +15491,8 @@
       "recall": [
         "متى يكون document model أنسب؟ ما كلفة denormalization عند التحديث؟"
       ],
-      "sequence": 224,
-      "week": 45
+      "sequence": 232,
+      "week": 47
     },
     {
       "day": 3830897038,
@@ -14985,8 +15551,8 @@
       "recall": [
         "ما write amplification؟ لماذا يعيد compaction كتابة البيانات؟"
       ],
-      "sequence": 225,
-      "week": 45
+      "sequence": 233,
+      "week": 47
     },
     {
       "day": 2787836784,
@@ -15045,8 +15611,8 @@
       "recall": [
         "ما الفرق بين backward وforward compatibility؟ لماذا field tags في Protobuf؟"
       ],
-      "sequence": 226,
-      "week": 46
+      "sequence": 234,
+      "week": 47
     },
     {
       "day": 3571390414,
@@ -15105,8 +15671,8 @@
       "recall": [
         "لماذا لا تُعاد تسمية عمود في خطوة واحدة؟ كيف تتعايش رسائل بإصدارين؟"
       ],
-      "sequence": 227,
-      "week": 46
+      "sequence": 235,
+      "week": 47
     },
     {
       "day": 1725478419,
@@ -15165,8 +15731,8 @@
       "recall": [
         "ما الفرق بين availability وfreshness في هذا المسار؟ ما ضمان read-your-writes؟"
       ],
-      "sequence": 228,
-      "week": 46
+      "sequence": 236,
+      "week": 48
     },
     {
       "day": 3318846741,
@@ -15225,8 +15791,8 @@
       "recall": [
         "متى يبرر multi-leader تعقيد حل التعارض؟ ما معنى w + r > n؟"
       ],
-      "sequence": 229,
-      "week": 46
+      "sequence": 237,
+      "week": 48
     },
     {
       "day": 4102562444,
@@ -15290,8 +15856,8 @@
       "recall": [
         "اشرح بدون ملاحظات: LSM vs B-tree، schema compatibility، replication lag."
       ],
-      "sequence": 230,
-      "week": 46
+      "sequence": 238,
+      "week": 48
     },
     {
       "day": 332835169,
@@ -15350,8 +15916,8 @@
       "recall": [
         "ما الفرق بين key-range وhash sharding؟ لماذا hot key خطر حتى مع hash؟"
       ],
-      "sequence": 231,
-      "week": 47
+      "sequence": 239,
+      "week": 48
     },
     {
       "day": 2805856217,
@@ -15410,8 +15976,8 @@
       "recall": [
         "لماذا لا يصلح hash mod N للـ rebalancing؟ ما كلفة global secondary index؟"
       ],
-      "sequence": 232,
-      "week": 47
+      "sequence": 240,
+      "week": 48
     },
     {
       "day": 4180602977,
@@ -15470,8 +16036,8 @@
       "recall": [
         "ما حدود 2PC؟ لماذا يتعطل المشاركون عند فشل المنسق؟"
       ],
-      "sequence": 233,
-      "week": 47
+      "sequence": 241,
+      "week": 49
     },
     {
       "day": 3019300177,
@@ -15530,8 +16096,8 @@
       "recall": [
         "لماذا SSI optimistic؟ ما كلفة 2PL على التزامن؟"
       ],
-      "sequence": 234,
-      "week": 47
+      "sequence": 242,
+      "week": 49
     },
     {
       "day": 2643519982,
@@ -15590,8 +16156,8 @@
       "recall": [
         "لماذا timeout لا يعني فشل العملية؟ لماذا لا تقارن ساعات عقدتين؟"
       ],
-      "sequence": 235,
-      "week": 47
+      "sequence": 243,
+      "week": 49
     },
     {
       "day": 1764068202,
@@ -15650,8 +16216,8 @@
       "recall": [
         "ما مشكلة lock بلا fencing بعد GC pause؟ ما الفرق بين safety وliveness؟"
       ],
-      "sequence": 236,
-      "week": 48
+      "sequence": 244,
+      "week": 49
     },
     {
       "day": 2904825569,
@@ -15703,8 +16269,8 @@
       "recall": [
         "اشرح بدون ملاحظات: hot spot، 2PC، fencing token، write skew."
       ],
-      "sequence": 237,
-      "week": 48
+      "sequence": 245,
+      "week": 49
     },
     {
       "day": 2822467202,
@@ -15756,8 +16322,8 @@
       "recall": [
         "لماذا uniqueness constraint يحتاج linearizability؟ ما كلفة linearizability؟"
       ],
-      "sequence": 238,
-      "week": 48
+      "sequence": 246,
+      "week": 50
     },
     {
       "day": 2874516682,
@@ -15816,8 +16382,8 @@
       "recall": [
         "ما الذي يضمنه consensus؟ لماذا يحتاج الأغلبية (2f+1)؟"
       ],
-      "sequence": 239,
-      "week": 48
+      "sequence": 247,
+      "week": 50
     },
     {
       "day": 3129621773,
@@ -15876,8 +16442,8 @@
       "recall": [
         "لماذا مخرجات الـ batch immutable؟ كيف تعيد تشغيل job بلا تكرار أثر؟"
       ],
-      "sequence": 240,
-      "week": 48
+      "sequence": 248,
+      "week": 50
     },
     {
       "day": 3033149149,
@@ -15936,8 +16502,8 @@
       "recall": [
         "لماذا outbox أفضل من dual write؟ ما الفرق بين at-least-once وexactly-once؟"
       ],
-      "sequence": 241,
-      "week": 49
+      "sequence": 249,
+      "week": 50
     },
     {
       "day": 4102144181,
@@ -16001,8 +16567,8 @@
       "recall": [
         "اشرح بدون ملاحظات: linearizability، consensus، outbox، batch idempotency."
       ],
-      "sequence": 242,
-      "week": 49
+      "sequence": 250,
+      "week": 50
     },
     {
       "day": 1798233208,
@@ -16061,8 +16627,8 @@
       "recall": [
         "ماذا يحدث إن نجح العمل وفشل ACK؟ متى cache قديم خطر؟"
       ],
-      "sequence": 243,
-      "week": 49
+      "sequence": 251,
+      "week": 51
     },
     {
       "day": 1612376611,
@@ -16121,8 +16687,8 @@
       "recall": [
         "ما أرقام latency التي يجب حفظها؟ ما خطوات الإطار وما الذي تسأله في الأولى؟"
       ],
-      "sequence": 244,
-      "week": 49
+      "sequence": 252,
+      "week": 51
     },
     {
       "day": 3120642707,
@@ -16181,8 +16747,8 @@
       "recall": [
         "ما الفرق بين token bucket وsliding window؟ أين يحدث race؟"
       ],
-      "sequence": 245,
-      "week": 49
+      "sequence": 253,
+      "week": 51
     },
     {
       "day": 2184345548,
@@ -16241,8 +16807,8 @@
       "recall": [
         "لماذا hash mod N سيء؟ كيف تحل virtual nodes عدم التوازن؟"
       ],
-      "sequence": 246,
-      "week": 50
+      "sequence": 254,
+      "week": 51
     },
     {
       "day": 3437793155,
@@ -16301,8 +16867,75 @@
       "recall": [
         "ما معنى sloppy quorum؟ كيف يكتشف vector clock التعارض؟"
       ],
-      "sequence": 247,
-      "week": 50
+      "sequence": 255,
+      "week": 51
+    },
+    {
+      "day": 3773350612,
+      "id": "sys.build.kv",
+      "stageId": "systems",
+      "sourceVersion": 2,
+      "title": "مشروع: خادم KV شبيه Redis بـ C++",
+      "kind": "lesson",
+      "lesson": {
+        "id": "sys.build.kv",
+        "title": "مشروع: خادم KV شبيه Redis بـ C++",
+        "goal": "بناء خادم key-value بـ C++ يتحدث RESP ويدعم GET/SET/DEL/EXPIRE مع append-only persistence.",
+        "prerequisites": [
+          "sys.xu.kv"
+        ],
+        "learn": "RESP: أنواع Simple Strings وErrors وIntegers وBulk Strings وArrays؛ أمر SET/GET/DEL/EXPIRE/TTL؛ انقضاء الصلاحية (lazy مقابل active)؛ AOF: كتابة كل أمر مغيّر وfsync policy وإعادة التشغيل بإعادة تنفيذ السجل وrewrite؛ استخدم ما تعلمته من Alex Xu عن KV وDDIA عن storage.",
+        "apply": "milestones: (1) TCP server يرد PONG لـ PING، (2) parser لـ RESP arrays/bulk strings مع حدود الرسائل، (3) GET/SET/DEL في hash map، (4) EXPIRE/TTL بانقضاء lazy ثم مؤقّت active، (5) AOF يسجّل الأوامر المغيّرة ويعيد تحميلها عند التشغيل، (6) عدة عملاء بـ epoll/kqueue أو threads. Tests: اتصال redis-cli وتنفيذ 20 أمرًا، اختبار إعادة تشغيل يستعيد البيانات، اختبار انقضاء الصلاحية، اختبار رسائل مجزأة، وقياس redis-benchmark مقارنًا بـ Redis الحقيقي. Stretch: AOF rewrite/compaction، أو RDB snapshot، أو أمر SCAN، أو LRU eviction.",
+        "recall": "لماذا Bulk String بطول مسبق؟ ما فرق lazy وactive expiry؟ ما كلفة fsync لكل أمر؟",
+        "evidence": "مستودع C++ بـ CMake وCTest يمرر اختبارات RESP وTTL وإعادة التشغيل، مع نتيجة redis-benchmark وREADME بالمفاضلات.",
+        "resources": [
+          {
+            "title": "Redis protocol specification (RESP)",
+            "url": "https://redis.io/docs/latest/develop/reference/protocol-spec/",
+            "why": "المواصفة الرسمية للصيغة التي ستحللها.",
+            "minutes": 45,
+            "kind": "link"
+          },
+          {
+            "title": "Redis persistence (AOF/RDB)",
+            "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
+            "why": "كيف يوازن Redis بين AOF وRDB وfsync policy.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "Alex Xu, System Design Interview Chapter 6: Design a key-value store",
+            "url": "https://bytebytego.com/courses/system-design-interview",
+            "why": "تذكير بمفاضلات التخزين قبل بناء النسخة المحلية.",
+            "minutes": 45,
+            "kind": "link"
+          },
+          {
+            "title": "CodeCrafters: Build your own Redis (اختياري)",
+            "url": "https://codecrafters.io/challenges/redis",
+            "why": "تحدي بمراحل واختبارات؛ بعض المحتوى مدفوع.",
+            "minutes": 120,
+            "kind": "link"
+          },
+          {
+            "title": "roadmap.sh: Backend projects (اختياري)",
+            "url": "https://roadmap.sh/backend/projects",
+            "why": "أفكار مشاريع backend للتوسع.",
+            "minutes": 15,
+            "kind": "link"
+          }
+        ],
+        "problems": [],
+        "minutes": 180,
+        "sessionScope": "تقدير محتوى الجلسة: 180 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [],
+      "extra": "milestones: (1) TCP server يرد PONG لـ PING، (2) parser لـ RESP arrays/bulk strings مع حدود الرسائل، (3) GET/SET/DEL في hash map، (4) EXPIRE/TTL بانقضاء lazy ثم مؤقّت active، (5) AOF يسجّل الأوامر المغيّرة ويعيد تحميلها عند التشغيل، (6) عدة عملاء بـ epoll/kqueue أو threads. Tests: اتصال redis-cli وتنفيذ 20 أمرًا، اختبار إعادة تشغيل يستعيد البيانات، اختبار انقضاء الصلاحية، اختبار رسائل مجزأة، وقياس redis-benchmark مقارنًا بـ Redis الحقيقي. Stretch: AOF rewrite/compaction، أو RDB snapshot، أو أمر SCAN، أو LRU eviction.",
+      "recall": [
+        "لماذا Bulk String بطول مسبق؟ ما فرق lazy وactive expiry؟ ما كلفة fsync لكل أمر؟"
+      ],
+      "sequence": 256,
+      "week": 52
     },
     {
       "day": 1768650284,
@@ -16316,7 +16949,7 @@
         "title": "Alex Xu 7–8: Unique ID وURL shortener",
         "goal": "تصميم مولد معرفات موزع ومختصر روابط.",
         "prerequisites": [
-          "sys.xu.kv"
+          "sys.build.kv"
         ],
         "learn": "Alex Xu الفصل 7 (Design A Unique ID Generator In Distributed Systems: multi-master، UUID، ticket server، Snowflake) والفصل 8 (Design A URL Shortener: hash+collision، base62، 301 vs 302).",
         "apply": "نفذ مولد Snowflake مبسط واختبر تفرد IDs تحت 4 خيوط؛ وصمم جدول short links مع unique constraint.",
@@ -16354,8 +16987,8 @@
       "recall": [
         "لماذا Snowflake مرتب زمنيًا؟ ماذا يحدث مع clock skew؟"
       ],
-      "sequence": 248,
-      "week": 50
+      "sequence": 257,
+      "week": 52
     },
     {
       "day": 2904825690,
@@ -16419,8 +17052,8 @@
       "recall": [
         "اشرح بدون ملاحظات: كل مكون ولماذا اخترته."
       ],
-      "sequence": 249,
-      "week": 50
+      "sequence": 258,
+      "week": 52
     },
     {
       "day": 2512316108,
@@ -16472,8 +17105,8 @@
       "recall": [
         "كيف يمنع الـ frontier overload لموقع واحد؟"
       ],
-      "sequence": 250,
-      "week": 50
+      "sequence": 259,
+      "week": 52
     },
     {
       "day": 3441787233,
@@ -16532,8 +17165,8 @@
       "recall": [
         "أين يحدث الإرسال المزدوج؟ كيف تمنعه؟"
       ],
-      "sequence": 251,
-      "week": 51
+      "sequence": 260,
+      "week": 52
     },
     {
       "day": 888249270,
@@ -16585,8 +17218,8 @@
       "recall": [
         "متى يفشل fanout-on-write؟ ما الحل الهجين؟"
       ],
-      "sequence": 252,
-      "week": 51
+      "sequence": 261,
+      "week": 53
     },
     {
       "day": 888162672,
@@ -16645,8 +17278,8 @@
       "recall": [
         "لماذا WebSocket لا polling؟ كيف تضمن الترتيب؟"
       ],
-      "sequence": 253,
-      "week": 51
+      "sequence": 262,
+      "week": 53
     },
     {
       "day": 332559872,
@@ -16698,8 +17331,8 @@
       "recall": [
         "كيف تحدث الـ trie دون توقف؟ ماذا تخزن في كل عقدة؟"
       ],
-      "sequence": 254,
-      "week": 51
+      "sequence": 263,
+      "week": 53
     },
     {
       "day": 1772357532,
@@ -16751,8 +17384,8 @@
       "recall": [
         "لماذا chunking؟ كيف يحل delta sync مشكلة الرفع المتكرر؟"
       ],
-      "sequence": 255,
-      "week": 51
+      "sequence": 264,
+      "week": 53
     },
     {
       "day": 1911489332,
@@ -16811,8 +17444,8 @@
       "recall": [
         "اشرح بدون ملاحظات: ما الذي ينكسر لو أُزيل كل عنصر؟"
       ],
-      "sequence": 256,
-      "week": 52
+      "sequence": 265,
+      "week": 53
     },
     {
       "day": 4252832835,
@@ -16864,8 +17497,8 @@
       "recall": [
         "ما تعريف الفترة المتاحة؟ ماذا يعني الإلغاء؟ من يملك كل إجراء؟"
       ],
-      "sequence": 257,
-      "week": 52
+      "sequence": 266,
+      "week": 54
     },
     {
       "day": 2986019774,
@@ -16917,8 +17550,8 @@
       "recall": [
         "أي انتقال حالة ممنوع؟ ما الذي يخزنه الجدول وما الذي يُشتق؟"
       ],
-      "sequence": 258,
-      "week": 52
+      "sequence": 267,
+      "week": 54
     },
     {
       "day": 4161517818,
@@ -16977,8 +17610,8 @@
       "recall": [
         "لماذا لا يُرفع .env؟ ماذا يفعل config:cache مع env()؟"
       ],
-      "sequence": 259,
-      "week": 52
+      "sequence": 268,
+      "week": 54
     },
     {
       "day": 2622415654,
@@ -17037,8 +17670,8 @@
       "recall": [
         "كيف يختلف token عن session cookie؟ أين يُخزن hash كلمة المرور؟"
       ],
-      "sequence": 260,
-      "week": 52
+      "sequence": 269,
+      "week": 54
     },
     {
       "day": 1546090485,
@@ -17097,8 +17730,8 @@
       "recall": [
         "لماذا لا تضع role في fillable؟ أين يُنشأ أول admin؟"
       ],
-      "sequence": 261,
-      "week": 53
+      "sequence": 270,
+      "week": 54
     },
     {
       "day": 1135234536,
@@ -17150,8 +17783,8 @@
       "recall": [
         "متى 403 ومتى 404 لإخفاء الوجود؟ أين تضع منطق الملكية؟"
       ],
-      "sequence": 262,
-      "week": 53
+      "sequence": 271,
+      "week": 55
     },
     {
       "day": 4012056854,
@@ -17203,8 +17836,8 @@
       "recall": [
         "ما أضعف جزء في الهوية؟ كيف تثبت عدم تسريب route بلا حماية؟"
       ],
-      "sequence": 263,
-      "week": 53
+      "sequence": 272,
+      "week": 55
     },
     {
       "day": 523954722,
@@ -17256,8 +17889,8 @@
       "recall": [
         "ما القيد الذي يجب أن تضمنه قاعدة البيانات لا التطبيق؟ لماذا UTC؟"
       ],
-      "sequence": 264,
-      "week": 53
+      "sequence": 273,
+      "week": 55
     },
     {
       "day": 4158751531,
@@ -17316,8 +17949,8 @@
       "recall": [
         "متى scope ومتى method عادية؟ ماذا يعني $guarded فارغًا؟"
       ],
-      "sequence": 265,
-      "week": 53
+      "sequence": 274,
+      "week": 55
     },
     {
       "day": 1968943212,
@@ -17369,8 +18002,8 @@
       "recall": [
         "كيف تتعرف على N+1؟ متى with أسوأ من lazy؟"
       ],
-      "sequence": 266,
-      "week": 54
+      "sequence": 275,
+      "week": 55
     },
     {
       "day": 1126617312,
@@ -17422,8 +18055,8 @@
       "recall": [
         "أين تضع التحقق المعتمد على قاعدة البيانات؟ لماذا validation وحدها لا تمنع السباق؟"
       ],
-      "sequence": 267,
-      "week": 54
+      "sequence": 276,
+      "week": 56
     },
     {
       "day": 1002545956,
@@ -17475,8 +18108,8 @@
       "recall": [
         "لماذا لا تُرجع Model مباشرة؟ كيف يتغير الشكل دون كسر الواجهة؟"
       ],
-      "sequence": 268,
-      "week": 54
+      "sequence": 277,
+      "week": 56
     },
     {
       "day": 4012056855,
@@ -17528,8 +18161,8 @@
       "recall": [
         "ما الذي ينقص المخطط من قيود؟ ما أخطر مصدر N+1 هنا؟"
       ],
-      "sequence": 269,
-      "week": 54
+      "sequence": 278,
+      "week": 56
     },
     {
       "day": 2900400599,
@@ -17588,8 +18221,8 @@
       "recall": [
         "لماذا offset بطيء في الصفحات العميقة؟ كيف تمنع sort بحقل غير مفهرس؟"
       ],
-      "sequence": 270,
-      "week": 54
+      "sequence": 279,
+      "week": 56
     },
     {
       "day": 1437255730,
@@ -17648,8 +18281,8 @@
       "recall": [
         "لماذا 409 لا 422 عند حجز مأخوذ؟ ماذا يجب ألا يظهر في رسالة الخطأ؟"
       ],
-      "sequence": 271,
-      "week": 55
+      "sequence": 280,
+      "week": 56
     },
     {
       "day": 2976789910,
@@ -17702,8 +18335,8 @@
       "recall": [
         "ما نقطة السباق بين الفحص والكتابة؟ لماذا القيد وحده لا يكفي رسالة؟"
       ],
-      "sequence": 272,
-      "week": 55
+      "sequence": 281,
+      "week": 57
     },
     {
       "day": 3244722256,
@@ -17762,8 +18395,8 @@
       "recall": [
         "متى يُفضل optimistic locking؟ كيف يحدث deadlock وكيف تتجنبه؟"
       ],
-      "sequence": 273,
-      "week": 55
+      "sequence": 282,
+      "week": 57
     },
     {
       "day": 3886262075,
@@ -17822,8 +18455,8 @@
       "recall": [
         "لماذا لا يكشف اختبار تسلسلي السباق؟ كيف تضمن عدم تقطع الاختبار؟"
       ],
-      "sequence": 274,
-      "week": 55
+      "sequence": 283,
+      "week": 57
     },
     {
       "day": 1531840162,
@@ -17875,8 +18508,8 @@
       "recall": [
         "ما الانتقالات المسموحة؟ ماذا يحدث لإلغاء متزامن مع تأكيد؟"
       ],
-      "sequence": 275,
-      "week": 55
+      "sequence": 284,
+      "week": 57
     },
     {
       "day": 4012056856,
@@ -17928,8 +18561,8 @@
       "recall": [
         "ما الطبقات الثلاث التي تحمي من double booking؟ أيها يحمي من الإلغاء المتزامن؟"
       ],
-      "sequence": 276,
-      "week": 56
+      "sequence": 285,
+      "week": 57
     },
     {
       "day": 328725774,
@@ -17988,8 +18621,8 @@
       "recall": [
         "ما الرد لطلب مكرر أثناء المعالجة؟ لماذا تخزن hash الجسم؟"
       ],
-      "sequence": 277,
-      "week": 56
+      "sequence": 286,
+      "week": 58
     },
     {
       "day": 3020311346,
@@ -18048,8 +18681,8 @@
       "recall": [
         "لماذا afterCommit؟ ماذا يحدث لو مات worker أثناء job؟"
       ],
-      "sequence": 278,
-      "week": 56
+      "sequence": 287,
+      "week": 58
     },
     {
       "day": 3878512742,
@@ -18101,8 +18734,8 @@
       "recall": [
         "متى يجب ألا تعاد المحاولة؟ كيف تضمن idempotency داخل job؟"
       ],
-      "sequence": 279,
-      "week": 56
+      "sequence": 288,
+      "week": 58
     },
     {
       "day": 4067409164,
@@ -18154,8 +18787,8 @@
       "recall": [
         "ما الفرق بين event وjob مباشر؟ ما خطر الأحداث المخفية؟"
       ],
-      "sequence": 280,
-      "week": 56
+      "sequence": 289,
+      "week": 58
     },
     {
       "day": 3677919178,
@@ -18214,8 +18847,8 @@
       "recall": [
         "ماذا لو عملت مهمة مرتين؟ لماذا تكون المهمة idempotent؟"
       ],
-      "sequence": 281,
-      "week": 57
+      "sequence": 290,
+      "week": 58
     },
     {
       "day": 4146605567,
@@ -18267,8 +18900,8 @@
       "recall": [
         "ما أصعب جزء في cache؟ متى لا تستخدمه؟"
       ],
-      "sequence": 282,
-      "week": 57
+      "sequence": 291,
+      "week": 59
     },
     {
       "day": 2735290072,
@@ -18320,8 +18953,8 @@
       "recall": [
         "لماذا لا تعتمد على IP وحده؟ ما رد الواجهة على 429؟"
       ],
-      "sequence": 283,
-      "week": 57
+      "sequence": 292,
+      "week": 59
     },
     {
       "day": 4012056857,
@@ -18373,8 +19006,8 @@
       "recall": [
         "أي أثر جانبي غير idempotent؟ ماذا يحدث عند سقوط Redis؟"
       ],
-      "sequence": 284,
-      "week": 57
+      "sequence": 293,
+      "week": 59
     },
     {
       "day": 2759784990,
@@ -18426,8 +19059,8 @@
       "recall": [
         "ما الذي يجب ألا يُسجل؟ كيف تربط خطأ المستخدم بسطر log؟"
       ],
-      "sequence": 285,
-      "week": 57
+      "sequence": 294,
+      "week": 59
     },
     {
       "day": 1489657677,
@@ -18486,8 +19119,8 @@
       "recall": [
         "ما الذي يستحق unit test؟ لماذا تتجنب اختبار التنفيذ الداخلي؟"
       ],
-      "sequence": 286,
-      "week": 58
+      "sequence": 295,
+      "week": 59
     },
     {
       "day": 3769890418,
@@ -18539,8 +19172,8 @@
       "recall": [
         "ما مصادر عدم الثبات؟ متى تستعمل fake ومتى سلوكًا حقيقيًا؟"
       ],
-      "sequence": 287,
-      "week": 58
+      "sequence": 296,
+      "week": 60
     },
     {
       "day": 4013479324,
@@ -18599,8 +19232,8 @@
       "recall": [
         "لماذا يهم ترتيب الأعمدة في الفهرس المركب؟ متى يضر الفهرس؟"
       ],
-      "sequence": 288,
-      "week": 58
+      "sequence": 297,
+      "week": 60
     },
     {
       "day": 4013130990,
@@ -18659,8 +19292,8 @@
       "recall": [
         "ما الفرق بين الوثيقة والعقد المفروض؟ كيف تكتشف انحرافهما؟"
       ],
-      "sequence": 289,
-      "week": 58
+      "sequence": 298,
+      "week": 60
     },
     {
       "day": 1029995635,
@@ -18726,8 +19359,8 @@
       "recall": [
         "ما IDOR؟ أين قد يتسرب حقل داخلي في الـ JSON؟"
       ],
-      "sequence": 290,
-      "week": 58
+      "sequence": 299,
+      "week": 60
     },
     {
       "day": 4023405786,
@@ -18779,8 +19412,8 @@
       "recall": [
         "ما الذي يفشل عند APP_DEBUG=true في الإنتاج؟ كيف تتراجع عن migration؟"
       ],
-      "sequence": 291,
-      "week": 59
+      "sequence": 300,
+      "week": 60
     },
     {
       "day": 30183686,
@@ -18832,8 +19465,8 @@
       "recall": [
         "هل يستطيع مراجع تشغيله وفهم tradeoffs دون شرح شفهي؟"
       ],
-      "sequence": 292,
-      "week": 59
+      "sequence": 301,
+      "week": 61
     },
     {
       "day": 3718697444,
@@ -18892,8 +19525,8 @@
       "recall": [
         "ما closure ولماذا تحتفظ بالقيمة؟ كيف تحدّث عنصرًا داخل مصفوفة بلا mutation؟"
       ],
-      "sequence": 293,
-      "week": 59
+      "sequence": 302,
+      "week": 61
     },
     {
       "day": 1296520178,
@@ -18959,8 +19592,8 @@
       "recall": [
         "لماذا لا يرفض fetch عند 404؟ كيف تمر الأخطاء عبر async/await؟"
       ],
-      "sequence": 294,
-      "week": 59
+      "sequence": 303,
+      "week": 61
     },
     {
       "day": 2340834685,
@@ -19019,8 +19652,8 @@
       "recall": [
         "ما الفرق بين named وdefault export؟ لماذا لا تضع سرًا في VITE_؟"
       ],
-      "sequence": 295,
-      "week": 59
+      "sequence": 304,
+      "week": 61
     },
     {
       "day": 2541882232,
@@ -19086,8 +19719,8 @@
       "recall": [
         "لماذا تُمرر props لأسفل؟ ما علامة أن المكون يفعل أكثر من اللازم؟"
       ],
-      "sequence": 296,
-      "week": 60
+      "sequence": 305,
+      "week": 61
     },
     {
       "day": 3492532379,
@@ -19146,8 +19779,8 @@
       "recall": [
         "ما الذي يُعاد عند setState؟ متى تكون الحالة مشتقة؟"
       ],
-      "sequence": 297,
-      "week": 60
+      "sequence": 306,
+      "week": 62
     },
     {
       "day": 3485757343,
@@ -19206,8 +19839,8 @@
       "recall": [
         "لماذا key؟ ماذا يحدث لو استخدمت index مع إعادة ترتيب؟"
       ],
-      "sequence": 298,
-      "week": 60
+      "sequence": 307,
+      "week": 62
     },
     {
       "day": 3480393785,
@@ -19266,8 +19899,8 @@
       "recall": [
         "ما الفرق بين controlled وuncontrolled؟ أين يجب أن يكون التحقق الحقيقي؟"
       ],
-      "sequence": 299,
-      "week": 60
+      "sequence": 308,
+      "week": 62
     },
     {
       "day": 3226002834,
@@ -19319,8 +19952,8 @@
       "recall": [
         "ما أكثر مفهوم تعثرت فيه؟ ما الحالة التي كررتها بلا داع؟"
       ],
-      "sequence": 300,
-      "week": 60
+      "sequence": 309,
+      "week": 62
     },
     {
       "day": 2016412812,
@@ -19379,8 +20012,8 @@
       "recall": [
         "متى لا تحتاج effect؟ لماذا cleanup؟"
       ],
-      "sequence": 301,
-      "week": 61
+      "sequence": 310,
+      "week": 62
     },
     {
       "day": 3482237882,
@@ -19432,8 +20065,8 @@
       "recall": [
         "ما الفرق بين hook ومكون؟ متى لا تستخرج hook؟"
       ],
-      "sequence": 302,
-      "week": 61
+      "sequence": 311,
+      "week": 63
     },
     {
       "day": 506904889,
@@ -19485,8 +20118,8 @@
       "recall": [
         "متى يكون Context مبالغة؟ ماذا يعيد عرض المستهلكين؟"
       ],
-      "sequence": 303,
-      "week": 61
+      "sequence": 312,
+      "week": 63
     },
     {
       "day": 639058774,
@@ -19545,8 +20178,8 @@
       "recall": [
         "لماذا reducer أفضل من عدة useState هنا؟ ما حالة مستحيلة تمنعها؟"
       ],
-      "sequence": 304,
-      "week": 61
+      "sequence": 313,
+      "week": 63
     },
     {
       "day": 3511702143,
@@ -19605,8 +20238,8 @@
       "recall": [
         "ما الذي يستحق أن يكون في URL؟ كيف تعمل الروابط العميقة؟"
       ],
-      "sequence": 305,
-      "week": 61
+      "sequence": 314,
+      "week": 63
     },
     {
       "day": 3268165473,
@@ -19665,8 +20298,8 @@
       "recall": [
         "لماذا تحتاج empty state؟ ما الفرق بين خطأ شبكة وخطأ HTTP؟"
       ],
-      "sequence": 306,
-      "week": 62
+      "sequence": 315,
+      "week": 63
     },
     {
       "day": 3998380663,
@@ -19725,8 +20358,8 @@
       "recall": [
         "كيف يحدث stale response؟ ما الذي يمنحك Query ولا يمنحه fetch؟"
       ],
-      "sequence": 307,
-      "week": 62
+      "sequence": 316,
+      "week": 64
     },
     {
       "day": 3268095327,
@@ -19785,8 +20418,8 @@
       "recall": [
         "لماذا CSRF مع cookies؟ أين تُخزن الجلسة في كل خيار؟"
       ],
-      "sequence": 308,
-      "week": 62
+      "sequence": 317,
+      "week": 64
     },
     {
       "day": 611381933,
@@ -19838,8 +20471,8 @@
       "recall": [
         "لماذا إخفاء الزر لا يحمي؟ ماذا يحدث عند انتهاء الجلسة أثناء نموذج؟"
       ],
-      "sequence": 309,
-      "week": 62
+      "sequence": 318,
+      "week": 64
     },
     {
       "day": 3226002835,
@@ -19891,8 +20524,8 @@
       "recall": [
         "ما أطول مسار لبيانات المستخدم؟ ماذا يكسر عند 401؟"
       ],
-      "sequence": 310,
-      "week": 62
+      "sequence": 319,
+      "week": 64
     },
     {
       "day": 2190735890,
@@ -19944,8 +20577,8 @@
       "recall": [
         "كيف تعرض UTC محليًا؟ ماذا لو تغيرت الإتاحة بعد التحميل؟"
       ],
-      "sequence": 311,
-      "week": 63
+      "sequence": 320,
+      "week": 64
     },
     {
       "day": 949954276,
@@ -19997,8 +20630,8 @@
       "recall": [
         "ماذا تعرض عند 409؟ كيف تمنع نقرتين متتاليتين؟"
       ],
-      "sequence": 312,
-      "week": 63
+      "sequence": 321,
+      "week": 65
     },
     {
       "day": 988853401,
@@ -20050,8 +20683,8 @@
       "recall": [
         "متى يكون التفاؤل خطرًا؟ كيف تتراجع بدقة؟"
       ],
-      "sequence": 313,
-      "week": 63
+      "sequence": 322,
+      "week": 65
     },
     {
       "day": 2777264824,
@@ -20110,8 +20743,8 @@
       "recall": [
         "متى تستخدم aria ومتى يكفي HTML؟ أين يذهب التركيز بعد خطأ؟"
       ],
-      "sequence": 314,
-      "week": 63
+      "sequence": 323,
+      "week": 65
     },
     {
       "day": 1424963450,
@@ -20163,8 +20796,8 @@
       "recall": [
         "ما الفرق بين media وcontainer queries؟ كيف تتحقق من RTL؟"
       ],
-      "sequence": 315,
-      "week": 63
+      "sequence": 324,
+      "week": 65
     },
     {
       "day": 3103926730,
@@ -20223,8 +20856,8 @@
       "recall": [
         "لماذا getByRole؟ متى تحاكي الشبكة؟"
       ],
-      "sequence": 316,
-      "week": 64
+      "sequence": 325,
+      "week": 65
     },
     {
       "day": 1485583714,
@@ -20283,8 +20916,8 @@
       "recall": [
         "لماذا auto-wait يقلل التقطع؟ كيف تعزل بيانات الاختبار؟"
       ],
-      "sequence": 317,
-      "week": 64
+      "sequence": 326,
+      "week": 66
     },
     {
       "day": 566145385,
@@ -20343,8 +20976,8 @@
       "recall": [
         "متى memo يضر؟ ما الذي يقيسه LCP وINP؟"
       ],
-      "sequence": 318,
-      "week": 64
+      "sequence": 327,
+      "week": 66
     },
     {
       "day": 3226002836,
@@ -20396,8 +21029,8 @@
       "recall": [
         "أي جزء من الواجهة أقل اختبارًا؟ ما أكبر خطر UX؟"
       ],
-      "sequence": 319,
-      "week": 64
+      "sequence": 328,
+      "week": 66
     },
     {
       "day": 2530931567,
@@ -20449,8 +21082,8 @@
       "recall": [
         "هل يستطيع مراجع تشغيله وفهم قراراتك دون شرح؟ ما الذي قد ينهار عند تغيير العقد؟"
       ],
-      "sequence": 320,
-      "week": 64
+      "sequence": 329,
+      "week": 66
     },
     {
       "day": 3128120389,
@@ -20493,8 +21126,8 @@
       "recall": [
         "ما المرحلة التي تقيس التواصل أكثر من الكود؟ ما دليلي على كل درجة وليس انطباعي؟"
       ],
-      "sequence": 321,
-      "week": 65
+      "sequence": 330,
+      "week": 66
     },
     {
       "day": 707336753,
@@ -20560,8 +21193,8 @@
       "recall": [
         "هل شرحت brute force والتحسين؟ هل سألت عن قيود المدخل؟"
       ],
-      "sequence": 322,
-      "week": 65
+      "sequence": 331,
+      "week": 67
     },
     {
       "day": 4255194292,
@@ -20620,8 +21253,8 @@
       "recall": [
         "ما الحالات الحدية التي أنسى غالبًا؟ كيف أصف خطأً وجدته دون توتر؟"
       ],
-      "sequence": 323,
-      "week": 65
+      "sequence": 332,
+      "week": 67
     },
     {
       "day": 3644981133,
@@ -20704,8 +21337,8 @@
       "recall": [
         "كيف عرفت النمط؟ ما أول إشارة في نص المسألة؟"
       ],
-      "sequence": 324,
-      "week": 65
+      "sequence": 333,
+      "week": 67
     },
     {
       "day": 1659136178,
@@ -20776,8 +21409,8 @@
       "recall": [
         "متى أحتاج parent pointers؟ ما حالة الشجرة الفارغة؟"
       ],
-      "sequence": 325,
-      "week": 65
+      "sequence": 334,
+      "week": 67
     },
     {
       "day": 3816263480,
@@ -20860,8 +21493,8 @@
       "recall": [
         "ما العقدة وما الحافة؟ لماذا BFS وليس DFS؟"
       ],
-      "sequence": 326,
-      "week": 66
+      "sequence": 335,
+      "week": 67
     },
     {
       "day": 1156587615,
@@ -20944,8 +21577,8 @@
       "recall": [
         "ما معنى dp[i] بالضبط؟ ما الحالة الأساسية؟"
       ],
-      "sequence": 327,
-      "week": 66
+      "sequence": 336,
+      "week": 68
     },
     {
       "day": 1652421656,
@@ -21040,8 +21673,8 @@
       "recall": [
         "ما العمليات المطلوبة وكلفة كل منها؟"
       ],
-      "sequence": 328,
-      "week": 66
+      "sequence": 337,
+      "week": 68
     },
     {
       "day": 1541277417,
@@ -21100,8 +21733,8 @@
       "recall": [
         "ما الصنف الأكثر تكرارًا من أخطائي؟ هل تحسن الزمن؟"
       ],
-      "sequence": 329,
-      "week": 66
+      "sequence": 338,
+      "week": 68
     },
     {
       "day": 2123349290,
@@ -21172,8 +21805,8 @@
       "recall": [
         "ما أول لحظة فقدت فيها الخيط؟ ماذا طلب المقابِل ولم أقدمه؟"
       ],
-      "sequence": 330,
-      "week": 66
+      "sequence": 339,
+      "week": 68
     },
     {
       "day": 2123349291,
@@ -21244,8 +21877,8 @@
       "recall": [
         "هل تحقق هدفي؟ ما الفرق عن mock 1؟"
       ],
-      "sequence": 331,
-      "week": 67
+      "sequence": 340,
+      "week": 68
     },
     {
       "day": 2123349292,
@@ -21316,8 +21949,87 @@
       "recall": [
         "أي محور ما زال أضعف؟"
       ],
-      "sequence": 332,
-      "week": 67
+      "sequence": 341,
+      "week": 69
+    },
+    {
+      "day": 2026451097,
+      "id": "int.ai.coding",
+      "stageId": "interview",
+      "sourceVersion": 2,
+      "title": "مقابلة البرمجة بمساعدة AI (Meta 2026)",
+      "kind": "lesson",
+      "lesson": {
+        "id": "int.ai.coding",
+        "title": "مقابلة البرمجة بمساعدة AI (Meta 2026)",
+        "goal": "التدرب على جولة البرمجة بمساعدة AI: 60 دقيقة داخل CoderPad مع مساعد AI، مع التحقق من ناتجه واختباره وشرح المفاضلات.",
+        "prerequisites": [
+          "int.mock.coding3"
+        ],
+        "learn": "الجولة (كما أعلنت عنها Meta لعام 2026): 60 دقيقة، AI مدمج في CoderPad؛ يقيس التقييم قدرتك على صياغة prompt واضح، قراءة الناتج نقديًا، اكتشاف الأخطاء، كتابة الاختبارات، وتحمل مسؤولية الكود النهائي؛ ليس الهدف أن يحل AI بدلًا عنك.",
+        "apply": "في بيئة بسيطة (محرر مع مساعد AI) حل مسألتين بمدة 60 دقيقة: ابدأ بـ prompt يحدد القيود والأمثلة، اقرأ ناتج AI سطرًا سطرًا، اكتب اختبارات حدية تكسره، صحّح، ثم اشرح بصوت عالٍ التعقيد والبدائل ولماذا قبلت أو رفضت اقتراحه. سجل شاشتك وصوتك.",
+        "recall": "ما الذي طلبته من AI ولماذا؟ ما الخطأ الذي اكتشفته فيه؟ ما الحالات الحدية التي اختبرتها قبل الاعتماد على الحل؟",
+        "evidence": "تسجيل أو سجل لجلسة 60 دقيقة: الـ prompts المستخدمة، أخطاء AI المكتشفة، اختبارات الحالات الحدية، وقائمة المفاضلات المشروحة لكل مسألة.",
+        "resources": [
+          {
+            "title": "Tech Interview Handbook: coding interview prep",
+            "url": "https://www.techinterviewhandbook.org/coding-interview-prep/",
+            "why": "منهج المقابلة التقليدي الذي ما زال أساس الجولة حتى مع AI.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "CoderPad sandbox",
+            "url": "https://coderpad.io/sandbox/",
+            "why": "بيئة CoderPad المجانية لتدريب نفس واجهة الجولة.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "Meta Careers (الرسمية)",
+            "url": "https://www.metacareers.com/",
+            "why": "تحقق من تفاصيل الجولة الحالية في الموقع الرسمي لأنها قد تتغير.",
+            "minutes": 15,
+            "kind": "link"
+          }
+        ],
+        "problems": [
+          [
+            "lc",
+            "tweet-counts-per-frequency",
+            "Tweet Counts Per Frequency",
+            "تصميم بنية مع bucketing بالوقت؛ مناسبة لتطوير الحل على مراحل مع AI واختباره."
+          ],
+          [
+            "lc",
+            "my-calendar-iii",
+            "My Calendar III",
+            "sweep line أو ordered map للحد الأقصى للتداخل؛ تحقق من اقتراحات AI عبر اختبارات حدية."
+          ]
+        ],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [
+        [
+          "lc",
+          "tweet-counts-per-frequency",
+          "Tweet Counts Per Frequency",
+          "تصميم بنية مع bucketing بالوقت؛ مناسبة لتطوير الحل على مراحل مع AI واختباره."
+        ],
+        [
+          "lc",
+          "my-calendar-iii",
+          "My Calendar III",
+          "sweep line أو ordered map للحد الأقصى للتداخل؛ تحقق من اقتراحات AI عبر اختبارات حدية."
+        ]
+      ],
+      "extra": "في بيئة بسيطة (محرر مع مساعد AI) حل مسألتين بمدة 60 دقيقة: ابدأ بـ prompt يحدد القيود والأمثلة، اقرأ ناتج AI سطرًا سطرًا، اكتب اختبارات حدية تكسره، صحّح، ثم اشرح بصوت عالٍ التعقيد والبدائل ولماذا قبلت أو رفضت اقتراحه. سجل شاشتك وصوتك.",
+      "recall": [
+        "ما الذي طلبته من AI ولماذا؟ ما الخطأ الذي اكتشفته فيه؟ ما الحالات الحدية التي اختبرتها قبل الاعتماد على الحل؟"
+      ],
+      "sequence": 342,
+      "week": 69
     },
     {
       "day": 727177349,
@@ -21331,7 +22043,7 @@
         "title": "تصميم النظام: إطار الإجابة",
         "goal": "تقديم تصميم أولي واضح ثم توسيعه وفق متطلبات إضافية.",
         "prerequisites": [
-          "int.mock.coding3"
+          "int.ai.coding"
         ],
         "learn": "إطار ثابت: requirements (functional/non-functional)، تقدير الحمل، API، schema، high-level design، bottlenecks، failure modes، tradeoffs؛ DDIA اختياري.",
         "apply": "صمّم على الورق نظام URL shortener بالإطار نفسه وبالإنجليزية بصوت عالٍ؛ اسأل عن الحمل والاتساق قبل الرسم.",
@@ -21369,8 +22081,8 @@
       "recall": [
         "ما أبسط تصميم؟ ما نقطة الاختناق؟ ما ضمان منع التكرار؟"
       ],
-      "sequence": 333,
-      "week": 67
+      "sequence": 343,
+      "week": 69
     },
     {
       "day": 2098074430,
@@ -21415,8 +22127,8 @@
       "recall": [
         "كيف تمنع الحجز المزدوج؟ ماذا يحدث عند فشل منتصف العملية؟"
       ],
-      "sequence": 334,
-      "week": 67
+      "sequence": 344,
+      "week": 69
     },
     {
       "day": 2098074431,
@@ -21461,8 +22173,114 @@
       "recall": [
         "أين يخزَّن العدّاد؟ كيف تتعامل مع فشل الخدمة؟"
       ],
-      "sequence": 335,
-      "week": 67
+      "sequence": 345,
+      "week": 69
+    },
+    {
+      "day": 319469305,
+      "id": "int.design.deepdive",
+      "stageId": "interview",
+      "sourceVersion": 2,
+      "title": "تصميم عميق لمستوى L4: التقدير والمفاضلات والفشل",
+      "kind": "lesson",
+      "lesson": {
+        "id": "int.design.deepdive",
+        "title": "تصميم عميق لمستوى L4: التقدير والمفاضلات والفشل",
+        "goal": "الوصول إلى عمق L4/E4/SDE II: تقدير سعة مبرر، مفاضلات صريحة، وتحليل أنماط الفشل لمكوّن واحد.",
+        "prerequisites": [
+          "int.design.mock2"
+        ],
+        "learn": "اختر مكوّنًا من تصميم سابق (مثل التخزين أو الـ queue أو الـ cache) وعمّقه: تقدير QPS والتخزين والعرض الترددي (back-of-envelope) بأرقام، مقارنة خيارين بجدول مفاضلات، ثم failure modes: ماذا لو سقطت العقدة، تأخر النسخ، تكرار الرسائل، hot key.",
+        "apply": "اكتب وثيقة صفحتين لمكوّن واحد: تقدير السعة بالأرقام والفرضيات، جدول مفاضلات (consistency مقابل availability، latency مقابل cost)، وخمسة أنماط فشل بخطة اكتشاف وتعافٍ؛ ثم اشرحها بالإنجليزية في 15 دقيقة.",
+        "recall": "كيف حسبت عدد الخوادم؟ ما أكبر مفاضلة قبلتها ولماذا؟ كيف يكتشف النظام الفشل ويتعافى؟",
+        "evidence": "وثيقة صفحتين بتقدير سعة مرقّم وجدول مفاضلات وخمسة failure modes مع تسجيل شرح 15 دقيقة.",
+        "resources": [
+          {
+            "title": "System Design Primer",
+            "url": "https://github.com/donnemartin/system-design-primer",
+            "why": "ملخصات مجانية لتقدير السعة والمفاضلات ومكونات النظام.",
+            "minutes": 60,
+            "kind": "link"
+          },
+          {
+            "title": "Tech Interview Handbook: system design",
+            "url": "https://www.techinterviewhandbook.org/system-design/",
+            "why": "إطار الإجابة وما يُتوقع عند مستوى L4.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "DDIA 2e (اختياري)",
+            "url": "https://dataintensive.net/",
+            "why": "فصول الأنظمة الموزعة لتعميق أنماط الفشل.",
+            "minutes": 60,
+            "kind": "link"
+          }
+        ],
+        "problems": [],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [],
+      "extra": "اكتب وثيقة صفحتين لمكوّن واحد: تقدير السعة بالأرقام والفرضيات، جدول مفاضلات (consistency مقابل availability، latency مقابل cost)، وخمسة أنماط فشل بخطة اكتشاف وتعافٍ؛ ثم اشرحها بالإنجليزية في 15 دقيقة.",
+      "recall": [
+        "كيف حسبت عدد الخوادم؟ ما أكبر مفاضلة قبلتها ولماذا؟ كيف يكتشف النظام الفشل ويتعافى؟"
+      ],
+      "sequence": 346,
+      "week": 70
+    },
+    {
+      "day": 2098074432,
+      "id": "int.design.mock3",
+      "stageId": "interview",
+      "sourceVersion": 2,
+      "title": "Design mock 3: تصميم بعمق L4",
+      "kind": "lesson",
+      "lesson": {
+        "id": "int.design.mock3",
+        "title": "Design mock 3: تصميم بعمق L4",
+        "goal": "تصميم جديد بمعايير L4: تقدير سعة وتحليل مفاضلات وأنماط فشل أمام مقابِل.",
+        "prerequisites": [
+          "int.design.deepdive"
+        ],
+        "learn": "طبّق ما كتبته في الجلسة العميقة على تصميم غير مألوف (مثل chat أو news feed أو file storage)؛ ابدأ بالمتطلبات ثم الحمل ثم التصميم العام ثم تعمق في مكوّن يختاره المقابِل.",
+        "apply": "أجرِ mock ثالثًا (45–60 دقيقة) مع شخص أو مسجّلًا نفسك؛ اطلب ملاحظات محددة على التقدير والمفاضلات والـ failure modes، وقارنه بـ mock 1 و2.",
+        "recall": "ما تقديري للحمل وكيف أثر على التصميم؟ ما أضعف نقطة في تصميمي إن سقط أحد المكونات؟",
+        "evidence": "سجل mock 3: رسم، أرقام السعة، مفاضلات، failure modes، ملاحظات المقابِل ومقارنة بالـ mocks السابقة.",
+        "resources": [
+          {
+            "title": "interviewing.io",
+            "url": "https://interviewing.io/",
+            "why": "محاكاة تصميم مع مقابِل ذي خبرة.",
+            "minutes": 60,
+            "kind": "link"
+          },
+          {
+            "title": "Pramp mock interviews",
+            "url": "https://www.pramp.com/",
+            "why": "بديل بمقابِل نظير.",
+            "minutes": 60,
+            "kind": "link"
+          },
+          {
+            "title": "Tech Interview Handbook: system design",
+            "url": "https://www.techinterviewhandbook.org/system-design/",
+            "why": "قائمة مراجعة قبل الجلسة.",
+            "minutes": 20,
+            "kind": "link"
+          }
+        ],
+        "problems": [],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [],
+      "extra": "أجرِ mock ثالثًا (45–60 دقيقة) مع شخص أو مسجّلًا نفسك؛ اطلب ملاحظات محددة على التقدير والمفاضلات والـ failure modes، وقارنه بـ mock 1 و2.",
+      "recall": [
+        "ما تقديري للحمل وكيف أثر على التصميم؟ ما أضعف نقطة في تصميمي إن سقط أحد المكونات؟"
+      ],
+      "sequence": 347,
+      "week": 70
     },
     {
       "day": 1921297724,
@@ -21476,7 +22294,7 @@
         "title": "قصص STAR: المسودات الأولى",
         "goal": "تحديد القصص الصادقة وصياغة مسودات واضحة.",
         "prerequisites": [
-          "int.design.mock2"
+          "int.design.mock3"
         ],
         "learn": "استخدم Situation, Task, Action, Result؛ اذكر ما قمت به أنت وأثرًا يمكن الدفاع عنه؛ أنواع الأسئلة: ownership وconflict وfailure وambiguity وlearning وimpact.",
         "apply": "اكتب 6–8 مسودات قصص حقيقية من مشاريعك وتعلمك، كل واحدة في نصف صفحة، ثم صنفها بحسب نوع السؤال.",
@@ -21507,8 +22325,8 @@
       "recall": [
         "هل النتيجة صادقة؟ ما الدليل؟ ما الذي كنت ستغيره؟"
       ],
-      "sequence": 336,
-      "week": 68
+      "sequence": 348,
+      "week": 70
     },
     {
       "day": 1998867503,
@@ -21553,8 +22371,8 @@
       "recall": [
         "ما سؤال المتابعة الأصعب لكل قصة؟"
       ],
-      "sequence": 337,
-      "week": 68
+      "sequence": 349,
+      "week": 70
     },
     {
       "day": 1586000580,
@@ -21599,8 +22417,482 @@
       "recall": [
         "هل أجبت عن السؤال المطروح؟ هل قصتي صادقة؟"
       ],
-      "sequence": 338,
-      "week": 68
+      "sequence": 350,
+      "week": 70
+    },
+    {
+      "day": 1583063132,
+      "id": "int.company.amazon",
+      "stageId": "interview",
+      "sourceVersion": 2,
+      "title": "Amazon: مبادئ القيادة الـ16 وقصصك",
+      "kind": "lesson",
+      "lesson": {
+        "id": "int.company.amazon",
+        "title": "Amazon: مبادئ القيادة الـ16 وقصصك",
+        "goal": "ربط قصصك الصادقة بمبادئ Amazon Leadership Principles وإثبات الجاهزية بـ mock سلوكي مُقيَّم.",
+        "prerequisites": [
+          "int.behavioral.mock"
+        ],
+        "learn": "اقرأ الـ16 Leadership Principles من الصفحة الرسمية (Customer Obsession، Ownership، Dive Deep، Bias for Action، Deliver Results ...)؛ لكل مبدأ اكتب سؤالًا متوقعًا ومؤشرًا على إجابة قوية، مع التركيز على data وmetrics وownership عند مستوى SDE II.",
+        "apply": "في بنك القصص (Story bank) بالتطبيق اربط كل قصة STAR بمبدأين على الأقل بحيث تغطي المبادئ الستة عشر دون تكرار القصة نفسها أكثر من مرتين؛ ثم أجرِ AI behavioral mock واحدًا في التطبيق بإطار Amazon واستعد لأسئلة المتابعة؛ وأخيرًا حل مجموعة coding قصيرة من مسألتين بمؤقّت 45 دقيقة لكل منهما.",
+        "recall": "ما أقوى قصة لـ Ownership وDive Deep؟ ما الأثر الرقمي لكل قصة؟ ما مبدأ لا تغطيه أي قصة؟",
+        "evidence": "جدول تغطية المبادئ الـ16 بالقصص في بنك القصص + نتيجة AI behavioral mock بدرجة 3 أو أكثر (مع الملاحظات) + جدول المسألتين (الزمن، النمط، النتيجة).",
+        "resources": [
+          {
+            "title": "Amazon Leadership Principles (الرسمية)",
+            "url": "https://www.amazon.jobs/en/principles",
+            "why": "المصدر الرسمي للمبادئ الستة عشر؛ استخدمه لصياغة قصصك لا لحفظ إجابات.",
+            "minutes": 45,
+            "kind": "link"
+          },
+          {
+            "title": "Amazon SDE II interview prep",
+            "url": "https://amazon.jobs/content/en/how-we-hire/sde-ii-interview-prep",
+            "why": "أمثلة SDE II من Amazon: coding وsystem design والسلوك.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "Tech Interview Handbook: behavioral interview",
+            "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+            "why": "أسئلة سلوكية وكيف تُقيَّم إجاباتك.",
+            "minutes": 30,
+            "kind": "link"
+          }
+        ],
+        "problems": [
+          [
+            "lc",
+            "search-suggestions-system",
+            "Search Suggestions System",
+            "trie أو binary search على قائمة مرتبة لاقتراحات البحث، سؤال شائع بنكهة Amazon."
+          ],
+          [
+            "lc",
+            "number-of-recent-calls",
+            "Number of Recent Calls",
+            "queue كنافذة زمنية منزلقة؛ مسألة تصميم صغيرة لشرح التعقيد."
+          ]
+        ],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [
+        [
+          "lc",
+          "search-suggestions-system",
+          "Search Suggestions System",
+          "trie أو binary search على قائمة مرتبة لاقتراحات البحث، سؤال شائع بنكهة Amazon."
+        ],
+        [
+          "lc",
+          "number-of-recent-calls",
+          "Number of Recent Calls",
+          "queue كنافذة زمنية منزلقة؛ مسألة تصميم صغيرة لشرح التعقيد."
+        ]
+      ],
+      "extra": "في بنك القصص (Story bank) بالتطبيق اربط كل قصة STAR بمبدأين على الأقل بحيث تغطي المبادئ الستة عشر دون تكرار القصة نفسها أكثر من مرتين؛ ثم أجرِ AI behavioral mock واحدًا في التطبيق بإطار Amazon واستعد لأسئلة المتابعة؛ وأخيرًا حل مجموعة coding قصيرة من مسألتين بمؤقّت 45 دقيقة لكل منهما.",
+      "recall": [
+        "ما أقوى قصة لـ Ownership وDive Deep؟ ما الأثر الرقمي لكل قصة؟ ما مبدأ لا تغطيه أي قصة؟"
+      ],
+      "sequence": 351,
+      "week": 71
+    },
+    {
+      "day": 1757083793,
+      "id": "int.company.google",
+      "stageId": "interview",
+      "sourceVersion": 2,
+      "title": "Google: Googleyness وLeadership وقصصك",
+      "kind": "lesson",
+      "lesson": {
+        "id": "int.company.google",
+        "title": "Google: Googleyness وLeadership وقصصك",
+        "goal": "تغطية Googleyness & Leadership وربط قصصك بها وإثبات الجاهزية بـ mock سلوكي مُقيَّم.",
+        "prerequisites": [
+          "int.company.amazon"
+        ],
+        "learn": "اقرأ صفحة Google عن كيفية التوظيف: التفكير العام (general cognitive ability)، role-related knowledge، Leadership، وGoogleyness (التواضع، التعاون، راحة الغموض، التركيز على المستخدم)؛ لكل سمة اكتب مثالًا من تجربتك الصادقة.",
+        "apply": "اربط في بنك القصص قصصًا بسمات Googleyness وLeadership (ambiguity، collaboration، feedback، emergent leadership)؛ أجرِ AI behavioral mock واحدًا بإطار Google؛ ثم حل مسألتين coding بمؤقّت مع شرح الحل بصوت عالٍ والتركيز على البدائل والتعقيد.",
+        "recall": "متى قدت دون سلطة رسمية؟ كيف تعاملت مع غموض المتطلبات؟ ما تغذية راجعة غيّرت سلوكي؟",
+        "evidence": "جدول تغطية Googleyness وLeadership بالقصص + نتيجة AI behavioral mock بدرجة 3 أو أكثر + جدول المسألتين.",
+        "resources": [
+          {
+            "title": "Google: how we hire (الرسمية)",
+            "url": "https://www.google.com/about/careers/applications/how-we-hire/",
+            "why": "الصفحة الرسمية لمراحل المقابلة وما يُقاس في كل مرحلة.",
+            "minutes": 40,
+            "kind": "link"
+          },
+          {
+            "title": "Tech Interview Handbook: behavioral interview",
+            "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+            "why": "صياغة إجابات سلوكية قابلة للقياس.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "Tech Interview Handbook: coding interview prep",
+            "url": "https://www.techinterviewhandbook.org/coding-interview-prep/",
+            "why": "منهج الحل والتواصل في المقابلة البرمجية.",
+            "minutes": 30,
+            "kind": "link"
+          }
+        ],
+        "problems": [
+          [
+            "lc",
+            "kth-smallest-element-in-a-sorted-matrix",
+            "Kth Smallest Element in a Sorted Matrix",
+            "binary search على القيمة أو heap؛ قارن بين حلين وبرر الاختيار كما يتوقع Google."
+          ],
+          [
+            "lc",
+            "shortest-bridge",
+            "Shortest Bridge",
+            "DFS لتحديد الجزيرة ثم multi-source BFS لأقصر جسر؛ دمج نمطين في مسألة واحدة."
+          ]
+        ],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [
+        [
+          "lc",
+          "kth-smallest-element-in-a-sorted-matrix",
+          "Kth Smallest Element in a Sorted Matrix",
+          "binary search على القيمة أو heap؛ قارن بين حلين وبرر الاختيار كما يتوقع Google."
+        ],
+        [
+          "lc",
+          "shortest-bridge",
+          "Shortest Bridge",
+          "DFS لتحديد الجزيرة ثم multi-source BFS لأقصر جسر؛ دمج نمطين في مسألة واحدة."
+        ]
+      ],
+      "extra": "اربط في بنك القصص قصصًا بسمات Googleyness وLeadership (ambiguity، collaboration، feedback، emergent leadership)؛ أجرِ AI behavioral mock واحدًا بإطار Google؛ ثم حل مسألتين coding بمؤقّت مع شرح الحل بصوت عالٍ والتركيز على البدائل والتعقيد.",
+      "recall": [
+        "متى قدت دون سلطة رسمية؟ كيف تعاملت مع غموض المتطلبات؟ ما تغذية راجعة غيّرت سلوكي؟"
+      ],
+      "sequence": 352,
+      "week": 71
+    },
+    {
+      "day": 2813168733,
+      "id": "int.company.meta",
+      "stageId": "interview",
+      "sourceVersion": 2,
+      "title": "Meta: إشارات التقييم وقصصك",
+      "kind": "lesson",
+      "lesson": {
+        "id": "int.company.meta",
+        "title": "Meta: إشارات التقييم وقصصك",
+        "goal": "فهم إشارات Meta في المقابلة السلوكية (Move Fast، Focus on Impact، Be Direct، Build Social Value) وربط قصصك بها.",
+        "prerequisites": [
+          "int.company.google"
+        ],
+        "learn": "اقرأ ما تنشره Meta عن المقابلات: الإشارات (signals) مثل التعامل مع الغموض، القيادة بالتأثير، التواصل المباشر، وتحمل الصراع؛ ركز على الأثر المقاس وسرعة التنفيذ بجودة.",
+        "apply": "اربط قصصك في بنك القصص بإشارات Meta (conflict resolution، growing continuously، embracing ambiguity، driving results)؛ أجرِ AI behavioral mock واحدًا بإطار Meta؛ ثم حل مسألتين coding بسرعة وبشرح مباشر دون إطالة.",
+        "recall": "ما قصتي عن صراع حُلّ بصراحة واحترام؟ ما الأثر المقاس؟ كيف أكون مباشرًا دون حدة؟",
+        "evidence": "جدول إشارات Meta بالقصص + نتيجة AI behavioral mock بدرجة 3 أو أكثر + جدول المسألتين مع النمط والزمن.",
+        "resources": [
+          {
+            "title": "Meta Careers (الرسمية)",
+            "url": "https://www.metacareers.com/",
+            "why": "الموقع الرسمي: صفحات الاستعداد للمقابلات والقيم والأدوار.",
+            "minutes": 40,
+            "kind": "link"
+          },
+          {
+            "title": "Tech Interview Handbook: behavioral interview",
+            "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+            "why": "نماذج أسئلة وإجابات سلوكية.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "NeetCode practice",
+            "url": "https://neetcode.io/practice",
+            "why": "مسائل بإيقاع سريع للتدريب على سرعة Meta.",
+            "minutes": 45,
+            "kind": "link"
+          }
+        ],
+        "problems": [
+          [
+            "lc",
+            "custom-sort-string",
+            "Custom Sort String",
+            "counting أو sort بمفتاح مخصص؛ مسألة نصوص قصيرة تُحل بسرعة ويُشرح الاختيار بوضوح."
+          ],
+          [
+            "lc",
+            "vertical-order-traversal-of-a-binary-tree",
+            "Vertical Order Traversal of a Binary Tree",
+            "BFS مع إحداثيات وفرز؛ يختبر دقة قواعد الترتيب والحالات الحدية."
+          ]
+        ],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [
+        [
+          "lc",
+          "custom-sort-string",
+          "Custom Sort String",
+          "counting أو sort بمفتاح مخصص؛ مسألة نصوص قصيرة تُحل بسرعة ويُشرح الاختيار بوضوح."
+        ],
+        [
+          "lc",
+          "vertical-order-traversal-of-a-binary-tree",
+          "Vertical Order Traversal of a Binary Tree",
+          "BFS مع إحداثيات وفرز؛ يختبر دقة قواعد الترتيب والحالات الحدية."
+        ]
+      ],
+      "extra": "اربط قصصك في بنك القصص بإشارات Meta (conflict resolution، growing continuously، embracing ambiguity، driving results)؛ أجرِ AI behavioral mock واحدًا بإطار Meta؛ ثم حل مسألتين coding بسرعة وبشرح مباشر دون إطالة.",
+      "recall": [
+        "ما قصتي عن صراع حُلّ بصراحة واحترام؟ ما الأثر المقاس؟ كيف أكون مباشرًا دون حدة؟"
+      ],
+      "sequence": 353,
+      "week": 71
+    },
+    {
+      "day": 1298096850,
+      "id": "int.company.apple",
+      "stageId": "interview",
+      "sourceVersion": 2,
+      "title": "Apple: الحرفية والتعاون وقصصك",
+      "kind": "lesson",
+      "lesson": {
+        "id": "int.company.apple",
+        "title": "Apple: الحرفية والتعاون وقصصك",
+        "goal": "ربط قصصك بقيم Apple في الحرفية (craftsmanship) والتعاون والاهتمام بالتفاصيل وتجربة المستخدم.",
+        "prerequisites": [
+          "int.company.meta"
+        ],
+        "learn": "اقرأ صفحة Apple Careers وما تقوله عن الفرق والتعاون والخصوصية والجودة؛ جهّز أمثلة على اهتمامك بالتفاصيل، وتعاونك عبر الفرق، وقرارات رفضت فيها حلًا سريعًا لصالح الجودة.",
+        "apply": "اربط في بنك القصص قصصًا بالحرفية والتعاون وتحمل المسؤولية الفنية والخصوصية؛ أجرِ AI behavioral mock واحدًا بإطار Apple؛ ثم حل مسألتين coding بتركيز على نظافة الكود والحالات الحدية.",
+        "recall": "متى حسّنت جودة شيء لا يراه المستخدم؟ كيف تتعاون مع من يخالفك الرأي؟ ما تفصيلة أنقذت المشروع؟",
+        "evidence": "جدول تغطية الحرفية والتعاون بالقصص + نتيجة AI behavioral mock بدرجة 3 أو أكثر + جدول المسألتين مع اختبارات للحالات الحدية.",
+        "resources": [
+          {
+            "title": "Apple Careers (الرسمية)",
+            "url": "https://www.apple.com/careers/us/",
+            "why": "الصفحة الرسمية عن الفرق والقيم وطبيعة العمل.",
+            "minutes": 40,
+            "kind": "link"
+          },
+          {
+            "title": "Tech Interview Handbook: behavioral interview",
+            "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+            "why": "هيكلة إجابات القصص بوضوح.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "Tech Interview Handbook: coding interview prep",
+            "url": "https://www.techinterviewhandbook.org/coding-interview-prep/",
+            "why": "مراجعة نظافة الكود واختبار الحالات الحدية.",
+            "minutes": 30,
+            "kind": "link"
+          }
+        ],
+        "problems": [
+          [
+            "lc",
+            "spiral-matrix-ii",
+            "Spiral Matrix II",
+            "محاكاة مع حدود متحركة؛ حرفية في التعامل مع الحالات الحدية دون أخطاء off-by-one."
+          ],
+          [
+            "lc",
+            "lfu-cache",
+            "LFU Cache",
+            "تصميم بنية بعمليات O(1) بخرائط وقوائم مترابطة؛ يختبر الحرفية في التصميم والتنفيذ."
+          ]
+        ],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [
+        [
+          "lc",
+          "spiral-matrix-ii",
+          "Spiral Matrix II",
+          "محاكاة مع حدود متحركة؛ حرفية في التعامل مع الحالات الحدية دون أخطاء off-by-one."
+        ],
+        [
+          "lc",
+          "lfu-cache",
+          "LFU Cache",
+          "تصميم بنية بعمليات O(1) بخرائط وقوائم مترابطة؛ يختبر الحرفية في التصميم والتنفيذ."
+        ]
+      ],
+      "extra": "اربط في بنك القصص قصصًا بالحرفية والتعاون وتحمل المسؤولية الفنية والخصوصية؛ أجرِ AI behavioral mock واحدًا بإطار Apple؛ ثم حل مسألتين coding بتركيز على نظافة الكود والحالات الحدية.",
+      "recall": [
+        "متى حسّنت جودة شيء لا يراه المستخدم؟ كيف تتعاون مع من يخالفك الرأي؟ ما تفصيلة أنقذت المشروع؟"
+      ],
+      "sequence": 354,
+      "week": 71
+    },
+    {
+      "day": 270847754,
+      "id": "int.company.netflix",
+      "stageId": "interview",
+      "sourceVersion": 2,
+      "title": "Netflix: مذكرة الثقافة وقصصك",
+      "kind": "lesson",
+      "lesson": {
+        "id": "int.company.netflix",
+        "title": "Netflix: مذكرة الثقافة وقصصك",
+        "goal": "قراءة Netflix Culture Memo بعمق وربط قصصك بقيمها: Freedom and Responsibility وCandor وContext not Control.",
+        "prerequisites": [
+          "int.company.apple"
+        ],
+        "learn": "اقرأ الـ culture memo الرسمية: judgment، selflessness، courage، communication، inclusion، integrity، passion، innovation، curiosity؛ افهم مفهوم keeper test والفرق بين الحرية والمسؤولية، وجهّز أمثلة على قرارات اتخذتها بسياق لا بتعليمات.",
+        "apply": "اربط قصصك في بنك القصص بقيم المذكرة (candid feedback، ownership عالٍ، قرار مستقل بسياق ناقص)؛ أجرِ AI behavioral mock واحدًا بإطار Netflix؛ ثم حل مسألتي تصميم بنية بيانات بكلفة O(1) أو O(log n) مع شرح المفاضلات.",
+        "recall": "متى أعطيت أو تلقيت feedback صريحًا؟ ما قرار اتخذته بمسؤولية دون موافقة مسبقة؟ كيف أشرح مفهوم keeper test بأمانة؟",
+        "evidence": "ملخص كل قيمة في المذكرة بمثال من قصصك + نتيجة AI behavioral mock بدرجة 3 أو أكثر + جدول المسألتين.",
+        "resources": [
+          {
+            "title": "Netflix Culture (الرسمية)",
+            "url": "https://jobs.netflix.com/culture",
+            "why": "المصدر الرسمي لمذكرة الثقافة؛ اقرأها كاملة لا ملخصاتها.",
+            "minutes": 60,
+            "kind": "link"
+          },
+          {
+            "title": "Netflix Jobs",
+            "url": "https://jobs.netflix.com/",
+            "why": "الأدوار الحالية وصفحات الفرق والقيم.",
+            "minutes": 20,
+            "kind": "link"
+          },
+          {
+            "title": "Tech Interview Handbook: behavioral interview",
+            "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+            "why": "صياغة الإجابات بصدق ووضوح.",
+            "minutes": 30,
+            "kind": "link"
+          }
+        ],
+        "problems": [
+          [
+            "lc",
+            "design-a-food-rating-system",
+            "Design a Food Rating System",
+            "heap أو sorted set مع lazy deletion؛ تصميم نظام ترتيب بتحديثات متكررة."
+          ],
+          [
+            "lc",
+            "insert-delete-getrandom-o1-duplicates-allowed",
+            "Insert Delete GetRandom O(1) - Duplicates allowed",
+            "hash map من مجموعات الفهارس مع مصفوفة؛ O(1) مع تكرار القيم."
+          ]
+        ],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [
+        [
+          "lc",
+          "design-a-food-rating-system",
+          "Design a Food Rating System",
+          "heap أو sorted set مع lazy deletion؛ تصميم نظام ترتيب بتحديثات متكررة."
+        ],
+        [
+          "lc",
+          "insert-delete-getrandom-o1-duplicates-allowed",
+          "Insert Delete GetRandom O(1) - Duplicates allowed",
+          "hash map من مجموعات الفهارس مع مصفوفة؛ O(1) مع تكرار القيم."
+        ]
+      ],
+      "extra": "اربط قصصك في بنك القصص بقيم المذكرة (candid feedback، ownership عالٍ، قرار مستقل بسياق ناقص)؛ أجرِ AI behavioral mock واحدًا بإطار Netflix؛ ثم حل مسألتي تصميم بنية بيانات بكلفة O(1) أو O(log n) مع شرح المفاضلات.",
+      "recall": [
+        "متى أعطيت أو تلقيت feedback صريحًا؟ ما قرار اتخذته بمسؤولية دون موافقة مسبقة؟ كيف أشرح مفهوم keeper test بأمانة؟"
+      ],
+      "sequence": 355,
+      "week": 71
+    },
+    {
+      "day": 918407270,
+      "id": "int.company.microsoft",
+      "stageId": "interview",
+      "sourceVersion": 2,
+      "title": "Microsoft: عقلية النمو وقصصك",
+      "kind": "lesson",
+      "lesson": {
+        "id": "int.company.microsoft",
+        "title": "Microsoft: عقلية النمو وقصصك",
+        "goal": "ربط قصصك بقيم Microsoft: growth mindset وrespect وintegrity وaccountability والتعاون بين الفرق.",
+        "prerequisites": [
+          "int.company.netflix"
+        ],
+        "learn": "اقرأ صفحات Microsoft Careers عن الثقافة والقيم: growth mindset (learn-it-all مقابل know-it-all)، diversity and inclusion، One Microsoft؛ جهّز أمثلة على التعلم من الفشل وطلب المساعدة وتطوير الآخرين.",
+        "apply": "اربط في بنك القصص قصصًا بعقلية النمو (تعلم من فشل، feedback، مهارة جديدة) والتعاون وتحمل المسؤولية؛ أجرِ AI behavioral mock واحدًا بإطار Microsoft؛ ثم حل مسألتين coding واشرح كيف تحسنت الإجابة بعد تلميح.",
+        "recall": "ما أكبر فشل علّمني؟ كيف طلبت مساعدة؟ كيف علّمت زميلًا شيئًا جديدًا؟",
+        "evidence": "جدول تغطية growth mindset والقيم بالقصص + نتيجة AI behavioral mock بدرجة 3 أو أكثر + جدول المسألتين.",
+        "resources": [
+          {
+            "title": "Microsoft Careers (الرسمية)",
+            "url": "https://careers.microsoft.com/",
+            "why": "الصفحة الرسمية عن الثقافة والأدوار وعملية التوظيف.",
+            "minutes": 40,
+            "kind": "link"
+          },
+          {
+            "title": "Tech Interview Handbook: behavioral interview",
+            "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+            "why": "أسئلة التعلم من الفشل والتعاون.",
+            "minutes": 30,
+            "kind": "link"
+          },
+          {
+            "title": "Tech Interview Handbook: coding interview prep",
+            "url": "https://www.techinterviewhandbook.org/coding-interview-prep/",
+            "why": "مراجعة منهج الحل والتواصل.",
+            "minutes": 30,
+            "kind": "link"
+          }
+        ],
+        "problems": [
+          [
+            "lc",
+            "flatten-nested-list-iterator",
+            "Flatten Nested List Iterator",
+            "stack أو DFS كمؤشر كسول؛ تصميم iterator نظيف."
+          ],
+          [
+            "lc",
+            "validate-ip-address",
+            "Validate IP Address",
+            "تحليل نصوص بحالات حدية كثيرة؛ يختبر الدقة وأسلوب التقسيم إلى حالات."
+          ]
+        ],
+        "minutes": 150,
+        "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+      },
+      "problems": [
+        [
+          "lc",
+          "flatten-nested-list-iterator",
+          "Flatten Nested List Iterator",
+          "stack أو DFS كمؤشر كسول؛ تصميم iterator نظيف."
+        ],
+        [
+          "lc",
+          "validate-ip-address",
+          "Validate IP Address",
+          "تحليل نصوص بحالات حدية كثيرة؛ يختبر الدقة وأسلوب التقسيم إلى حالات."
+        ]
+      ],
+      "extra": "اربط في بنك القصص قصصًا بعقلية النمو (تعلم من فشل، feedback، مهارة جديدة) والتعاون وتحمل المسؤولية؛ أجرِ AI behavioral mock واحدًا بإطار Microsoft؛ ثم حل مسألتين coding واشرح كيف تحسنت الإجابة بعد تلميح.",
+      "recall": [
+        "ما أكبر فشل علّمني؟ كيف طلبت مساعدة؟ كيف علّمت زميلًا شيئًا جديدًا؟"
+      ],
+      "sequence": 356,
+      "week": 72
     },
     {
       "day": 3496253442,
@@ -21614,7 +22906,7 @@
         "title": "عرض المشروع والتواصل",
         "goal": "شرح حجز المورد من المستخدم إلى قاعدة البيانات والتعافي.",
         "prerequisites": [
-          "int.behavioral.mock"
+          "int.company.microsoft"
         ],
         "learn": "تدرب على architecture narrative، demo flow، tradeoffs، metric/performance وحدود العمل.",
         "apply": "قدم عرض 10 دقائق بالإنجليزية ثم أجب عن 10 أسئلة متابعة؛ سجل نقاط الغموض.",
@@ -21645,8 +22937,8 @@
       "recall": [
         "هل تشرح لماذا transaction؟ كيف تمنع الحجز المزدوج؟"
       ],
-      "sequence": 339,
-      "week": 68
+      "sequence": 357,
+      "week": 72
     },
     {
       "day": 3111152314,
@@ -21691,8 +22983,8 @@
       "recall": [
         "هل كل سطر يمكنني الدفاع عنه بسؤال متابعة؟"
       ],
-      "sequence": 340,
-      "week": 68
+      "sequence": 358,
+      "week": 72
     },
     {
       "day": 4160458830,
@@ -21737,8 +23029,8 @@
       "recall": [
         "ما معيار اختيار الشركة؟ كيف أتابع دون إزعاج؟"
       ],
-      "sequence": 341,
-      "week": 69
+      "sequence": 359,
+      "week": 72
     },
     {
       "day": 3516004071,
@@ -21797,8 +23089,8 @@
       "recall": [
         "ما الذي تغير منذ المصفوفة الأولى؟ ما أضعف محور الآن؟"
       ],
-      "sequence": 342,
-      "week": 69
+      "sequence": 360,
+      "week": 72
     },
     {
       "day": 351039296,
@@ -21850,8 +23142,8 @@
       "recall": [
         "ما أضعف محور؟ هل ظهر التحسن في حل مؤجل مستقل؟"
       ],
-      "sequence": 343,
-      "week": 69
+      "sequence": 361,
+      "week": 73
     }
   ],
   "version": 2,
@@ -25537,11 +26829,182 @@
             "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
           },
           {
+            "id": "alg.math.counting",
+            "title": "رياضيات المقابلات: العدّ والاحتمال",
+            "goal": "استخدام التوافيق والاحتمال لتحليل المسائل وتصميم خوارزميات عدّ وعشوائية صحيحة.",
+            "prerequisites": [
+              "alg.math"
+            ],
+            "learn": "الجداء والجمع في العدّ، التباديل والتوافيق، factorial number system، الاحتمال الشرطي والتوقع (linearity of expectation)، rejection sampling وuniform sampling، وربط ذلك بـ DP للعدّ.",
+            "apply": "لكل مسألة اكتب أولًا صيغة العدّ أو الاحتمال بالورقة وتحقق منها على مثال صغير بـ brute force، ثم نفذ الحل؛ اشرح بالإنجليزية لماذا التوزيع منتظم أو لماذا العدّ لا يكرر.",
+            "recall": "ما الفرق بين التباديل والتوافيق؟ لماذا يعطي rejection sampling توزيعًا منتظمًا؟ كيف أتحقق من صيغة عدّ؟",
+            "evidence": "ثلاثة حلول مع صيغة كل منها وتحقق brute force على n صغير وشرح الصحة.",
+            "resources": [
+              {
+                "title": "CPH chapter 22 (Combinatorics) و24 (Probability)",
+                "url": "https://cses.fi/book/book.pdf",
+                "why": "أساس العدّ والاحتمال في مصدر الجلسة الأساسي. (القراءة الأساسية للجلسة)",
+                "minutes": 60,
+                "kind": "link"
+              },
+              {
+                "title": "MIT 6.042J: Mathematics for Computer Science",
+                "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+                "why": "مرجع مجاني لعدّ واحتمال للحاسوب؛ اقرأ الفصول ذات الصلة فقط.",
+                "minutes": 45,
+                "kind": "link"
+              },
+              {
+                "title": "NeetCode practice",
+                "url": "https://neetcode.io/practice",
+                "why": "مسائل Math & Geometry.",
+                "minutes": 30,
+                "kind": "link"
+              }
+            ],
+            "problems": [
+              [
+                "lc",
+                "permutation-sequence",
+                "Permutation Sequence",
+                "factorial number system لإيجاد التبديل رقم k دون توليد الكل."
+              ],
+              [
+                "lc",
+                "knight-probability-in-chessboard",
+                "Knight Probability in Chessboard",
+                "DP احتمالي: ضرب الاحتمالات وجمعها عبر الخطوات."
+              ],
+              [
+                "lc",
+                "implement-rand10-using-rand7",
+                "Implement Rand10() Using Rand7()",
+                "rejection sampling لتوزيع منتظم صحيح."
+              ]
+            ],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
+            "id": "alg.math.bits",
+            "title": "رياضيات المقابلات: البتات والحساب المودولي",
+            "goal": "التفكير في الأعداد بالبتات والمودولو: masks وshifts وحدود overflow وقوة modular.",
+            "prerequisites": [
+              "alg.math.counting"
+            ],
+            "learn": "bitwise tricks (common prefix، shift، mask)، تمثيل المكمّل الثنائي (two complement) وحالات الحدود، modular arithmetic: خصائص الجمع والضرب، fast exponentiation، modular inverse عند وجود modulus أولي، وحذر overflow بين 32/64 بت.",
+            "apply": "لكل مسألة اكتب الثابت (invariant) على البتات أو الباقي، واختبر الحالات الحدية (INT_MIN، 0، 1، سالب)؛ اشرح بالإنجليزية لماذا لا يحدث overflow وكيف يُختصر التعقيد إلى O(log n).",
+            "recall": "لماذا abs(INT_MIN) خطر؟ كيف يعمل fast exponentiation؟ متى أطبق mod داخل الحلقة؟",
+            "evidence": "ثلاثة حلول مع جدول حالات حدية (INT_MIN وصفر وسالب) وشرح تعقيد O(log n) لكل منها.",
+            "resources": [
+              {
+                "title": "CPH chapter 10 (Bit manipulation) و21 (Number theory)",
+                "url": "https://cses.fi/book/book.pdf",
+                "why": "العمليات على البتات والحساب المودولي والقسمة السريعة. (القراءة الأساسية للجلسة)",
+                "minutes": 60,
+                "kind": "link"
+              },
+              {
+                "title": "cp-algorithms: Binary Exponentiation",
+                "url": "https://cp-algorithms.com/algebra/binary-exp.html",
+                "why": "شرح الأسّ السريع مع التطبيقات المودولية.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "NeetCode practice",
+                "url": "https://neetcode.io/practice",
+                "why": "مسائل Bit Manipulation.",
+                "minutes": 30,
+                "kind": "link"
+              }
+            ],
+            "problems": [
+              [
+                "lc",
+                "bitwise-and-of-numbers-range",
+                "Bitwise AND of Numbers Range",
+                "البادئة المشتركة للبتات؛ الإزاحة حتى يتساوى الطرفان."
+              ],
+              [
+                "lc",
+                "divide-two-integers",
+                "Divide Two Integers",
+                "قسمة بالطرح المضاعف بالإزاحة مع حالات INT_MIN."
+              ],
+              [
+                "lc",
+                "super-pow",
+                "Super Pow",
+                "أسّ مودولي سريع مع أسّ ضخم يُعطى كمصفوفة أرقام."
+              ]
+            ],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
+            "id": "alg.math.proofs",
+            "title": "رياضيات المقابلات: invariants والاستقراء",
+            "goal": "إثبات صحة خوارزمية بـ invariant واستقراء قبل الكتابة وصياغة الإثبات بالإنجليزية بإيجاز.",
+            "prerequisites": [
+              "alg.math.bits"
+            ],
+            "learn": "loop invariant (initialization، maintenance، termination)، induction البسيط والقوي، exchange argument للـ greedy، واستخدام recurrence على مسألة كبيرة مبنية من أصغر منها.",
+            "apply": "لكل مسألة اكتب الـ invariant أو خطوة الاستقراء بجملتين قبل الكود، ثم اختبر الحل على مثال صغير يدويًا؛ سجل أين كاد الإثبات أن يفشل ولماذا.",
+            "recall": "ما الـ invariant هنا؟ كيف أثبت maintenance؟ هل يصلح الاستقراء على n الأصغر؟",
+            "evidence": "ثلاثة حلول مع كتابة invariant أو خطوة استقراء وتحقق يدوي على n صغير.",
+            "resources": [
+              {
+                "title": "CPH chapter 6 (Greedy) و7 (Dynamic programming)",
+                "url": "https://cses.fi/book/book.pdf",
+                "why": "نماذج لإثبات صحة greedy والتعاود. (القراءة الأساسية للجلسة)",
+                "minutes": 45,
+                "kind": "link"
+              },
+              {
+                "title": "MIT 6.006 lectures",
+                "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-videos/",
+                "why": "محاضرات تركز على الإثبات بالاستقراء والـ invariants.",
+                "minutes": 45,
+                "kind": "link"
+              },
+              {
+                "title": "MIT 6.042J: Mathematics for Computer Science",
+                "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+                "why": "فصول الاستقراء والـ invariants من مرجع مجاني.",
+                "minutes": 45,
+                "kind": "link"
+              }
+            ],
+            "problems": [
+              [
+                "lc",
+                "elimination-game",
+                "Elimination Game",
+                "استقراء على أول عنصر وخطوة المضاعفة؛ يُشتق recurrence ويُثبت."
+              ],
+              [
+                "lc",
+                "bulb-switcher",
+                "Bulb Switcher",
+                "إثبات أن المصباح يبقى مضاءً إن كان عدد قواسمه فرديًا أي مربعًا كاملًا."
+              ],
+              [
+                "lc",
+                "maximum-swap",
+                "Maximum Swap",
+                "invariant greedy: أكبر رقم متأخر يُبدَّل مع أول رقم أصغر منه."
+              ]
+            ],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
             "id": "alg.two-pointers",
             "title": "نافذة متغيرة متقدمة ومؤشرات",
             "goal": "حل مسائل نافذة صعبة بحالة مركبة.",
             "prerequisites": [
-              "alg.math"
+              "alg.math.proofs"
             ],
             "learn": "CPH 8.1–8.3 مراجعة two pointers وsliding window؛ NeetCode: minimum window substring، max consecutive ones III، trapping rain water.",
             "apply": "اكتب invariant النافذة والحالة (عدّادات) قبل الكود لكل مسألة.",
@@ -29461,11 +30924,229 @@
             "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
           },
           {
+            "id": "sys.build.shell",
+            "title": "مشروع: Unix shell بـ fork/exec وpipes",
+            "goal": "بناء shell صغير يشغّل أوامر ويدعم pipes وredirects وbuilt-ins، لتثبيت فهم العمليات وfile descriptors.",
+            "prerequisites": [
+              "sys.review.os"
+            ],
+            "learn": "OSTEP الفصل 5 (Process API: fork, exec, wait) والفصل 39 (Files and Directories)؛ فكرة pipe/dup2 وكيف يربط shell stdout لعملية بـ stdin لأخرى؛ معالجة الإشارات (SIGINT) وإعادة جمع العمليات الميتة (zombies).",
+            "apply": "milestones: (1) حلقة prompt وقراءة سطر وتقطيعه، (2) fork/execvp/waitpid لأمر بسيط، (3) built-ins: cd وexit وexport وpwd، (4) redirects: > و>> و<، (5) pipes: a | b | c، (6) التعامل مع Ctrl-C دون إنهاء الـ shell. Tests: سكربت يقارن ناتج shell بناتج bash على 15 أمرًا (pipelines وredirects)، ومراجعة الـ fds المفتوحة بـ lsof بعد التنفيذ، وعدم وجود zombies. Stretch: background jobs بـ & مع jobs/fg، أو تاريخ الأوامر، أو الاقتباس والمتغيرات.",
+            "recall": "لماذا يجب أن يكون cd built-in؟ ماذا يفعل dup2؟ لماذا نغلق أطراف pipe غير المستخدمة؟",
+            "evidence": "مستودع C++ أو C يبني ويمرر سكربت 15 اختبارًا مقارنًا ببash، مع README يشرح كل milestone ونتيجة lsof وغياب zombies.",
+            "resources": [
+              {
+                "title": "OSTEP chapter 5 (Process API) و39 (Files and Directories)",
+                "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+                "why": "القراءة الأساسية قبل البناء: fork/exec/wait وملفات الواصفات.",
+                "minutes": 60,
+                "kind": "link"
+              },
+              {
+                "title": "Tutorial: Write a Shell in C",
+                "url": "https://brennan.io/2015/01/16/write-a-shell-in-c/",
+                "why": "شرح مختصر لحلقة shell الأساسية كنقطة بداية.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "CodeCrafters: Build your own Shell (اختياري)",
+                "url": "https://codecrafters.io/challenges/shell",
+                "why": "تحدي بمراحل واختبارات جاهزة؛ بعضه مدفوع، والمحتوى المجاني كافٍ كمرجع.",
+                "minutes": 90,
+                "kind": "link"
+              },
+              {
+                "title": "roadmap.sh: Backend projects (اختياري)",
+                "url": "https://roadmap.sh/backend/projects",
+                "why": "أفكار مشاريع backend إضافية للتوسع.",
+                "minutes": 15,
+                "kind": "link"
+              }
+            ],
+            "problems": [],
+            "minutes": 180,
+            "sessionScope": "تقدير محتوى الجلسة: 180 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
+            "id": "sys.net.tcp",
+            "title": "الشبكات 1: TCP/IP وsockets",
+            "goal": "فهم طبقات TCP/IP وكيف يعمل socket من الداخل وكتابة client/server بسيط.",
+            "prerequisites": [
+              "sys.build.shell"
+            ],
+            "learn": "Beej Guide to Network Programming: socket, bind, listen, accept, connect, send, recv؛ TCP مقابل UDP، three-way handshake، flow control وcongestion control بشكل مبسط، وحدود الرسائل (framing) فوق stream.",
+            "apply": "اكتب echo server وclient بـ C/C++ بالـ sockets، ثم عدّله ليتعامل مع رسائل مجزأة ويعالج أكثر من عميل بـ select/poll؛ التقط الحزم بـ tcpdump أو Wireshark وحدد SYN/ACK وFIN.",
+            "recall": "لماذا لا يحافظ TCP على حدود الرسائل؟ ما الفرق بين listen وaccept؟ ماذا يحدث في TIME_WAIT؟",
+            "evidence": "echo server يقبل عدة عملاء مع اختبار رسائل مجزأة، ولقطة حزم موسومة بالـ handshake والإغلاق.",
+            "resources": [
+              {
+                "title": "Beej Guide to Network Programming",
+                "url": "https://beej.us/guide/bgnet/",
+                "why": "المرجع الأساسي المجاني لبرمجة sockets بـ C؛ اقرأ الفصول 2–7.",
+                "minutes": 90,
+                "kind": "link"
+              },
+              {
+                "title": "Linux man pages: poll(2)",
+                "url": "https://man7.org/linux/man-pages/man2/poll.2.html",
+                "why": "مرجع poll لخدمة عدة عملاء في خيط واحد.",
+                "minutes": 20,
+                "kind": "link"
+              },
+              {
+                "title": "Linux man pages: socket(7), tcp(7)",
+                "url": "https://man7.org/linux/man-pages/man7/tcp.7.html",
+                "why": "مرجع خيارات TCP وسلوك النواة.",
+                "minutes": 20,
+                "kind": "link"
+              }
+            ],
+            "problems": [],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
+            "id": "sys.net.web",
+            "title": "الشبكات 2: DNS وHTTP وTLS",
+            "goal": "تتبع طلب ويب كاملًا من الاسم إلى الاتصال المشفر إلى الاستجابة وفهم كل مرحلة وكلفتها.",
+            "prerequisites": [
+              "sys.net.tcp"
+            ],
+            "learn": "DNS (recursive resolver، TTL، سجلات A/CNAME)، HTTP/1.1 مقابل HTTP/2 وHTTP/3 (keep-alive، multiplexing)، حالات الاستجابة والـ headers (cache-control، content-length)، وTLS handshake وشهادات وrole الـ SNI.",
+            "apply": "تتبع طلب حقيقي بـ dig وcurl -v وopenssl s_client وسجل زمن كل مرحلة (DNS، TCP، TLS، TTFB)؛ ثم اكتب جدولًا يشرح كيف يقلل keep-alive وcaching كل كلفة.",
+            "recall": "ماذا يحدث بين كتابة الرابط ووصول أول byte؟ لماذا TLS 1.3 أسرع؟ متى يُعاد استخدام الاتصال؟",
+            "evidence": "تتبع زمني لطلب حقيقي (DNS/TCP/TLS/TTFB) وجدول يشرح تأثير keep-alive وcache-control.",
+            "resources": [
+              {
+                "title": "How DNS works (illustrated)",
+                "url": "https://howdns.works/",
+                "why": "شرح مصوّر لتسلسل الاستعلامات من resolver إلى authoritative.",
+                "minutes": 20,
+                "kind": "link"
+              },
+              {
+                "title": "MDN: HTTP overview",
+                "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+                "why": "مرجع HTTP: methods، headers، caching، connection management.",
+                "minutes": 60,
+                "kind": "link"
+              },
+              {
+                "title": "The Illustrated TLS 1.3 Connection",
+                "url": "https://tls13.xargs.org/",
+                "why": "تفكيك byte-by-byte لـ TLS handshake.",
+                "minutes": 45,
+                "kind": "link"
+              },
+              {
+                "title": "RFC 9112: HTTP/1.1",
+                "url": "https://www.rfc-editor.org/rfc/rfc9112",
+                "why": "المواصفة الرسمية؛ ستحتاجها لمشروع HTTP server.",
+                "minutes": 30,
+                "kind": "link"
+              }
+            ],
+            "problems": [],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
+            "id": "sys.net.scale",
+            "title": "الشبكات 3: أرقام الكمون وload balancers وCDN",
+            "goal": "استخدام أرقام الكمون في التقدير وفهم موازنة الحمل وCDN كأدوات للتحجيم.",
+            "prerequisites": [
+              "sys.net.web"
+            ],
+            "learn": "Latency numbers every programmer should know (ذاكرة، SSD، شبكة داخل مركز البيانات وبين القارات)، موازنة L4 مقابل L7، خوارزميات round robin وleast connections وconsistent hashing، health checks، وCDN وcache hierarchy وinvalidation.",
+            "apply": "احسب زمن طلب يمر بـ CDN ثم LB ثم تطبيق ثم DB بأرقام الكمون، وقارن حالة cache hit وmiss؛ ثم صمم LB بسيطًا (reverse proxy) أو اضبط nginx بخادمين وأسقط أحدهما وراقب health check.",
+            "recall": "ما الفرق بين L4 وL7 load balancing؟ متى يضر cache invalidation؟ كم يستغرق round trip عبر قارتين؟",
+            "evidence": "جدول زمن طلب بأرقام الكمون لحالتي hit/miss، وتجربة nginx موثقة مع سقوط خادم وتعافيه.",
+            "resources": [
+              {
+                "title": "Latency numbers every programmer should know",
+                "url": "https://gist.github.com/jboner/2841832",
+                "why": "جدول مرجعي للتقدير السريع في التصميم.",
+                "minutes": 20,
+                "kind": "link"
+              },
+              {
+                "title": "Cloudflare Learning: What is load balancing?",
+                "url": "https://www.cloudflare.com/learning/performance/what-is-load-balancing/",
+                "why": "شرح مبسط لخوارزميات وأنواع الموازنة.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "Cloudflare Learning: What is a CDN?",
+                "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/",
+                "why": "كيف يخفض CDN الكمون ويخفف الحمل عن الأصل.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "Alex Xu, System Design Interview Chapter 1: Scale from zero to millions of users",
+                "url": "https://bytebytego.com/courses/system-design-interview",
+                "why": "تطبيق الأدوات على مسار تحجيم تدريجي.",
+                "minutes": 45,
+                "kind": "link"
+              }
+            ],
+            "problems": [],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
+            "id": "sys.build.http",
+            "title": "مشروع: HTTP/1.1 server من الـ sockets",
+            "goal": "بناء خادم HTTP/1.1 من sockets بدون مكتبات جاهزة يدعم keep-alive وملفات ثابتة وتزامنًا.",
+            "prerequisites": [
+              "sys.net.scale"
+            ],
+            "learn": "RFC 9112: صيغة request line وheaders وcontent-length وchunked، persistent connections، status codes؛ نماذج التزامن: thread-per-connection، thread pool، أو epoll/kqueue event loop، ومخاطر path traversal.",
+            "apply": "milestones: (1) استقبال GET وإرجاع 200 ثابتًا، (2) تحليل request line وheaders بدقة مع 400 للمشوّه، (3) خدمة ملفات ثابتة مع content-type وETag و404، (4) keep-alive مع timeout، (5) concurrency بـ thread pool أو event loop، (6) حماية من ../ وحدود حجم الـ headers. Tests: curl وab/wrk على 100 اتصال متزامن بلا أخطاء، اختبار pipelined requests، اختبار path traversal يعيد 403 أو 404، اختبار request مجزأ على عدة packets. Stretch: دعم POST مع body، أو chunked responses، أو TLS عبر OpenSSL، أو HTTP/2 مبسط.",
+            "recall": "كيف تعرف نهاية الـ request؟ متى تغلق الاتصال؟ كيف تمنع قراءة ملفات خارج الجذر؟",
+            "evidence": "مستودع يبني ويمرر اختبارات curl/wrk الموثقة، مع قياس طلبات/ثانية قبل وبعد التزامن وREADME بالمفاضلات.",
+            "resources": [
+              {
+                "title": "RFC 9112: HTTP/1.1",
+                "url": "https://www.rfc-editor.org/rfc/rfc9112",
+                "why": "المواصفة الرسمية لصيغة الرسائل والاتصالات المستمرة.",
+                "minutes": 60,
+                "kind": "link"
+              },
+              {
+                "title": "Beej Guide to Network Programming",
+                "url": "https://beej.us/guide/bgnet/",
+                "why": "مرجع sockets أثناء البناء.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "CodeCrafters: Build your own HTTP server (اختياري)",
+                "url": "https://codecrafters.io/challenges/http-server",
+                "why": "تحدي بمراحل واختبارات؛ بعض المحتوى مدفوع.",
+                "minutes": 90,
+                "kind": "link"
+              },
+              {
+                "title": "roadmap.sh: Backend projects (اختياري)",
+                "url": "https://roadmap.sh/backend/projects",
+                "why": "أفكار مشاريع backend للتوسع.",
+                "minutes": 15,
+                "kind": "link"
+              }
+            ],
+            "problems": [],
+            "minutes": 180,
+            "sessionScope": "تقدير محتوى الجلسة: 180 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
             "id": "sys.ddia.tradeoffs",
             "title": "DDIA 1: Trade-offs في معمارية البيانات",
             "goal": "التفريق بين OLTP وOLAP وبين single-node وdistributed قبل اختيار أداة.",
             "prerequisites": [
-              "sys.review.os"
+              "sys.build.http"
             ],
             "learn": "DDIA 2e الفصل 1: Analytical vs Operational Systems، Cloud vs Self-Hosting، Distributed vs Single-Node Systems، Data Systems, Law, and Society (قراءة سريعة).",
             "apply": "صنّف مكونات مشروع الحجز (Laravel/MySQL/Redis/queue) إلى operational/analytical، واكتب سطرين يبرران بقاء النظام على node واحدة الآن.",
@@ -30433,11 +32114,63 @@
             "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
           },
           {
+            "id": "sys.build.kv",
+            "title": "مشروع: خادم KV شبيه Redis بـ C++",
+            "goal": "بناء خادم key-value بـ C++ يتحدث RESP ويدعم GET/SET/DEL/EXPIRE مع append-only persistence.",
+            "prerequisites": [
+              "sys.xu.kv"
+            ],
+            "learn": "RESP: أنواع Simple Strings وErrors وIntegers وBulk Strings وArrays؛ أمر SET/GET/DEL/EXPIRE/TTL؛ انقضاء الصلاحية (lazy مقابل active)؛ AOF: كتابة كل أمر مغيّر وfsync policy وإعادة التشغيل بإعادة تنفيذ السجل وrewrite؛ استخدم ما تعلمته من Alex Xu عن KV وDDIA عن storage.",
+            "apply": "milestones: (1) TCP server يرد PONG لـ PING، (2) parser لـ RESP arrays/bulk strings مع حدود الرسائل، (3) GET/SET/DEL في hash map، (4) EXPIRE/TTL بانقضاء lazy ثم مؤقّت active، (5) AOF يسجّل الأوامر المغيّرة ويعيد تحميلها عند التشغيل، (6) عدة عملاء بـ epoll/kqueue أو threads. Tests: اتصال redis-cli وتنفيذ 20 أمرًا، اختبار إعادة تشغيل يستعيد البيانات، اختبار انقضاء الصلاحية، اختبار رسائل مجزأة، وقياس redis-benchmark مقارنًا بـ Redis الحقيقي. Stretch: AOF rewrite/compaction، أو RDB snapshot، أو أمر SCAN، أو LRU eviction.",
+            "recall": "لماذا Bulk String بطول مسبق؟ ما فرق lazy وactive expiry؟ ما كلفة fsync لكل أمر؟",
+            "evidence": "مستودع C++ بـ CMake وCTest يمرر اختبارات RESP وTTL وإعادة التشغيل، مع نتيجة redis-benchmark وREADME بالمفاضلات.",
+            "resources": [
+              {
+                "title": "Redis protocol specification (RESP)",
+                "url": "https://redis.io/docs/latest/develop/reference/protocol-spec/",
+                "why": "المواصفة الرسمية للصيغة التي ستحللها.",
+                "minutes": 45,
+                "kind": "link"
+              },
+              {
+                "title": "Redis persistence (AOF/RDB)",
+                "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
+                "why": "كيف يوازن Redis بين AOF وRDB وfsync policy.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "Alex Xu, System Design Interview Chapter 6: Design a key-value store",
+                "url": "https://bytebytego.com/courses/system-design-interview",
+                "why": "تذكير بمفاضلات التخزين قبل بناء النسخة المحلية.",
+                "minutes": 45,
+                "kind": "link"
+              },
+              {
+                "title": "CodeCrafters: Build your own Redis (اختياري)",
+                "url": "https://codecrafters.io/challenges/redis",
+                "why": "تحدي بمراحل واختبارات؛ بعض المحتوى مدفوع.",
+                "minutes": 120,
+                "kind": "link"
+              },
+              {
+                "title": "roadmap.sh: Backend projects (اختياري)",
+                "url": "https://roadmap.sh/backend/projects",
+                "why": "أفكار مشاريع backend للتوسع.",
+                "minutes": 15,
+                "kind": "link"
+              }
+            ],
+            "problems": [],
+            "minutes": 180,
+            "sessionScope": "تقدير محتوى الجلسة: 180 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
             "id": "sys.xu.idurl",
             "title": "Alex Xu 7–8: Unique ID وURL shortener",
             "goal": "تصميم مولد معرفات موزع ومختصر روابط.",
             "prerequisites": [
-              "sys.xu.kv"
+              "sys.build.kv"
             ],
             "learn": "Alex Xu الفصل 7 (Design A Unique ID Generator In Distributed Systems: multi-master، UUID، ticket server، Snowflake) والفصل 8 (Design A URL Shortener: hash+collision، base62، 301 vs 302).",
             "apply": "نفذ مولد Snowflake مبسط واختبر تفرد IDs تحت 4 خيوط؛ وصمم جدول short links مع unique constraint.",
@@ -33086,7 +34819,8 @@
         "gate": [
           "7/10 مسائل medium جديدة في جلسات 45 دقيقة، مع 3 coding mocks و2 system/design mocks.",
           "حضّر 6 قصص STAR صادقة مع الأثر والقيود والتعلم، واشرح مشروع الحجز بالإنجليزية.",
-          "في mock واحد على الأقل، اطلب توضيح المتطلبات وناقش بدائل واختبر الحالات الحدية."
+          "في mock واحد على الأقل، اطلب توضيح المتطلبات وناقش بدائل واختبر الحالات الحدية.",
+          "غطِّ قيم وثقافة كل شركة مستهدفة (Amazon وGoogle وMeta وApple وNetflix وMicrosoft) بقصص مربوطة في بنك القصص، مع AI behavioral mock واحد على الأقل بدرجة 3 أو أكثر لكل شركة، وجولة برمجة بمساعدة AI واحدة موثقة."
         ],
         "sources": [
           {
@@ -33652,11 +35386,62 @@
             "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
           },
           {
+            "id": "int.ai.coding",
+            "title": "مقابلة البرمجة بمساعدة AI (Meta 2026)",
+            "goal": "التدرب على جولة البرمجة بمساعدة AI: 60 دقيقة داخل CoderPad مع مساعد AI، مع التحقق من ناتجه واختباره وشرح المفاضلات.",
+            "prerequisites": [
+              "int.mock.coding3"
+            ],
+            "learn": "الجولة (كما أعلنت عنها Meta لعام 2026): 60 دقيقة، AI مدمج في CoderPad؛ يقيس التقييم قدرتك على صياغة prompt واضح، قراءة الناتج نقديًا، اكتشاف الأخطاء، كتابة الاختبارات، وتحمل مسؤولية الكود النهائي؛ ليس الهدف أن يحل AI بدلًا عنك.",
+            "apply": "في بيئة بسيطة (محرر مع مساعد AI) حل مسألتين بمدة 60 دقيقة: ابدأ بـ prompt يحدد القيود والأمثلة، اقرأ ناتج AI سطرًا سطرًا، اكتب اختبارات حدية تكسره، صحّح، ثم اشرح بصوت عالٍ التعقيد والبدائل ولماذا قبلت أو رفضت اقتراحه. سجل شاشتك وصوتك.",
+            "recall": "ما الذي طلبته من AI ولماذا؟ ما الخطأ الذي اكتشفته فيه؟ ما الحالات الحدية التي اختبرتها قبل الاعتماد على الحل؟",
+            "evidence": "تسجيل أو سجل لجلسة 60 دقيقة: الـ prompts المستخدمة، أخطاء AI المكتشفة، اختبارات الحالات الحدية، وقائمة المفاضلات المشروحة لكل مسألة.",
+            "resources": [
+              {
+                "title": "Tech Interview Handbook: coding interview prep",
+                "url": "https://www.techinterviewhandbook.org/coding-interview-prep/",
+                "why": "منهج المقابلة التقليدي الذي ما زال أساس الجولة حتى مع AI.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "CoderPad sandbox",
+                "url": "https://coderpad.io/sandbox/",
+                "why": "بيئة CoderPad المجانية لتدريب نفس واجهة الجولة.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "Meta Careers (الرسمية)",
+                "url": "https://www.metacareers.com/",
+                "why": "تحقق من تفاصيل الجولة الحالية في الموقع الرسمي لأنها قد تتغير.",
+                "minutes": 15,
+                "kind": "link"
+              }
+            ],
+            "problems": [
+              [
+                "lc",
+                "tweet-counts-per-frequency",
+                "Tweet Counts Per Frequency",
+                "تصميم بنية مع bucketing بالوقت؛ مناسبة لتطوير الحل على مراحل مع AI واختباره."
+              ],
+              [
+                "lc",
+                "my-calendar-iii",
+                "My Calendar III",
+                "sweep line أو ordered map للحد الأقصى للتداخل؛ تحقق من اقتراحات AI عبر اختبارات حدية."
+              ]
+            ],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
             "id": "int.design",
             "title": "تصميم النظام: إطار الإجابة",
             "goal": "تقديم تصميم أولي واضح ثم توسيعه وفق متطلبات إضافية.",
             "prerequisites": [
-              "int.mock.coding3"
+              "int.ai.coding"
             ],
             "learn": "إطار ثابت: requirements (functional/non-functional)، تقدير الحمل، API، schema، high-level design، bottlenecks، failure modes، tradeoffs؛ DDIA اختياري.",
             "apply": "صمّم على الورق نظام URL shortener بالإطار نفسه وبالإنجليزية بصوت عالٍ؛ اسأل عن الحمل والاتساق قبل الرسم.",
@@ -33752,11 +35537,87 @@
             "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
           },
           {
+            "id": "int.design.deepdive",
+            "title": "تصميم عميق لمستوى L4: التقدير والمفاضلات والفشل",
+            "goal": "الوصول إلى عمق L4/E4/SDE II: تقدير سعة مبرر، مفاضلات صريحة، وتحليل أنماط الفشل لمكوّن واحد.",
+            "prerequisites": [
+              "int.design.mock2"
+            ],
+            "learn": "اختر مكوّنًا من تصميم سابق (مثل التخزين أو الـ queue أو الـ cache) وعمّقه: تقدير QPS والتخزين والعرض الترددي (back-of-envelope) بأرقام، مقارنة خيارين بجدول مفاضلات، ثم failure modes: ماذا لو سقطت العقدة، تأخر النسخ، تكرار الرسائل، hot key.",
+            "apply": "اكتب وثيقة صفحتين لمكوّن واحد: تقدير السعة بالأرقام والفرضيات، جدول مفاضلات (consistency مقابل availability، latency مقابل cost)، وخمسة أنماط فشل بخطة اكتشاف وتعافٍ؛ ثم اشرحها بالإنجليزية في 15 دقيقة.",
+            "recall": "كيف حسبت عدد الخوادم؟ ما أكبر مفاضلة قبلتها ولماذا؟ كيف يكتشف النظام الفشل ويتعافى؟",
+            "evidence": "وثيقة صفحتين بتقدير سعة مرقّم وجدول مفاضلات وخمسة failure modes مع تسجيل شرح 15 دقيقة.",
+            "resources": [
+              {
+                "title": "System Design Primer",
+                "url": "https://github.com/donnemartin/system-design-primer",
+                "why": "ملخصات مجانية لتقدير السعة والمفاضلات ومكونات النظام.",
+                "minutes": 60,
+                "kind": "link"
+              },
+              {
+                "title": "Tech Interview Handbook: system design",
+                "url": "https://www.techinterviewhandbook.org/system-design/",
+                "why": "إطار الإجابة وما يُتوقع عند مستوى L4.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "DDIA 2e (اختياري)",
+                "url": "https://dataintensive.net/",
+                "why": "فصول الأنظمة الموزعة لتعميق أنماط الفشل.",
+                "minutes": 60,
+                "kind": "link"
+              }
+            ],
+            "problems": [],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
+            "id": "int.design.mock3",
+            "title": "Design mock 3: تصميم بعمق L4",
+            "goal": "تصميم جديد بمعايير L4: تقدير سعة وتحليل مفاضلات وأنماط فشل أمام مقابِل.",
+            "prerequisites": [
+              "int.design.deepdive"
+            ],
+            "learn": "طبّق ما كتبته في الجلسة العميقة على تصميم غير مألوف (مثل chat أو news feed أو file storage)؛ ابدأ بالمتطلبات ثم الحمل ثم التصميم العام ثم تعمق في مكوّن يختاره المقابِل.",
+            "apply": "أجرِ mock ثالثًا (45–60 دقيقة) مع شخص أو مسجّلًا نفسك؛ اطلب ملاحظات محددة على التقدير والمفاضلات والـ failure modes، وقارنه بـ mock 1 و2.",
+            "recall": "ما تقديري للحمل وكيف أثر على التصميم؟ ما أضعف نقطة في تصميمي إن سقط أحد المكونات؟",
+            "evidence": "سجل mock 3: رسم، أرقام السعة، مفاضلات، failure modes، ملاحظات المقابِل ومقارنة بالـ mocks السابقة.",
+            "resources": [
+              {
+                "title": "interviewing.io",
+                "url": "https://interviewing.io/",
+                "why": "محاكاة تصميم مع مقابِل ذي خبرة.",
+                "minutes": 60,
+                "kind": "link"
+              },
+              {
+                "title": "Pramp mock interviews",
+                "url": "https://www.pramp.com/",
+                "why": "بديل بمقابِل نظير.",
+                "minutes": 60,
+                "kind": "link"
+              },
+              {
+                "title": "Tech Interview Handbook: system design",
+                "url": "https://www.techinterviewhandbook.org/system-design/",
+                "why": "قائمة مراجعة قبل الجلسة.",
+                "minutes": 20,
+                "kind": "link"
+              }
+            ],
+            "problems": [],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
             "id": "int.stories",
             "title": "قصص STAR: المسودات الأولى",
             "goal": "تحديد القصص الصادقة وصياغة مسودات واضحة.",
             "prerequisites": [
-              "int.design.mock2"
+              "int.design.mock3"
             ],
             "learn": "استخدم Situation, Task, Action, Result؛ اذكر ما قمت به أنت وأثرًا يمكن الدفاع عنه؛ أنواع الأسئلة: ownership وconflict وfailure وambiguity وlearning وimpact.",
             "apply": "اكتب 6–8 مسودات قصص حقيقية من مشاريعك وتعلمك، كل واحدة في نصف صفحة، ثم صنفها بحسب نوع السؤال.",
@@ -33845,11 +35706,317 @@
             "sessionScope": "تقدير محتوى الجلسة: 120 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
           },
           {
+            "id": "int.company.amazon",
+            "title": "Amazon: مبادئ القيادة الـ16 وقصصك",
+            "goal": "ربط قصصك الصادقة بمبادئ Amazon Leadership Principles وإثبات الجاهزية بـ mock سلوكي مُقيَّم.",
+            "prerequisites": [
+              "int.behavioral.mock"
+            ],
+            "learn": "اقرأ الـ16 Leadership Principles من الصفحة الرسمية (Customer Obsession، Ownership، Dive Deep، Bias for Action، Deliver Results ...)؛ لكل مبدأ اكتب سؤالًا متوقعًا ومؤشرًا على إجابة قوية، مع التركيز على data وmetrics وownership عند مستوى SDE II.",
+            "apply": "في بنك القصص (Story bank) بالتطبيق اربط كل قصة STAR بمبدأين على الأقل بحيث تغطي المبادئ الستة عشر دون تكرار القصة نفسها أكثر من مرتين؛ ثم أجرِ AI behavioral mock واحدًا في التطبيق بإطار Amazon واستعد لأسئلة المتابعة؛ وأخيرًا حل مجموعة coding قصيرة من مسألتين بمؤقّت 45 دقيقة لكل منهما.",
+            "recall": "ما أقوى قصة لـ Ownership وDive Deep؟ ما الأثر الرقمي لكل قصة؟ ما مبدأ لا تغطيه أي قصة؟",
+            "evidence": "جدول تغطية المبادئ الـ16 بالقصص في بنك القصص + نتيجة AI behavioral mock بدرجة 3 أو أكثر (مع الملاحظات) + جدول المسألتين (الزمن، النمط، النتيجة).",
+            "resources": [
+              {
+                "title": "Amazon Leadership Principles (الرسمية)",
+                "url": "https://www.amazon.jobs/en/principles",
+                "why": "المصدر الرسمي للمبادئ الستة عشر؛ استخدمه لصياغة قصصك لا لحفظ إجابات.",
+                "minutes": 45,
+                "kind": "link"
+              },
+              {
+                "title": "Amazon SDE II interview prep",
+                "url": "https://amazon.jobs/content/en/how-we-hire/sde-ii-interview-prep",
+                "why": "أمثلة SDE II من Amazon: coding وsystem design والسلوك.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "Tech Interview Handbook: behavioral interview",
+                "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+                "why": "أسئلة سلوكية وكيف تُقيَّم إجاباتك.",
+                "minutes": 30,
+                "kind": "link"
+              }
+            ],
+            "problems": [
+              [
+                "lc",
+                "search-suggestions-system",
+                "Search Suggestions System",
+                "trie أو binary search على قائمة مرتبة لاقتراحات البحث، سؤال شائع بنكهة Amazon."
+              ],
+              [
+                "lc",
+                "number-of-recent-calls",
+                "Number of Recent Calls",
+                "queue كنافذة زمنية منزلقة؛ مسألة تصميم صغيرة لشرح التعقيد."
+              ]
+            ],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
+            "id": "int.company.google",
+            "title": "Google: Googleyness وLeadership وقصصك",
+            "goal": "تغطية Googleyness & Leadership وربط قصصك بها وإثبات الجاهزية بـ mock سلوكي مُقيَّم.",
+            "prerequisites": [
+              "int.company.amazon"
+            ],
+            "learn": "اقرأ صفحة Google عن كيفية التوظيف: التفكير العام (general cognitive ability)، role-related knowledge، Leadership، وGoogleyness (التواضع، التعاون، راحة الغموض، التركيز على المستخدم)؛ لكل سمة اكتب مثالًا من تجربتك الصادقة.",
+            "apply": "اربط في بنك القصص قصصًا بسمات Googleyness وLeadership (ambiguity، collaboration، feedback، emergent leadership)؛ أجرِ AI behavioral mock واحدًا بإطار Google؛ ثم حل مسألتين coding بمؤقّت مع شرح الحل بصوت عالٍ والتركيز على البدائل والتعقيد.",
+            "recall": "متى قدت دون سلطة رسمية؟ كيف تعاملت مع غموض المتطلبات؟ ما تغذية راجعة غيّرت سلوكي؟",
+            "evidence": "جدول تغطية Googleyness وLeadership بالقصص + نتيجة AI behavioral mock بدرجة 3 أو أكثر + جدول المسألتين.",
+            "resources": [
+              {
+                "title": "Google: how we hire (الرسمية)",
+                "url": "https://www.google.com/about/careers/applications/how-we-hire/",
+                "why": "الصفحة الرسمية لمراحل المقابلة وما يُقاس في كل مرحلة.",
+                "minutes": 40,
+                "kind": "link"
+              },
+              {
+                "title": "Tech Interview Handbook: behavioral interview",
+                "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+                "why": "صياغة إجابات سلوكية قابلة للقياس.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "Tech Interview Handbook: coding interview prep",
+                "url": "https://www.techinterviewhandbook.org/coding-interview-prep/",
+                "why": "منهج الحل والتواصل في المقابلة البرمجية.",
+                "minutes": 30,
+                "kind": "link"
+              }
+            ],
+            "problems": [
+              [
+                "lc",
+                "kth-smallest-element-in-a-sorted-matrix",
+                "Kth Smallest Element in a Sorted Matrix",
+                "binary search على القيمة أو heap؛ قارن بين حلين وبرر الاختيار كما يتوقع Google."
+              ],
+              [
+                "lc",
+                "shortest-bridge",
+                "Shortest Bridge",
+                "DFS لتحديد الجزيرة ثم multi-source BFS لأقصر جسر؛ دمج نمطين في مسألة واحدة."
+              ]
+            ],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
+            "id": "int.company.meta",
+            "title": "Meta: إشارات التقييم وقصصك",
+            "goal": "فهم إشارات Meta في المقابلة السلوكية (Move Fast، Focus on Impact، Be Direct، Build Social Value) وربط قصصك بها.",
+            "prerequisites": [
+              "int.company.google"
+            ],
+            "learn": "اقرأ ما تنشره Meta عن المقابلات: الإشارات (signals) مثل التعامل مع الغموض، القيادة بالتأثير، التواصل المباشر، وتحمل الصراع؛ ركز على الأثر المقاس وسرعة التنفيذ بجودة.",
+            "apply": "اربط قصصك في بنك القصص بإشارات Meta (conflict resolution، growing continuously، embracing ambiguity، driving results)؛ أجرِ AI behavioral mock واحدًا بإطار Meta؛ ثم حل مسألتين coding بسرعة وبشرح مباشر دون إطالة.",
+            "recall": "ما قصتي عن صراع حُلّ بصراحة واحترام؟ ما الأثر المقاس؟ كيف أكون مباشرًا دون حدة؟",
+            "evidence": "جدول إشارات Meta بالقصص + نتيجة AI behavioral mock بدرجة 3 أو أكثر + جدول المسألتين مع النمط والزمن.",
+            "resources": [
+              {
+                "title": "Meta Careers (الرسمية)",
+                "url": "https://www.metacareers.com/",
+                "why": "الموقع الرسمي: صفحات الاستعداد للمقابلات والقيم والأدوار.",
+                "minutes": 40,
+                "kind": "link"
+              },
+              {
+                "title": "Tech Interview Handbook: behavioral interview",
+                "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+                "why": "نماذج أسئلة وإجابات سلوكية.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "NeetCode practice",
+                "url": "https://neetcode.io/practice",
+                "why": "مسائل بإيقاع سريع للتدريب على سرعة Meta.",
+                "minutes": 45,
+                "kind": "link"
+              }
+            ],
+            "problems": [
+              [
+                "lc",
+                "custom-sort-string",
+                "Custom Sort String",
+                "counting أو sort بمفتاح مخصص؛ مسألة نصوص قصيرة تُحل بسرعة ويُشرح الاختيار بوضوح."
+              ],
+              [
+                "lc",
+                "vertical-order-traversal-of-a-binary-tree",
+                "Vertical Order Traversal of a Binary Tree",
+                "BFS مع إحداثيات وفرز؛ يختبر دقة قواعد الترتيب والحالات الحدية."
+              ]
+            ],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
+            "id": "int.company.apple",
+            "title": "Apple: الحرفية والتعاون وقصصك",
+            "goal": "ربط قصصك بقيم Apple في الحرفية (craftsmanship) والتعاون والاهتمام بالتفاصيل وتجربة المستخدم.",
+            "prerequisites": [
+              "int.company.meta"
+            ],
+            "learn": "اقرأ صفحة Apple Careers وما تقوله عن الفرق والتعاون والخصوصية والجودة؛ جهّز أمثلة على اهتمامك بالتفاصيل، وتعاونك عبر الفرق، وقرارات رفضت فيها حلًا سريعًا لصالح الجودة.",
+            "apply": "اربط في بنك القصص قصصًا بالحرفية والتعاون وتحمل المسؤولية الفنية والخصوصية؛ أجرِ AI behavioral mock واحدًا بإطار Apple؛ ثم حل مسألتين coding بتركيز على نظافة الكود والحالات الحدية.",
+            "recall": "متى حسّنت جودة شيء لا يراه المستخدم؟ كيف تتعاون مع من يخالفك الرأي؟ ما تفصيلة أنقذت المشروع؟",
+            "evidence": "جدول تغطية الحرفية والتعاون بالقصص + نتيجة AI behavioral mock بدرجة 3 أو أكثر + جدول المسألتين مع اختبارات للحالات الحدية.",
+            "resources": [
+              {
+                "title": "Apple Careers (الرسمية)",
+                "url": "https://www.apple.com/careers/us/",
+                "why": "الصفحة الرسمية عن الفرق والقيم وطبيعة العمل.",
+                "minutes": 40,
+                "kind": "link"
+              },
+              {
+                "title": "Tech Interview Handbook: behavioral interview",
+                "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+                "why": "هيكلة إجابات القصص بوضوح.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "Tech Interview Handbook: coding interview prep",
+                "url": "https://www.techinterviewhandbook.org/coding-interview-prep/",
+                "why": "مراجعة نظافة الكود واختبار الحالات الحدية.",
+                "minutes": 30,
+                "kind": "link"
+              }
+            ],
+            "problems": [
+              [
+                "lc",
+                "spiral-matrix-ii",
+                "Spiral Matrix II",
+                "محاكاة مع حدود متحركة؛ حرفية في التعامل مع الحالات الحدية دون أخطاء off-by-one."
+              ],
+              [
+                "lc",
+                "lfu-cache",
+                "LFU Cache",
+                "تصميم بنية بعمليات O(1) بخرائط وقوائم مترابطة؛ يختبر الحرفية في التصميم والتنفيذ."
+              ]
+            ],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
+            "id": "int.company.netflix",
+            "title": "Netflix: مذكرة الثقافة وقصصك",
+            "goal": "قراءة Netflix Culture Memo بعمق وربط قصصك بقيمها: Freedom and Responsibility وCandor وContext not Control.",
+            "prerequisites": [
+              "int.company.apple"
+            ],
+            "learn": "اقرأ الـ culture memo الرسمية: judgment، selflessness، courage، communication، inclusion، integrity، passion، innovation، curiosity؛ افهم مفهوم keeper test والفرق بين الحرية والمسؤولية، وجهّز أمثلة على قرارات اتخذتها بسياق لا بتعليمات.",
+            "apply": "اربط قصصك في بنك القصص بقيم المذكرة (candid feedback، ownership عالٍ، قرار مستقل بسياق ناقص)؛ أجرِ AI behavioral mock واحدًا بإطار Netflix؛ ثم حل مسألتي تصميم بنية بيانات بكلفة O(1) أو O(log n) مع شرح المفاضلات.",
+            "recall": "متى أعطيت أو تلقيت feedback صريحًا؟ ما قرار اتخذته بمسؤولية دون موافقة مسبقة؟ كيف أشرح مفهوم keeper test بأمانة؟",
+            "evidence": "ملخص كل قيمة في المذكرة بمثال من قصصك + نتيجة AI behavioral mock بدرجة 3 أو أكثر + جدول المسألتين.",
+            "resources": [
+              {
+                "title": "Netflix Culture (الرسمية)",
+                "url": "https://jobs.netflix.com/culture",
+                "why": "المصدر الرسمي لمذكرة الثقافة؛ اقرأها كاملة لا ملخصاتها.",
+                "minutes": 60,
+                "kind": "link"
+              },
+              {
+                "title": "Netflix Jobs",
+                "url": "https://jobs.netflix.com/",
+                "why": "الأدوار الحالية وصفحات الفرق والقيم.",
+                "minutes": 20,
+                "kind": "link"
+              },
+              {
+                "title": "Tech Interview Handbook: behavioral interview",
+                "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+                "why": "صياغة الإجابات بصدق ووضوح.",
+                "minutes": 30,
+                "kind": "link"
+              }
+            ],
+            "problems": [
+              [
+                "lc",
+                "design-a-food-rating-system",
+                "Design a Food Rating System",
+                "heap أو sorted set مع lazy deletion؛ تصميم نظام ترتيب بتحديثات متكررة."
+              ],
+              [
+                "lc",
+                "insert-delete-getrandom-o1-duplicates-allowed",
+                "Insert Delete GetRandom O(1) - Duplicates allowed",
+                "hash map من مجموعات الفهارس مع مصفوفة؛ O(1) مع تكرار القيم."
+              ]
+            ],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
+            "id": "int.company.microsoft",
+            "title": "Microsoft: عقلية النمو وقصصك",
+            "goal": "ربط قصصك بقيم Microsoft: growth mindset وrespect وintegrity وaccountability والتعاون بين الفرق.",
+            "prerequisites": [
+              "int.company.netflix"
+            ],
+            "learn": "اقرأ صفحات Microsoft Careers عن الثقافة والقيم: growth mindset (learn-it-all مقابل know-it-all)، diversity and inclusion، One Microsoft؛ جهّز أمثلة على التعلم من الفشل وطلب المساعدة وتطوير الآخرين.",
+            "apply": "اربط في بنك القصص قصصًا بعقلية النمو (تعلم من فشل، feedback، مهارة جديدة) والتعاون وتحمل المسؤولية؛ أجرِ AI behavioral mock واحدًا بإطار Microsoft؛ ثم حل مسألتين coding واشرح كيف تحسنت الإجابة بعد تلميح.",
+            "recall": "ما أكبر فشل علّمني؟ كيف طلبت مساعدة؟ كيف علّمت زميلًا شيئًا جديدًا؟",
+            "evidence": "جدول تغطية growth mindset والقيم بالقصص + نتيجة AI behavioral mock بدرجة 3 أو أكثر + جدول المسألتين.",
+            "resources": [
+              {
+                "title": "Microsoft Careers (الرسمية)",
+                "url": "https://careers.microsoft.com/",
+                "why": "الصفحة الرسمية عن الثقافة والأدوار وعملية التوظيف.",
+                "minutes": 40,
+                "kind": "link"
+              },
+              {
+                "title": "Tech Interview Handbook: behavioral interview",
+                "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+                "why": "أسئلة التعلم من الفشل والتعاون.",
+                "minutes": 30,
+                "kind": "link"
+              },
+              {
+                "title": "Tech Interview Handbook: coding interview prep",
+                "url": "https://www.techinterviewhandbook.org/coding-interview-prep/",
+                "why": "مراجعة منهج الحل والتواصل.",
+                "minutes": 30,
+                "kind": "link"
+              }
+            ],
+            "problems": [
+              [
+                "lc",
+                "flatten-nested-list-iterator",
+                "Flatten Nested List Iterator",
+                "stack أو DFS كمؤشر كسول؛ تصميم iterator نظيف."
+              ],
+              [
+                "lc",
+                "validate-ip-address",
+                "Validate IP Address",
+                "تحليل نصوص بحالات حدية كثيرة؛ يختبر الدقة وأسلوب التقسيم إلى حالات."
+              ]
+            ],
+            "minutes": 150,
+            "sessionScope": "تقدير محتوى الجلسة: 150 دقيقة؛ أوقات المؤقّت تتبع تقسيمك في الإعدادات."
+          },
+          {
             "id": "int.project",
             "title": "عرض المشروع والتواصل",
             "goal": "شرح حجز المورد من المستخدم إلى قاعدة البيانات والتعافي.",
             "prerequisites": [
-              "int.behavioral.mock"
+              "int.company.microsoft"
             ],
             "learn": "تدرب على architecture narrative، demo flow، tradeoffs، metric/performance وحدود العمل.",
             "apply": "قدم عرض 10 دقائق بالإنجليزية ثم أجب عن 10 أسئلة متابعة؛ سجل نقاط الغموض.",

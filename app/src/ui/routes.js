@@ -22,6 +22,8 @@ export function normalizeUiPatch(patch) {
 }
 
 const seg = s => { try { return decodeURIComponent(s); } catch { return s; } };
+/** Push depth inside practice: 0 root, 1 FAANG readiness list, 2 a company page. */
+export const interviewDepth = ui => (ui.interview ? (ui.company ? 2 : 1) : 0);
 /** Push depth inside a tab: 0 root, 1 stage page, 2 session preview. */
 export const planDepth = ui => (ui.stage ? (ui.planDay ? 2 : 1) : 0);
 
@@ -37,6 +39,10 @@ export function parseHash(hash = '') {
     return { screen: 'plan', stage: stage || null, planDay: stage && day ? day : null, account: false };
   }
   if (name === 'notes') { const day = Number.parseInt(seg(arg), 10); return { screen: 'notes', noteDay: Number.isFinite(day) ? day : null, account: false }; }
+  if (name === 'practice') {
+    const [sub, company] = arg.split('/').map(x => seg(x));
+    return sub === 'interview' ? { screen: 'practice', interview: true, company: company || null, account: false } : { screen: 'practice', interview: false, company: null, account: false };
+  }
   if (TAB_IDS.includes(name)) return { screen: name, account: false };
   return null;
 }
@@ -46,6 +52,7 @@ export function formatHash(ui) {
   if (ui.account) return '#/account';
   switch (ui.screen) {
     case 'plan': return ui.stage ? '#/plan/' + encodeURIComponent(ui.stage) + (ui.planDay ? '/' + encodeURIComponent(ui.planDay) : '') : '#/plan';
+    case 'practice': return ui.interview ? '#/practice/interview' + (ui.company ? '/' + encodeURIComponent(ui.company) : '') : '#/practice';
     case 'study': return ui.viewDay != null ? '#/study/' + ui.viewDay : '#/study';
     case 'notes': return ui.noteDay != null ? '#/notes/' + ui.noteDay : '#/notes';
     default: return '#/' + (TAB_IDS.includes(ui.screen) ? ui.screen : 'today');

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { DEFAULT_BLOCKS } from '../game/plan.js';
 import { today } from '../game/dates.js';
 import { blankPractice } from '../game/practice.js';
+import { migrateLegacyStories } from '../game/stories.js';
 import { cardFromLegacy } from '../game/fsrs-core.js';
 import { normalizeUiPatch } from '../ui/routes.js';
 
@@ -61,6 +62,7 @@ export function upgrade(x) {
   out.retry = { ...(out.retry || {}) };
   for (const [k, r] of Object.entries(out.retry)) out.retry[k] = withCard({ ...r, attempts: r.attempts || [] });
   for (const [k, e] of Object.entries(out.practice.log)) out.practice.log[k] = withCard(e);
+  migrateLegacyStories(out.practice);
   out.mistakes = { ...(x.mistakes || {}) };
   return out;
 }

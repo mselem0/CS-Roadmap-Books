@@ -3,6 +3,7 @@
 import { addDays, diffDays } from './dates.js';
 import { currentDay } from './plan.js';
 import { initCard, review, gradeFor, cardFromLegacy, RETIRE_DAYS } from './fsrs-core.js';
+import { storyChecks } from './stories.js';
 
 // Practice rules follow the curriculum's stages, not calendar weeks: the user's current stage
 // (the stage of the first unfinished session) decides the weekly target and which prep rows are "live".
@@ -50,7 +51,7 @@ export const PREP = [
   { id: 'apply', t: 'قدّمت على أول 5 وظايف' },
 ];
 
-export const blankPractice = () => ({ log: {}, mocks: {}, stories: {}, prep: {} });
+export const blankPractice = () => ({ log: {}, mocks: {}, stories: {}, prep: {}, storyBank: {} });
 
 /** 1-based week number of `date` counted in 7-day blocks from the plan start. */
 export function weekOf(start, date) {
@@ -85,10 +86,13 @@ export const weeklyTarget = stageId => PRACTICE.weeklyTargets[stageId] ?? 0;
  * Which parts of the practice layer are relevant at `stageId`. Nothing is locked: `open: false`
  * only means "not recommended yet" and carries the stage title it starts from.
  */
-export function practiceGates(plan, stageId) {
+export function practiceGates(plan, stageId, state = null) {
   const i = stageIdx(plan, stageId), title = id => plan?.curriculum?.stages?.find(s => s.id === id)?.title || '';
   const gate = from => ({ open: i >= 0 && i >= stageIdx(plan, from), from: title(from) });
-  return { target: gate('ds'), mocks: gate(PRACTICE.mockFromStage), behavioral: gate(PRACTICE.storiesFromStage) };
+  const behavioral = gate(PRACTICE.storiesFromStage);
+  // A learner who already wrote a good story is not told to wait for the stage.
+  if (!behavioral.open && goodBankStories(state) > 0) behavioral.open = true;
+  return { target: gate('ds'), mocks: gate(PRACTICE.mockFromStage), behavioral };
 }
 
 const problemUrl = (src, id) => src === 'lc' ? `https://leetcode.com/problems/${id}/` : `https://codeforces.com/problemset/problem/${id.slice(0, -1)}/${id.slice(-1)}`;
@@ -224,12 +228,47 @@ export function problemSummary(state) {
   });
 }
 
-export const mockEntries = state => live(state.practice?.mocks).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+export const MOCK_TYPES = [['coding', 'كود'], ['design', 'تصميم'], ['behavioral', 'سلوكي']];
+/** Mocks newest first; entries from before v2 read as `type: 'coding'`. */
+export const mockEntries = state => live(state.practice?.mocks).map(m => ({ ...m, type: m.type || 'coding' })).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
 export const mockThisWeek = (state, from, to) => mockEntries(state).find(m => m.at >= from && m.at <= to) || null;
 
-export const storyDone = (state, id) => Boolean(state.practice?.stories?.[id]?.done);
+const clampScore = n => (Number.isFinite(+n) && +n >= 1 ? Math.min(4, Math.max(1, Math.round(+n))) : null);
+const mockFields = (input, old = {}) => {
+  const pick = k => (k in input ? input[k] : old[k]);
+  const type = pick('type');
+  return {
+    at: pick('at'), where: pick('where'), note: pick('note'),
+    type: ['coding', 'design', 'behavioral'].includes(type) ? type : (old.type || 'coding'),
+    company: pick('company') || '', score: clampScore(pick('score')), storyId: pick('storyId') || '',
+    feedback: pick('feedback') && typeof pick('feedback') === 'object' ? { ...pick('feedback') } : {},
+  };
+};
+/** Add a mock interview. `u` makes it merge-safe; returns its id. */
+export function logMock(state, input, now = Date.now()) {
+  const bag = ((state.practice ||= {}).mocks ||= {});
+  let id = `mock-${now.toString(36)}`, n = 1;
+  while (bag[id]) id = `mock-${now.toString(36)}-${n++}`;
+  bag[id] = { ...mockFields(input), u: now };
+  return id;
+}
+/** Edit a mock; `u` strictly increases so the edit wins a sync. Returns false for a missing/deleted mock. */
+export function updateMock(state, id, patch, now = Date.now()) {
+  const old = state.practice?.mocks?.[id];
+  if (!old || old.deleted) return false;
+  state.practice.mocks[id] = { ...old, ...mockFields(patch, old), u: Math.max(now, (old.u || 0) + 1) };
+  return true;
+}
+
 export const prepDone = (state, id) => Boolean(state.practice?.prep?.[id]?.done);
-export const behavioralProgress = state => [
-  STORIES.filter(s => storyDone(state, s.id)).length + PREP.filter(p => prepDone(state, p.id)).length,
-  STORIES.length + PREP.length,
-];
+const bankStories = state => Object.values(state?.practice?.storyBank || {}).filter(s => s && !s.deleted);
+const goodBankStories = state => bankStories(state).filter(s => storyChecks(s).score >= 70).length;
+/** A prompt story is done by the legacy flag, or once its migrated bank story scores >= 70. */
+export const storyDone = (state, id) => Boolean(state.practice?.stories?.[id]?.done)
+  || (() => { const s = state.practice?.storyBank?.[`legacy-${id}`]; return Boolean(s && !s.deleted && storyChecks(s).score >= 70); })();
+/** [done, total]: prompt stories (legacy flag or good bank story) + extra good bank stories, capped at the prompts, plus prep items. */
+export const behavioralProgress = state => {
+  const slots = STORIES.filter(s => storyDone(state, s.id)).length;
+  const extra = bankStories(state).filter(s => !(s.id || '').startsWith('legacy-') && storyChecks(s).score >= 70).length;
+  return [Math.min(STORIES.length, slots + extra) + PREP.filter(p => prepDone(state, p.id)).length, STORIES.length + PREP.length];
+};
