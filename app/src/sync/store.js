@@ -15,7 +15,7 @@ const OLD_V4 = 'study-tracker-v4';
 export const blank = () => ({
   version: 6,
   settings: { start: null, blocks: { ...DEFAULT_BLOCKS }, theme: 'system', themeReset: 1, sound: 'soft', muted: true, early: null, pdfMode: 'single', pdfZoom: 1, pdfFilter: 'none', u: 0 },
-  curriculumVersion: 2, assessments: {}, mistakes: {}, timer: null, days: {}, retry: {}, activity: {}, rewards: {}, annotations: {}, practice: blankPractice(), seen: { badges: {}, level: 1, u: 0 },
+  curriculumVersion: 2, assessments: {}, mistakes: {}, cards: {}, lab: { designs: {} }, timer: null, days: {}, retry: {}, activity: {}, rewards: {}, annotations: {}, practice: blankPractice(), seen: { badges: {}, level: 1, u: 0 },
 });
 
 let state = blank(), rev = 0, online = false, dirty = false, saving = false, saveTimer = null;
@@ -64,6 +64,8 @@ export function upgrade(x) {
   for (const [k, e] of Object.entries(out.practice.log)) out.practice.log[k] = withCard(e);
   migrateLegacyStories(out.practice);
   out.mistakes = { ...(x.mistakes || {}) };
+  out.cards = { ...(x.cards || {}) };
+  out.lab = { ...(x.lab || {}), designs: { ...(x.lab?.designs || {}) } };
   return out;
 }
 
@@ -82,9 +84,14 @@ export function merge(remote, local) {
   out.settings = pick(out.settings, local.settings);
   out.timer = pick(out.timer, local.timer);
   out.seen = pick(out.seen, local.seen);
-  for (const bag of ['days', 'retry', 'rewards', 'annotations', 'assessments']) {
+  for (const bag of ['days', 'retry', 'rewards', 'annotations', 'assessments', 'cards']) {
     out[bag] ||= {};
     for (const k of new Set([...Object.keys(out[bag]), ...Object.keys(local[bag] || {})])) out[bag][k] = pick(out[bag][k], local[bag]?.[k]);
+  }
+  out.lab = { designs: { ...(out.lab?.designs || {}) } }; // saved sim designs: later `u` wins, a tombstone (`deleted`) wins ties
+  for (const k of new Set([...Object.keys(out.lab.designs), ...Object.keys(local.lab?.designs || {})])) {
+    const a = out.lab.designs[k], b = local.lab?.designs?.[k];
+    out.lab.designs[k] = !a ? b : !b ? a : (b.u || 0) > (a.u || 0) || ((b.u || 0) === (a.u || 0) && b.deleted) ? b : a;
   }
   out.mistakes ||= {};
   for (const k of new Set([...Object.keys(out.mistakes), ...Object.keys(local.mistakes || {})])) out.mistakes[k] = mergeMistakes(out.mistakes[k], local.mistakes?.[k]);
@@ -115,7 +122,7 @@ export function clearDayProgress(st, n, now = Date.now()) {
 export function clearProgress(st, now = Date.now()) {
   const stamp = Math.max(now, (st.progressReset || 0) + 1);
   st.progressReset = stamp;
-  st.days = {}; st.retry = {}; st.activity = {}; st.mistakes = {}; st.practice = blankPractice();
+  st.days = {}; st.retry = {}; st.activity = {}; st.mistakes = {}; st.cards = {}; st.practice = blankPractice();
   st.assessments = {};
   st.timer = { stopped: true, u: stamp };
   st.seen = { init: true, badges: {}, rewards: {}, level: 1, u: stamp };

@@ -10,11 +10,11 @@ import {
 import { AR, Bx, Icon, fmtDate, toast } from '../lib/ui.jsx';
 import { PLAN } from '../lib/game.js';
 import { LEVELS, pUrl } from '../study/Problems.jsx';
-import { dueReviews, gradeRecall } from '../game/fsrs.js';
+import { dueReviews, gradeRecall, gradeCard, introduceDeck, deckRemaining } from '../game/fsrs.js';
 import { WeakSection, PatternDetail, DrillBody, WeeklyBody } from './PracticeInsights.jsx';
 import { patternName } from '../game/patterns.js';
 import { practiceInfo } from '../game/views.js';
-import { Page, Card, Button, ListSection, ListRow, ProgressRing, Badge, Sheet, SegmentedControl, EmptyState, RouteView } from '../ui/index.js';
+import { Page, Card, Button, ListSection, ListRow, ProgressRing, Badge, Sheet, SegmentedControl, EmptyState, RouteView, lazyView } from '../ui/index.js';
 import { ProgressCard } from './PracticeProgress.jsx';
 import { Interview } from './Interview.jsx';
 import { StoryBank } from './StoryBank.jsx';
@@ -23,6 +23,7 @@ import { readiness, storyList } from '../game/stories.js';
 import { Field, FieldGroup, IconButton } from '../ui/extra.jsx';
 import { openAccount } from '../ui/router.js';
 import '../ui/practice.css';
+const Lab = lazyView(() => import('./Lab.jsx').then(m => m.Lab), 'page');
 export { practiceInfo };
 
 const byDiff = Object.fromEntries(DIFFS);
@@ -62,9 +63,28 @@ function RecallReviewRow({ r }) {
   </li>;
 }
 
+function CardReviewRow({ r }) {
+  const [shown, setShown] = useState(false);
+  const grade = (g, el) => act(st => { gradeCard(st, r.key, g, { now: Date.now() }); }, el);
+  return <li class="pz-review" data-testid="review-card">
+    <div class="pz-review-top"><span class="pz-name"><Bx t={r.name} /></span></div>
+    <div class="pz-chips"><Badge>كروت الأرقام</Badge><Badge tone={r.overdue > 0 ? 'orange' : 'neutral'}>{retrievHint(r)}</Badge></div>
+    {!shown ? <div class="pz-answers"><Button variant="tinted" size="sm" onClick={() => setShown(true)}>اظهر الإجابة</Button></div> : <>
+      <p class="pz-sub" dir="auto"><Latin>{r.answer}</Latin>{r.note ? ` — ${r.note}` : ''}</p>
+      <div class="pz-answers" role="group" aria-label="افتكرتها إزاي؟">{RECALL_GRADES.map(([k, t]) => <Button key={k} variant="tinted" size="sm" onClick={e => { grade(k, e.currentTarget); setShown(false); }}>{t}</Button>)}</div></>}
+  </li>;
+}
+
+function DeckIntro({ state }) {
+  const left = deckRemaining(state, 'latency');
+  if (!left) return null;
+  return <ListSection header="كروت الأرقام"><ListRow icon="plus" tone="plain" title={`ضيف 5 كروت جديدة (${AR(left)} متبقية)`} onClick={e => act(st => { introduceDeck(st, 'latency', 5, { now: Date.now() }); }, e?.currentTarget)} /></ListSection>;
+}
+
 function ReviewRow({ r, state }) {
   const [accepted, setAccepted] = useState(true), [aiHelp, setAiHelp] = useState(false); // accepted defaults ON (solo/hint); fail never counts
   if (r.kind === 'recall') return <RecallReviewRow r={r} />;
+  if (r.kind === 'card') return <CardReviewRow r={r} />;
   const bag = st => (r.source === 'log' ? st.practice.log : st.retry);
   const e = (r.source === 'log' ? state.practice?.log : state.retry)?.[r.key] || {};
   const solve = (level, el) => act(st => {
@@ -93,11 +113,11 @@ function ReviewRow({ r, state }) {
 
 function ReviewList({ state }) {
   const [all, setAll] = useState(false), q = dueReviews(state, PLAN, Date.now());
-  if (!q.length) return <ListSection header="راجع النهارده" footer="مفيش مراجعة مستحقة النهارده."><ListRow icon="check" tone="green" title="خلّصت مراجعات النهارده" /></ListSection>;
-  return <ListSection header={<>راجع النهارده <Badge tone="orange">{AR(q.length)}</Badge></>} footer={q.length > 3 && !all ? 'ابدأ بثلاث مراجعات، والباقي محفوظ. الأضعف تذكرًا أولًا.' : null}>
+  if (!q.length) return <><ListSection header="راجع النهارده" footer="مفيش مراجعة مستحقة النهارده."><ListRow icon="check" tone="green" title="خلّصت مراجعات النهارده" /></ListSection><DeckIntro state={state} /></>;
+  return <><ListSection header={<>راجع النهارده <Badge tone="orange">{AR(q.length)}</Badge></>} footer={q.length > 3 && !all ? 'ابدأ بثلاث مراجعات، والباقي محفوظ. الأضعف تذكرًا أولًا.' : null}>
     {(all ? q : q.slice(0, 3)).map(r => <ReviewRow key={r.kind + r.key} r={r} state={state} />)}
     {q.length > 3 && <ListRow icon="redo" tone="plain" title={all ? 'اعرض أول ثلاث مراجعات' : `اعرض بقية المراجعات (${AR(q.length - 3)})`} onClick={() => setAll(!all)} />}
-  </ListSection>;
+  </ListSection><DeckIntro state={state} /></>;
 }
 
 /* ---------- suggested ---------- */
@@ -275,6 +295,7 @@ function PracticeHome() {
     <Summary info={info} />
     <ProgressCard />
     <ReadinessCard state={state} />
+    <ListSection><ListRow icon="build" title="معمل System Design" subtitle="جرّب تصميمك على محاكي حي واتعلّم إيه اللي بيقع" chevron onClick={() => setUi({ lab: true, labCase: null })} data-testid="lab-entry" /></ListSection>
     <ReviewList state={state} />
     <WeakSection onOpen={setWeak} />
     <Suggested info={info} state={state} onLog={openLog} />
@@ -300,5 +321,6 @@ function PracticeHome() {
 
 export function Practice() {
   useStore();
+  if (ui.lab) return <RouteView k="lab" depth={1}><Lab /></RouteView>;
   return ui.interview ? <RouteView k="interview" depth={1}><Interview /></RouteView> : <PracticeHome />;
 }

@@ -56,7 +56,7 @@ export function weeklySummary(state, plan, weekStart, now) {
   const to = addDays(weekStart, 6), end = now && toDay(now) < to ? toDay(now) : to; // `now` ends the streak early in a running week
   const minutes = Object.entries(state.activity || {}).filter(([d]) => d >= weekStart && d <= to).reduce((n, [, m]) => n + (m || 0), 0);
   const weak = weakestPatterns(patternStats(state, plan), 3);
-  const dueCount = dueReviews(state, plan, to).length;
+  const dueCount = dueReviews(state, plan, to).filter(r => r.kind !== 'card').length;
   return {
     weekStart, weekEnd: to, solved: solvedBetween(state, weekStart, to), minutes, streak: streakDays(state, end),
     weakPatterns: weak.map(w => w.id), dueCount,

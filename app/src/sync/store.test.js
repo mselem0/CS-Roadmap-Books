@@ -87,3 +87,15 @@ describe('curriculum and backup migration', () => {
     expect(merge(reset, old).annotations.a.text).toBe('ink');
   });
 });
+
+describe('lab designs sync', () => {
+  const D = (u, extra = {}) => ({ id: 'a', name: 'x', graph: { nodes: [], edges: [] }, u, ...extra });
+  it('is in blank and upgrade, merges by u and keeps tombstones', () => {
+    expect(blank().lab).toEqual({ designs: {} });
+    expect(upgrade({}).lab).toEqual({ designs: {} });
+    const a = { ...blank(), lab: { designs: { a: D(1), b: D(5) } } }, b = { ...blank(), lab: { designs: { a: D(2, { deleted: true }), c: D(3) } } };
+    for (const m of [merge(a, b), merge(b, a)]) {
+      expect(m.lab.designs.a.deleted).toBe(true); expect(Object.keys(m.lab.designs).sort()).toEqual(['a', 'b', 'c']);
+    }
+  });
+});

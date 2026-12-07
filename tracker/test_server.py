@@ -425,6 +425,71 @@ class ServerTest(unittest.TestCase):
         st, out, _ = self._json_with("behavioral_grade", {"scores": {}}, ctx={**self.IV_CTX, "transcript": []})
         self.assertIn("error", out)
 
+    DG = {"nodes": [{"id": "lb", "type": "lb", "label": "LB"}, {"id": "app", "type": "app", "label": "App"}],
+          "edges": [{"from": "lb", "to": "app"}]}
+
+    def _dg(self, mode, reply, graph=None, **kw):
+        ctx = {"question": "Design X", "transcript": [{"role": "user", "text": "I'd add a cache and a db."}],
+               "graph": graph or self.DG}
+        ctx.update(kw)
+        return self._json_with(mode, reply, ctx=ctx)
+
+    def test_diagram_drops_unknown_type_and_dangling_edge(self):
+        st, out, _ = self._dg("design_diagram", {
+            "add": [{"id": "Redis Cache!", "type": "cache", "label": "Redis"}, {"id": "x", "type": "blockchain", "label": "X"},
+                    {"id": "db", "type": "db", "label": "PG", "params": {"role": "weird"}}],
+            "connect": [["app", "Redis Cache!"], ["app", "x"], ["app", "ghost"], ["app", "db"], ["app", "app"]],
+            "remove": ["lb", "nope"], "note": "Added cache."})
+        self.assertEqual(st, 200)
+        self.assertEqual([n["type"] for n in out["add"]], ["cache", "db"])
+        self.assertEqual(out["add"][0]["id"], "redis-cache")
+        self.assertEqual(out["add"][1]["params"], {"role": "primary"})
+        self.assertEqual(out["connect"], [["app", "redis-cache"], ["app", "db"]])
+        self.assertEqual(out["remove"], ["lb"])
+
+    def test_diagram_ids_unique_and_edge_to_removed_dropped(self):
+        st, out, _ = self._dg("design_diagram", {
+            "add": [{"id": "app", "type": "app", "label": "App2"}, {"id": "a" * 40, "type": "worker", "label": "W"}],
+            "connect": [["lb", "app"], ["app", "lb"]], "remove": ["lb"], "note": ""})
+        self.assertEqual(out["add"][0]["id"], "app-2")
+        self.assertLessEqual(len(out["add"][1]["id"]), 24)
+        self.assertEqual(out["connect"], [])  # lb removed; ("lb","app") hits removed endpoint
+
+    def test_diagram_node_cap(self):
+        g = {"nodes": [{"id": f"n{i}", "type": "app", "label": "A"} for i in range(23)], "edges": []}
+        st, out, _ = self._dg("design_diagram", {
+            "add": [{"id": f"c{i}", "type": "cache", "label": "C"} for i in range(6)], "connect": [], "remove": [], "note": ""}, graph=g)
+        self.assertEqual(len(out["add"]), 2)  # 23 + 2 = 25
+
+    def test_diagram_needs_candidate_and_bad_json(self):
+        st, out, _ = self._dg("design_diagram", {"add": []}, transcript=[])
+        self.assertIn("error", out)
+        for kw in ({"raw_text": "{oops"}, {"reply_obj": ["x"]}):
+            st, out, _ = self._json_with("design_diagram", ctx={"question": "q", "graph": self.DG,
+                                         "transcript": [{"role": "user", "text": "hi"}]}, **kw)
+            self.assertIn("error", out)
+            self.assertNotIn("Traceback", json.dumps(out))
+
+    def test_critique_drops_unknown_node_and_kind(self):
+        st, out, payload = self._dg("design_critique", {
+            "issues": [{"nodeId": "app", "kind": "spof", "ar": "السيرفر ده نقطة فشل واحدة"},
+                       {"nodeId": "ghost", "kind": "bottleneck", "ar": "عنق زجاجة"},
+                       {"nodeId": None, "kind": "magic", "ar": "x"}, {"kind": "missing", "ar": ""}]
+                      + [{"nodeId": "lb", "kind": "security", "ar": "a"}] * 20,
+            "strengths": ["كويس"] * 20, "followups": ["How to shard?"] * 20}, targetQps=5000)
+        self.assertEqual(st, 200)
+        self.assertEqual(out["issues"][0]["nodeId"], "app")
+        self.assertIsNone(out["issues"][1]["nodeId"])
+        self.assertTrue(all(i["kind"] in ai.CRITIQUE_KINDS for i in out["issues"]))
+        self.assertLessEqual(len(out["issues"]), 8)
+        self.assertLessEqual(len(out["strengths"]), 5)
+        self.assertLessEqual(len(out["followups"]), 4)
+        self.assertIn("5000 QPS", payload["contents"][0]["parts"][0]["text"])
+
+    def test_critique_bad_json_graceful(self):
+        st, out, _ = self._json_with("design_critique", raw_text="nope", ctx={"question": "q", "graph": self.DG, "transcript": []})
+        self.assertIn("error", out)
+
     def _hint_sse(self, replies, context, body_extra=None):
         """POST a hint chat with mocked Gemini returning each reply in turn; returns (events, payloads)."""
         ai.save_config({"apiKey": FAKE_KEY})

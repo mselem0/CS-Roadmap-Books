@@ -1,0 +1,19 @@
+/* Estimation drill (Lab sheet, section and lesson widget). Logical properties; colours via tokens. */
+.est{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.est-kinds{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.est-kind{min-height:44px;padding:0 var(--sp-4);border-radius:var(--radius-m);border:.5px solid var(--separator);background:var(--surface);color:var(--label);font:600 var(--t-subhead) var(--font);cursor:pointer}
+.est-kind.on{background:var(--tint);color:var(--on-tint,#fff);border-color:transparent}
+.est-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.est-n{font-size:var(--t-footnote);color:var(--label-2)}
+.est-prompt{margin:0;font-size:var(--t-body);line-height:1.8}
+.est-input{min-height:44px;font-family:var(--font-mono)}
+.est-parsed{margin:0;font-size:var(--t-subhead);color:var(--label-2)}.est-parsed.bad{color:var(--orange)}
+.est-fb{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);border-radius:var(--radius-m);background:var(--surface);border:1.5px solid var(--separator)}
+.est-fb.exact{border-color:var(--green)}.est-fb.close{border-color:var(--orange)}.est-fb.off{border-color:var(--red)}
+.est-fb h4{margin:0}.est-fb p{margin:0;line-height:1.7}
+.est-fb-h{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);color:var(--label-2);font-size:var(--t-subhead)}
+.est-steps{margin:0;padding-inline-start:1.4em;display:flex;flex-direction:column;gap:var(--sp-1);line-height:1.7}
+.est-score{display:flex;align-items:center;gap:var(--sp-4)}
+.est-score-n{font-size:2.4rem;font-weight:700;color:var(--tint)}.est-score-n small{font-size:1rem;color:var(--label-2)}
+.est-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.est-list li{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}.est-li-t{flex:1 1 180px;font-size:var(--t-subhead)}

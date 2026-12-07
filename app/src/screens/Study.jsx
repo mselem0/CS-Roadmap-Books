@@ -10,6 +10,7 @@ import { Button, Card, Parts } from '../ui/components.jsx';
 import { IconButton } from '../ui/extra.jsx';
 import { lazyView } from '../ui/lazy.jsx';
 const Viewer = lazyView(() => import('../study/Viewer.jsx').then(m => m.Viewer), 'doc');
+import { WidgetHost } from '../lab/widgets/WidgetHost.jsx';
 import { SidePanel } from '../study/SidePanel.jsx';
 import { SolveStep, Check, pUrl } from '../study/Problems.jsx';
 import { RecallStep } from '../study/Recall.jsx';
@@ -109,7 +110,7 @@ function LessonStep({ day, state }) {
     <Card class="lc-goal"><p class="eyebrow">الهدف</p><p class="lede">{l.goal}</p>
       {prereqs.length > 0 && <div class="lc-pre"><span class="faint">قبل الجلسة:</span>{prereqs.map(d => <Button key={d.id} variant="tinted" size="sm" onClick={() => d.day ? setUi({ viewDay: d.day, step: 'learn' }) : setUi({ screen: 'plan', stage: d.id })}>{d.title}</Button>)}</div>}
     </Card>
-    <h2>افهم</h2><Card><p>{l.learn}</p></Card>
+    <h2>افهم</h2><Card><p>{l.learn}</p></Card>{l.widget && <WidgetHost id={l.widget} />}
     <h2>مصادر الجلسة</h2><p class="faint">الأوقات تقديرية ضمن وقت الفهم؛ لو احتجت أكثر، كرر الجلسة. المشاهدة وحدها لا تثبت الإتقان.</p>
     {l.resources.map(r => {
       const v = r.url.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{11})/)?.[1];

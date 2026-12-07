@@ -107,3 +107,31 @@
 .pz-faang{display:flex;align-items:center;gap:var(--sp-4);cursor:pointer;background:linear-gradient(160deg,var(--surface) 0%,color-mix(in srgb,var(--tint) 10%,var(--surface)) 100%)}
 .pz-faang-main{flex:1;min-width:0}.pz-faang .pz-h{margin-block:2px}
 .pz-faang:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+
+/* Design mock: chat + live diagram (split at >=1000px, toggle below), end-of-mock review */
+.iv-panes{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.iv-pane{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.iv-toggle .segmented button{min-height:44px}
+.iv-split[data-pane=chat] .iv-pane-d,.iv-split[data-pane=diagram] .iv-pane-c{display:none}
+.iv-diagram{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.iv-diagram-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.iv-diagram-st{margin:0;flex:1 1 140px;min-width:0;font-size:var(--t-footnote);color:var(--label-2);line-height:1.6;overflow-wrap:anywhere}
+.iv-diagram-fail{color:var(--orange)}
+.iv-stage{position:relative;border-radius:var(--radius-m);overflow:hidden}
+.iv-diagram-empty{position:absolute;inset-inline:var(--sp-4);inset-block-start:50%;transform:translateY(-50%);margin:0;text-align:center;color:var(--label-2);font-size:var(--t-subhead);line-height:1.7;pointer-events:none}
+.iv-review{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.iv-issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.iv-issues li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--sp-2)}.iv-issues li p{margin:0;flex:1 1 200px;line-height:1.7}
+.iv-tiles{margin:var(--sp-2) 0 0}
+.iv-spin.sm{display:inline-block;width:14px;height:14px;vertical-align:middle}
+.iv-chaos{display:flex;flex-direction:column;gap:var(--sp-3)}
+.iv-chaos-what,.iv-cmp{margin:0}.iv-cmp{font-size:var(--t-subhead);color:var(--label-2)}
+.iv-split .iv-stage.lab-stage{height:min(46dvh,380px)}
+@media (min-width:1000px){
+  .sheet:has(.iv-split){max-width:min(1120px,94vw)}
+  .iv-split .iv-panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+  .iv-split[data-pane] .iv-pane-d,.iv-split[data-pane] .iv-pane-c{display:flex}
+  .iv-toggle{display:none}
+  .iv-split .iv-stage.lab-stage{height:min(60dvh,520px)}
+  .iv-split .iv-log{max-height:36vh}
+}

@@ -65,3 +65,13 @@ export function gradeInterview(kind, context) {
 
 export * from './hint.js';
 export * from './interviewer.js';
+
+/** Ask Gemini for a diagram patch. context: { question, transcript, graph } -> { add, connect, remove, note }. */
+export function diagramPatch(context) {
+  return aiJson('design_diagram', context);
+}
+
+/** Critique the diagram. context: { question, transcript, graph, targetQps? } -> { issues, strengths, followups }. */
+export function critiqueDesign(context) {
+  return aiJson('design_critique', context);
+}

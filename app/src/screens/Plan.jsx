@@ -5,6 +5,7 @@ import { PLAN } from '../lib/game.js';
 import { planView, stageSessions, sessionInfo, searchPlan, editAssessment } from '../game/views.js';
 import { AR, Bx, Icon, fmtDate, mins } from '../lib/ui.jsx';
 import { Page, Card, Button, ListSection, ListRow, ProgressRing, Badge, EmptyState, SegmentedControl, SearchField, BackButton, RouteView, Frac } from '../ui/index.js';
+import { WidgetHost } from '../lab/widgets/WidgetHost.jsx';
 import { Menu } from '../ui/extra.jsx';
 import { goBack, openAccount } from '../ui/router.js';
 import { planDepth } from '../ui/routes.js';
@@ -124,6 +125,7 @@ function SessionPage({ state }) {
     </header>
     {i.focus.length > 0 && <ListSection header="ركّز على">{i.focus.map((f, k) => <ListRow key={k} icon="target" tone="plain" title={<Bx t={f} />} />)}</ListSection>}
     <Block title="افهم" children={i.learn} />
+    {i.widget && <WidgetHost id={i.widget} />}
     <Block title="طبّق" children={i.apply} />
     {i.recall.length > 0 && <ListSection header="راجع من دماغك">{i.recall.map((q, k) => <ListRow key={k} icon="recall" tone="plain" title={<Bx t={q} />} />)}</ListSection>}
     <Block title="دليل الإنجاز" children={i.evidence} />

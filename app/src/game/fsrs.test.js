@@ -75,3 +75,42 @@ describe('dueReviews', () => {
     expect(st.days[1].recall[1].card).toBeUndefined();
   });
 });
+
+import { gradeCard, introduceDeck, deckRemaining } from './fsrs.js';
+import { LATENCY_CARDS } from '../data/decks/latency.js';
+import { weeklySummary } from './weekly.js';
+import { upgrade, merge, blank } from '../sync/store.js';
+
+describe('generic deck cards', () => {
+  const st = () => ({ days: {}, retry: {}, cards: {}, practice: { log: {} } });
+  it('latency deck is well formed', () => {
+    expect(LATENCY_CARDS.length).toBeGreaterThanOrEqual(18);
+    expect(new Set(LATENCY_CARDS.map(c => c.id)).size).toBe(LATENCY_CARDS.length);
+    for (const c of LATENCY_CARDS) expect(c.q && c.a).toBeTruthy();
+  });
+  it('introduces 5 per day, never twice the same day, then due as card rows', () => {
+    const s = st(), t0 = Date.parse('2026-11-02T10:00:00');
+    expect(introduceDeck(s, 'latency', 5, { now: t0 })).toHaveLength(5);
+    expect(introduceDeck(s, 'latency', 5, { now: t0 + 1000 })).toHaveLength(0);
+    expect(introduceDeck(s, 'latency', 5, { now: t0 + 86400000 })).toHaveLength(5);
+    expect(deckRemaining(s, 'latency')).toBe(LATENCY_CARDS.length - 10);
+    const rows = dueReviews(s, { days: [] }, t0).filter(r => r.kind === 'card');
+    expect(rows).toHaveLength(5); expect(rows[0].answer).toBeTruthy();
+  });
+  it('gradeCard schedules: yes pushes due out, no keeps it short; unknown keys are ignored', () => {
+    const s = st(), t0 = Date.parse('2026-11-02T10:00:00');
+    const [k1, k2] = introduceDeck(s, 'latency', 2, { now: t0 });
+    gradeCard(s, k1, 'yes', { now: t0 }); gradeCard(s, k2, 'no', { now: t0 });
+    expect(s.cards[k1].card.due > s.cards[k2].card.due).toBe(true);
+    expect(gradeCard(s, 'latency:nope', 'yes', { now: t0 })).toBeNull();
+    expect(dueReviews(s, { days: [] }, t0).filter(r => r.kind === 'card').map(r => r.key)).toEqual([]);
+  });
+  it('is merged and upgraded by u, and weekly counts skip cards', () => {
+    expect(blank().cards).toEqual({}); expect(upgrade({}).cards).toEqual({});
+    const a = { ...blank(), cards: { 'latency:l1': { u: 1, grade: 'no' } } }, b = { ...blank(), cards: { 'latency:l1': { u: 5, grade: 'yes' }, 'latency:ram': { u: 2 } } };
+    const m = merge(a, b);
+    expect(m.cards['latency:l1'].grade).toBe('yes'); expect(m.cards['latency:ram']).toBeTruthy();
+    const s = st(), t0 = Date.parse('2026-11-02T10:00:00'); introduceDeck(s, 'latency', 5, { now: t0 });
+    expect(weeklySummary(s, { days: [] }, '2026-11-02', t0).dueCount).toBe(0);
+  });
+});

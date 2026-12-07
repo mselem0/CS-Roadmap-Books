@@ -2,6 +2,7 @@
 // Card maths live in fsrs-core.js (re-exported here); this file adds the state-aware queue.
 import { diffDays } from './dates.js';
 import { logEntries, canonicalProblem } from './practice.js';
+import { DECKS, cardKey } from '../data/decks/latency.js';
 import { initCard, review, retrievability, cardFromLegacy, toDay, RECALL_GRADES } from './fsrs-core.js';
 
 export * from './fsrs-core.js';
@@ -35,6 +36,38 @@ export function gradeRecall(st, dayNum, i, grade, { date = toDay(Date.now()), no
   d.u = Math.max(now, (d.u || 0) + 1);
   return r;
 }
+
+/** Grade a generic deck card (`key` = "deck:id"; yes|partly|no) and schedule it. Run inside `update(...)`. */
+export function gradeCard(st, key, grade, { now = Date.now() } = {}) {
+  st.cards ||= {};
+  const e = st.cards[key];
+  if (!e || !RECALL_GRADES[grade]) return null;
+  const day = toDay(now);
+  e.card = review(e.card || initCard(day), RECALL_GRADES[grade], day);
+  e.grade = grade; e.u = Math.max(typeof now === 'number' ? now : Date.now(), (e.u || 0) + 1);
+  return e;
+}
+
+/** Introduce up to `n` new cards of a deck per calendar day (counts cards already introduced today). Returns the new keys. */
+export function introduceDeck(st, deckId, n = 5, { now = Date.now(), decks = DECKS } = {}) {
+  const deck = decks[deckId];
+  if (!deck) return [];
+  st.cards ||= {};
+  const day = toDay(now), stamp = typeof now === 'number' ? now : Date.now();
+  let room = n - Object.values(st.cards).filter(e => e.deck === deckId && e.intro === day).length;
+  const added = [];
+  for (const c of deck.cards) {
+    if (room <= 0) break;
+    const key = cardKey(deckId, c.id);
+    if (st.cards[key]) continue;
+    st.cards[key] = { deck: deckId, id: c.id, intro: day, card: initCard(day), u: stamp };
+    added.push(key); room--;
+  }
+  return added;
+}
+
+/** How many cards of the deck are not introduced yet. */
+export const deckRemaining = (st, deckId, decks = DECKS) => (decks[deckId]?.cards || []).filter(c => !st.cards?.[cardKey(deckId, c.id)]).length;
 
 /** Entry -> card for a plan retry / log entry: its FSRS card, a migrated legacy card, or null when it is finished. */
 export function cardOfEntry(x) {
@@ -71,6 +104,10 @@ export function dueReviews(state, plan, now = Date.now()) {
       const card = r?.grade ? r.card || cardFromRecall(r, ds) : null;
       if (card && card.due <= day) rows.push(mk({ kind: 'recall', source: 'recall', bag: 'recall', key: `recall:${d.day}:${i}`, day: d.day, index: +i, name: d.recall?.[i] || '' }, card));
     }
+  }
+  for (const [key, e] of Object.entries(state.cards || {})) {
+    const card = e?.card, def = DECKS[e?.deck]?.cards.find(c => c.id === e.id);
+    if (card && def && card.due <= day) rows.push(mk({ kind: 'card', source: 'card', bag: 'cards', key, deck: e.deck, name: def.q, answer: def.a, note: def.note }, card));
   }
   return rows.sort((a, b) => a.retrievability - b.retrievability || a.due.localeCompare(b.due) || a.key.localeCompare(b.key));
 }

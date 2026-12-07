@@ -16,6 +16,7 @@ export function normalizeUiPatch(patch) {
   if ('stage' in out && !('planDay' in out)) out.planDay = null;
   // A note editor belongs to the notes tab only; any other screen change closes it.
   if (!('noteDay' in out)) out.noteDay = null;
+  if (out.screen === 'practice' && out.interview === false && !('lab' in out)) { out.lab = false; out.labCase = null; } // tapping the active practice tab pops to its root
   if (out.screen === 'me') { out.screen = 'today'; out.account = true; }
   else if (!SCREEN_IDS.includes(out.screen)) out.screen = 'today';
   return out;
@@ -24,6 +25,8 @@ export function normalizeUiPatch(patch) {
 const seg = s => { try { return decodeURIComponent(s); } catch { return s; } };
 /** Push depth inside practice: 0 root, 1 FAANG readiness list, 2 a company page. */
 export const interviewDepth = ui => (ui.interview ? (ui.company ? 2 : 1) : 0);
+/** Push depth inside practice for the System Design lab: 0 root, 1 the lab, 2 a scale-ladder case. */
+export const labDepth = ui => (ui.lab ? (ui.labCase ? 2 : 1) : 0);
 /** Push depth inside a tab: 0 root, 1 stage page, 2 session preview. */
 export const planDepth = ui => (ui.stage ? (ui.planDay ? 2 : 1) : 0);
 
@@ -40,8 +43,9 @@ export function parseHash(hash = '') {
   }
   if (name === 'notes') { const day = Number.parseInt(seg(arg), 10); return { screen: 'notes', noteDay: Number.isFinite(day) ? day : null, account: false }; }
   if (name === 'practice') {
-    const [sub, company] = arg.split('/').map(x => seg(x));
-    return sub === 'interview' ? { screen: 'practice', interview: true, company: company || null, account: false } : { screen: 'practice', interview: false, company: null, account: false };
+    const [sub, company, extra] = arg.split('/').map(x => seg(x));
+    if (sub === 'lab') return { screen: 'practice', interview: false, company: null, lab: true, labCase: company === 'ladder' && extra ? extra : null, account: false };
+    return sub === 'interview' ? { screen: 'practice', interview: true, company: company || null, lab: false, labCase: null, account: false } : { screen: 'practice', interview: false, company: null, lab: false, labCase: null, account: false };
   }
   if (TAB_IDS.includes(name)) return { screen: name, account: false };
   return null;
@@ -52,7 +56,7 @@ export function formatHash(ui) {
   if (ui.account) return '#/account';
   switch (ui.screen) {
     case 'plan': return ui.stage ? '#/plan/' + encodeURIComponent(ui.stage) + (ui.planDay ? '/' + encodeURIComponent(ui.planDay) : '') : '#/plan';
-    case 'practice': return ui.interview ? '#/practice/interview' + (ui.company ? '/' + encodeURIComponent(ui.company) : '') : '#/practice';
+    case 'practice': if (ui.lab) return '#/practice/lab' + (ui.labCase ? '/ladder/' + encodeURIComponent(ui.labCase) : ''); return ui.interview ? '#/practice/interview' + (ui.company ? '/' + encodeURIComponent(ui.company) : '') : '#/practice';
     case 'study': return ui.viewDay != null ? '#/study/' + ui.viewDay : '#/study';
     case 'notes': return ui.noteDay != null ? '#/notes/' + ui.noteDay : '#/notes';
     default: return '#/' + (TAB_IDS.includes(ui.screen) ? ui.screen : 'today');

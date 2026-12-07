@@ -160,7 +160,7 @@ export function sessionInfo(plan, state, dayId, now = todayIso()) {
   const [a, b] = dayProgress(day, ds, blocks);
   return {
     day, id: day.id, stage: plan.curriculum.stages.find(s => s.id === day.stageId), optional,
-    goal: l.goal || '', learn: l.learn || '', apply: l.apply || day.extra || '', evidence: l.evidence || '',
+    goal: l.goal || '', learn: l.learn || '', widget: l.widget || null, apply: l.apply || day.extra || '', evidence: l.evidence || '',
     focus, recall: (day.recall || []).filter(Boolean), resources: [...(l.resources || []), ...read],
     problems: dayProblems(day).map(p => ({ ...p, url: problemUrl(p.src, p.id) })),
     date: S.dates[day.day] || null, done: dayDone(day, ds, blocks), progress: [a, b],
