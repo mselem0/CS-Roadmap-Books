@@ -24,7 +24,8 @@
     "@fontsource/jetbrains-mono": "^5.1.2",
     "@lezer/highlight": "^1.2.1",
     "pdfjs-dist": "^4.10.38",
-    "preact": "^10.25.4"
+    "preact": "^10.25.4",
+    "pyodide": "314.0.8"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.9.4",

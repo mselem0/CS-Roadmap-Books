@@ -8,7 +8,7 @@ const apply = route => { applying = true; try { setUi(route); } finally { applyi
 export function initRouter() {
   const route = parseHash(location.hash);
   if (route) apply(route);
-  else { ui.stage = null; ui.planDay = null; ui.interview = false; ui.company = null; ui.lab = false; ui.labCase = null; history.replaceState({ n: 0 }, '', formatHash(ui)); } // old saved stage no longer means "inside it"
+  else { ui.stage = null; ui.planDay = null; ui.interview = false; ui.company = null; ui.lab = false; ui.labCase = null; ui.code = false; ui.codeSlug = null; history.replaceState({ n: 0 }, '', formatHash(ui)); } // old saved stage no longer means "inside it"
   if (route) history.replaceState({ ...(history.state || {}), n: 0 }, '');
   window.addEventListener('popstate', e => { navCount = e.state?.n ?? 0; const r = parseHash(location.hash); apply(r || { account: false }); });
   onUi(() => {

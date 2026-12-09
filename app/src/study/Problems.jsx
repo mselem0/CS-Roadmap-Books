@@ -95,7 +95,7 @@ export function ProblemCard({ day, p }) {
       <div class="p-tags"><PatternBadge id={pattern} /></div>
       {p.idea && <p class="p-idea"><Bx t={p.idea} /></p>}
       <div class="p-act">
-        {s.level ? <><span class={'lvl ' + LEVELS[s.level].c}>{LEVELS[s.level].i} {LEVELS[s.level].t}{s.minutes ? ' · ' + mins(s.minutes) : ''}</span><span class="spacer" /><Button variant="tinted" size="sm" icon="notes" onClick={writeup}>اكتب الحل</Button><Button variant="plain" size="sm" onClick={reset}>تعديل</Button></>
+        {s.level ? <><span class={'lvl ' + LEVELS[s.level].c}>{LEVELS[s.level].i} {LEVELS[s.level].t}{s.minutes ? ' · ' + mins(s.minutes) : ''}</span><span class="spacer" />{p.src === 'lc' && <Button variant="tinted" size="sm" onClick={() => setUi({ screen: 'practice', interview: false, lab: false, code: true, codeSlug: p.id })}>افتح في المحرر</Button>}<Button variant="tinted" size="sm" icon="notes" onClick={writeup}>اكتب الحل</Button><Button variant="plain" size="sm" onClick={reset}>تعديل</Button></>
           : running ? <>
             <span class="p-clock num">{mmss(elapsed)}</span>
             {elapsed > 40 * 60000 && <span class="p-hint-ok"><Bx t={"عدّى 40 دقيقة — مسموح hint"} /></span>}
@@ -112,7 +112,8 @@ export function ProblemCard({ day, p }) {
             </div>
             <Button variant="plain" size="sm" onClick={reset}>إلغاء</Button>
             <Button variant="tinted" size="sm" icon="spark" onClick={() => setMentor(true)}>المرشد</Button>
-          </> : <Button size="sm" icon="play" onClick={start}>ابدأ</Button>}
+            {p.src === 'lc' && <Button variant="tinted" size="sm" onClick={() => setUi({ screen: 'practice', interview: false, lab: false, code: true, codeSlug: p.id })}>افتح في المحرر</Button>}
+          </> : <><Button size="sm" icon="play" onClick={start}>ابدأ</Button>{p.src === 'lc' && <Button variant="tinted" size="sm" onClick={() => setUi({ screen: 'practice', interview: false, lab: false, code: true, codeSlug: p.id })}>افتح في المحرر</Button>}</>}
       </div>
       {running && <MentorSheet day={day} p={p} open={mentor} onClose={() => setMentor(false)} onHintUsed={l => setMaxHint(m => Math.max(m, l))} />}
       {(missed || mistakeEntries(state, p.key).length > 0) && <MistakePanel key={s.attempts?.length || 0} problemKey={p.key} ask={missed} />}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseHash, formatHash, normalizeUiPatch, planDepth, interviewDepth, labDepth, TABS } from './routes.js';
+import { parseHash, formatHash, normalizeUiPatch, planDepth, interviewDepth, labDepth, codeDepth, TABS } from './routes.js';
 
 describe('routes', () => {
   it('has the four tabs in order', () => expect(TABS.map(t => t.id)).toEqual(['today', 'plan', 'practice', 'notes']));
@@ -19,9 +19,9 @@ describe('routes', () => {
     expect(parseHash('#/study/12')).toEqual({ screen: 'study', viewDay: 12, account: false });
     expect(parseHash('#/notes')).toEqual({ screen: 'notes', noteDay: null, account: false });
     expect(parseHash('#/notes/12')).toEqual({ screen: 'notes', noteDay: 12, account: false });
-    expect(parseHash('#/practice')).toEqual({ screen: 'practice', interview: false, company: null, lab: false, labCase: null, account: false });
-    expect(parseHash('#/practice/interview')).toEqual({ screen: 'practice', interview: true, company: null, lab: false, labCase: null, account: false });
-    expect(parseHash('#/practice/interview/amazon')).toEqual({ screen: 'practice', interview: true, company: 'amazon', lab: false, labCase: null, account: false });
+    expect(parseHash('#/practice')).toEqual({ screen: 'practice', interview: false, company: null, lab: false, labCase: null, code: false, codeSlug: null, account: false });
+    expect(parseHash('#/practice/interview')).toEqual({ screen: 'practice', interview: true, company: null, lab: false, labCase: null, code: false, codeSlug: null, account: false });
+    expect(parseHash('#/practice/interview/amazon')).toEqual({ screen: 'practice', interview: true, company: 'amazon', lab: false, labCase: null, code: false, codeSlug: null, account: false });
     expect(formatHash({ screen: 'practice', interview: true, company: 'google' })).toBe('#/practice/interview/google');
     expect(formatHash({ screen: 'practice', interview: true })).toBe('#/practice/interview');
     expect(interviewDepth({ interview: true, company: 'meta' })).toBe(2);
@@ -29,8 +29,17 @@ describe('routes', () => {
     expect(parseHash('')).toBeNull();
     expect(parseHash('#/nope')).toBeNull();
   });
+  it('routes Code Studio and problem mode', () => {
+    expect(parseHash('#/practice/code')).toEqual({ screen: 'practice', interview: false, company: null, lab: false, labCase: null, code: true, codeSlug: null, account: false });
+    expect(parseHash('#/practice/code/two-sum')).toMatchObject({ code: true, codeSlug: 'two-sum' });
+    expect(formatHash({ screen: 'practice', code: true })).toBe('#/practice/code');
+    expect(formatHash({ screen: 'practice', code: true, codeSlug: 'two-sum' })).toBe('#/practice/code/two-sum');
+    expect(formatHash({ screen: 'practice', code: false })).toBe('#/practice');
+    expect(codeDepth({})).toBe(0); expect(codeDepth({ code: true })).toBe(1); expect(codeDepth({ code: true, codeSlug: 'x' })).toBe(2);
+    expect(normalizeUiPatch({ screen: 'practice', interview: false, company: null })).toMatchObject({ code: false, codeSlug: null });
+  });
   it('routes the system design lab and its ladder cases', () => {
-    expect(parseHash('#/practice/lab')).toEqual({ screen: 'practice', interview: false, company: null, lab: true, labCase: null, account: false });
+    expect(parseHash('#/practice/lab')).toEqual({ screen: 'practice', interview: false, company: null, lab: true, labCase: null, code: false, codeSlug: null, account: false });
     expect(parseHash('#/practice/lab/ladder/chat')).toMatchObject({ lab: true, labCase: 'chat' });
     expect(parseHash('#/practice/lab/nope')).toMatchObject({ lab: true, labCase: null });
     expect(formatHash({ screen: 'practice', lab: true })).toBe('#/practice/lab');

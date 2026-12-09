@@ -2,6 +2,7 @@
 // serves same-origin GETs stale-while-revalidate, never touches /api/*. Cache name carries the build hash.
 const scope = self.registration.scope; // .../app/
 const PREFIX = 'rehlti-shell-';
+const PYODIDE_CACHE = 'rehlti-pyodide-__PYODIDE_VERSION__'; // placeholder replaced at build (vite.config.js); self-hosted Pyodide, cache-first
 let versionPromise;
 const loadManifest = () => (versionPromise ||= fetch(new URL('sw-manifest.json', scope), { cache: 'no-store' }).then(r => r.json()).catch(() => ({ version: 'dev', assets: [] })));
 
@@ -18,7 +19,8 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const { version } = await loadManifest();
-    for (const k of await caches.keys()) if (k.startsWith(PREFIX) && k !== PREFIX + version) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith(PREFIX) && k !== PREFIX + version) // rehlti-pyodide-* caches are never deleted here
+       await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -28,6 +30,17 @@ const isApi = url => /(^|\/)api\//.test(url.pathname);
 self.addEventListener('fetch', event => {
   const req = event.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin || isApi(url) || req.headers.has('range')) return; // network only
+  if (url.pathname.includes('/pyodide/')) { // big, immutable per package version: cache-first, filled on first use
+    event.respondWith((async () => {
+      const cache = await caches.open(PYODIDE_CACHE);
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok && res.type === 'basic') await cache.put(req, res.clone());
+      return res;
+    })());
+    return;
+  }
   event.respondWith((async () => {
     const { version } = await loadManifest();
     const cache = await caches.open(PREFIX + version);

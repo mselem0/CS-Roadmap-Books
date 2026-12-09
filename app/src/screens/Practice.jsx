@@ -24,6 +24,7 @@ import { Field, FieldGroup, IconButton } from '../ui/extra.jsx';
 import { openAccount } from '../ui/router.js';
 import '../ui/practice.css';
 const Lab = lazyView(() => import('./Lab.jsx').then(m => m.Lab), 'page');
+const Code = lazyView(() => import('./Code.jsx').then(m => m.Code), 'page');
 export { practiceInfo };
 
 const byDiff = Object.fromEntries(DIFFS);
@@ -295,7 +296,7 @@ function PracticeHome() {
     <Summary info={info} />
     <ProgressCard />
     <ReadinessCard state={state} />
-    <ListSection><ListRow icon="build" title="معمل System Design" subtitle="جرّب تصميمك على محاكي حي واتعلّم إيه اللي بيقع" chevron onClick={() => setUi({ lab: true, labCase: null })} data-testid="lab-entry" /></ListSection>
+    <ListSection><ListRow icon="build" title="معمل System Design" subtitle="جرّب تصميمك على محاكي حي واتعلّم إيه اللي بيقع" chevron onClick={() => setUi({ lab: true, labCase: null })} data-testid="lab-entry" /><ListRow icon="build" tone="orange" title={<>Code Studio / المحرر</>} subtitle="اكتب C++ أو Python وشوف الكود وهو بيتنفّذ خطوة بخطوة" chevron onClick={() => setUi({ code: true, codeSlug: null })} data-testid="code-entry" /></ListSection>
     <ReviewList state={state} />
     <WeakSection onOpen={setWeak} />
     <Suggested info={info} state={state} onLog={openLog} />
@@ -321,6 +322,7 @@ function PracticeHome() {
 
 export function Practice() {
   useStore();
+  if (ui.code) return <RouteView k={ui.codeSlug ? 'code-p' : 'code'} depth={ui.codeSlug ? 2 : 1}><Code /></RouteView>;
   if (ui.lab) return <RouteView k="lab" depth={1}><Lab /></RouteView>;
   return ui.interview ? <RouteView k="interview" depth={1}><Interview /></RouteView> : <PracticeHome />;
 }

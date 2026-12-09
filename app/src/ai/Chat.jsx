@@ -8,6 +8,7 @@ import { mdToHtml } from '../lib/md.js';
 import { Icon } from '../lib/ui.jsx';
 import { Button, Badge, EmptyState, Bx, Sheet } from '../ui/components.jsx';
 import { IconButton } from '../ui/extra.jsx';
+import { getState } from '../sync/store.js';
 const insertIntoNote = text => import('../editor/NoteEditor.jsx').then(m => m.insertIntoNote(text));
 import {
   createAudioRecorder, createSpeechSession, formatDuration,
@@ -34,6 +35,8 @@ const loadUsed = k => { try { return Math.min(5, Math.max(0, parseInt(localStora
 function HintLadder({ problem, used, busy, code, setCode, onAsk }) {
   const next = nextHintLevel(used), cur = next && HINT_LEVELS[next - 1];
   const [confirm, setConfirm] = useState(false);
+  const saved = problem?.src === 'lc' ? getState().code?.solutions?.[problem.id]?.text : null; // Code Studio solution for this problem
+  const savedCode = saved ? (saved.cpp?.trim() ? saved.cpp : saved.python?.trim() ? saved.python : '') : '';
   const state = n => (n <= used ? 'done' : n === next ? 'next' : 'locked');
   const ask = n => { if (n === 5) setConfirm(true); else onAsk(n); };
   return (
@@ -51,6 +54,7 @@ function HintLadder({ problem, used, busy, code, setCode, onAsk }) {
           );
         })}
       </div>
+      {cur?.needsCode && savedCode && code !== savedCode && <Button size="sm" variant="tinted" onClick={() => setCode(savedCode)}>استخدم كود المحرر</Button>}
       {cur?.needsCode && (
         <textarea class="hint-code" dir="ltr" rows={4} value={code} placeholder="الزق كودك هنا عشان المرشد يراجعه" aria-label="كودك للمراجعة" onInput={e => setCode(e.currentTarget.value)} />
       )}

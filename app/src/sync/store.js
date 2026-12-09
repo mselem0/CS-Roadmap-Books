@@ -15,7 +15,7 @@ const OLD_V4 = 'study-tracker-v4';
 export const blank = () => ({
   version: 6,
   settings: { start: null, blocks: { ...DEFAULT_BLOCKS }, theme: 'system', themeReset: 1, sound: 'soft', muted: true, early: null, pdfMode: 'single', pdfZoom: 1, pdfFilter: 'none', u: 0 },
-  curriculumVersion: 2, assessments: {}, mistakes: {}, cards: {}, lab: { designs: {} }, timer: null, days: {}, retry: {}, activity: {}, rewards: {}, annotations: {}, practice: blankPractice(), seen: { badges: {}, level: 1, u: 0 },
+  curriculumVersion: 2, assessments: {}, mistakes: {}, cards: {}, lab: { designs: {} }, code: { files: {}, solutions: {} }, timer: null, days: {}, retry: {}, activity: {}, rewards: {}, annotations: {}, practice: blankPractice(), seen: { badges: {}, level: 1, u: 0 },
 });
 
 let state = blank(), rev = 0, online = false, dirty = false, saving = false, saveTimer = null;
@@ -66,6 +66,7 @@ export function upgrade(x) {
   out.mistakes = { ...(x.mistakes || {}) };
   out.cards = { ...(x.cards || {}) };
   out.lab = { ...(x.lab || {}), designs: { ...(x.lab?.designs || {}) } };
+  out.code = { ...(x.code || {}), files: { ...(x.code?.files || {}) }, solutions: { ...(x.code?.solutions || {}) } };
   return out;
 }
 
@@ -92,6 +93,14 @@ export function merge(remote, local) {
   for (const k of new Set([...Object.keys(out.lab.designs), ...Object.keys(local.lab?.designs || {})])) {
     const a = out.lab.designs[k], b = local.lab?.designs?.[k];
     out.lab.designs[k] = !a ? b : !b ? a : (b.u || 0) > (a.u || 0) || ((b.u || 0) === (a.u || 0) && b.deleted) ? b : a;
+  }
+  // Code Studio: files[id] and solutions[slug] merge exactly like lab.designs
+  out.code = { files: { ...(out.code?.files || {}) }, solutions: { ...(out.code?.solutions || {}) } };
+  for (const bag of ['files', 'solutions']) {
+    for (const k of new Set([...Object.keys(out.code[bag]), ...Object.keys(local.code?.[bag] || {})])) {
+      const a = out.code[bag][k], b = local.code?.[bag]?.[k];
+      out.code[bag][k] = !a ? b : !b ? a : (b.u || 0) > (a.u || 0) || ((b.u || 0) === (a.u || 0) && b.deleted) ? b : a;
+    }
   }
   out.mistakes ||= {};
   for (const k of new Set([...Object.keys(out.mistakes), ...Object.keys(local.mistakes || {})])) out.mistakes[k] = mergeMistakes(out.mistakes[k], local.mistakes?.[k]);
@@ -145,6 +154,17 @@ export function update(fn) {
   persist();
   emit();
 }
+// Code Studio write helpers: text is capped at 50 KB per field so a paste can't bloat the synced state.
+export const MAX_CODE_TEXT = 50 * 1024;
+const capText = t => (typeof t === 'string' && t.length > MAX_CODE_TEXT ? t.slice(0, MAX_CODE_TEXT) : t);
+export function capCodeFile(f) { return { ...f, text: capText(f.text ?? ''), ...(f.stdin != null ? { stdin: capText(f.stdin) } : {}) }; }
+export function capSolution(sol) {
+  const text = {}; for (const [k, v] of Object.entries(sol.text || {})) text[k] = capText(v);
+  return { ...sol, text };
+}
+export const saveCodeFile = (f, now = Date.now()) => update(st => { st.code.files[f.id] = { ...capCodeFile(f), u: now }; });
+export const deleteCodeFile = (id, now = Date.now()) => update(st => { const f = st.code.files[id]; st.code.files[id] = { ...(f || { id }), id, text: '', u: now, deleted: true }; });
+export const saveSolution = (slug, sol, now = Date.now()) => update(st => { st.code.solutions[slug] = { ...capSolution(sol), u: now }; });
 export const touch = o => { if (o) o.u = Date.now(); return o; };
 export const dayState = n => (state.days[n] ||= { items: {}, read: {}, problems: {}, recall: {}, u: 0 });
 export const markActive = () => { state.activity[today()] ??= 0; };

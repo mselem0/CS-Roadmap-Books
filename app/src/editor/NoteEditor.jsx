@@ -4,49 +4,65 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   EditorView, keymap, placeholder, drawSelection, highlightActiveLine,
-  lineNumbers, highlightActiveLineGutter, dropCursor, ViewPlugin, Decoration,
+  lineNumbers, highlightActiveLineGutter, dropCursor, ViewPlugin, Decoration, WidgetType,
 } from '@codemirror/view';
 import { EditorState } from '@codemirror/state';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import {
-  LanguageDescription, syntaxHighlighting, HighlightStyle, indentUnit,
+  syntaxHighlighting, indentUnit,
   bracketMatching, foldGutter, indentOnInput, syntaxTree,
 } from '@codemirror/language';
-import { tags as t } from '@lezer/highlight';
-import { cpp } from '@codemirror/lang-cpp';
-import { javascript } from '@codemirror/lang-javascript';
-import { sql } from '@codemirror/lang-sql';
-import { php } from '@codemirror/lang-php';
-import { python } from '@codemirror/lang-python';
+import { LANGS, highlight } from './cmShared.js';
 import { AR } from '../lib/ui.jsx';
-import { SegmentedControl, Button, EmptyState } from '../ui/components.jsx';
+import { SegmentedControl, Button, EmptyState, Sheet } from '../ui/components.jsx';
+import { lazyView } from '../ui/lazy.jsx';
+import { normLang } from '../code/examples.js';
 import { formatCodeBlock } from './formatCode.js';
 
-const LANGS = [
-  LanguageDescription.of({ name: 'cpp', alias: ['c++', 'c', 'cc', 'h', 'hpp'], support: cpp() }),
-  LanguageDescription.of({ name: 'javascript', alias: ['js', 'ts', 'json'], support: javascript() }),
-  LanguageDescription.of({ name: 'sql', alias: ['mysql'], support: sql() }),
-  LanguageDescription.of({ name: 'php', support: php() }),
-  LanguageDescription.of({ name: 'python', alias: ['py'], support: python() }),
-];
+const RunSheet = lazyView(() => import('../code/RunSheet.jsx').then(m => m.RunSheet), 'panel');
 
-const highlight = HighlightStyle.define([
-  { tag: [t.keyword, t.controlKeyword, t.modifier, t.operatorKeyword], color: 'var(--tint)' },
-  { tag: [t.typeName, t.className, t.standard(t.typeName)], color: 'var(--blue)' },
-  { tag: [t.string, t.special(t.string)], color: 'var(--tint)' },
-  { tag: [t.number, t.bool, t.null], color: 'var(--orange)' },
-  { tag: [t.comment, t.lineComment, t.blockComment], color: 'var(--label-3)', fontStyle: 'italic' },
-  { tag: [t.function(t.variableName), t.function(t.propertyName), t.macroName], color: 'var(--label)', fontWeight: '700' },
-  { tag: [t.processingInstruction, t.meta], color: 'var(--tint)', fontWeight: '700' },
-  { tag: t.heading, color: 'var(--tint)', fontWeight: '700' },
-  { tag: t.strong, fontWeight: '700' },
-  { tag: t.emphasis, fontStyle: 'italic' },
-  { tag: t.monospace, fontFamily: '"JetBrains Mono", monospace', color: 'var(--blue)' },
-  { tag: [t.link, t.url], color: 'var(--blue)', textDecoration: 'underline' },
-  { tag: t.quote, color: 'var(--label-2)', fontStyle: 'italic' },
-  { tag: t.list, color: 'var(--orange)', fontWeight: '700' },
-]);
+/** Fenced code blocks of the doc: [{from,to,lang}] where from..to is the code text between the fences. */
+function codeBlocks(state) {
+  const out = [];
+  syntaxTree(state).iterate({ enter(node) {
+    if (node.name !== 'FencedCode') return;
+    const t = node.node.getChild('CodeText'), info = node.node.getChild('CodeInfo');
+    out.push({ from: t ? t.from : node.to, to: t ? t.to : node.to, lang: info ? state.sliceDoc(info.from, info.to).trim() : '' });
+    return false;
+  } });
+  return out;
+}
+const requestRun = (idx, mode) => window.dispatchEvent(new CustomEvent('note:run', { detail: { idx, mode } }));
+class RunWidget extends WidgetType {
+  constructor(idx) { super(); this.idx = idx; }
+  eq(o) { return o.idx === this.idx; }
+  toDOM() {
+    const w = document.createElement('span'); w.className = 'cm-run-widget'; w.contentEditable = 'false';
+    for (const [mode, label] of [['run', '▶ شغّل'], ['viz', '👁 تخيّل']]) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.dataset.mode = mode;
+      b.addEventListener('mousedown', e => e.preventDefault());
+      b.addEventListener('click', e => { e.preventDefault(); requestRun(this.idx, mode); });
+      w.appendChild(b);
+    }
+    return w;
+  }
+  ignoreEvent() { return false; }
+}
+const runWidgets = ViewPlugin.fromClass(class {
+  constructor(v) { this.decorations = this.build(v); }
+  update(u) { if (u.docChanged || u.viewportChanged) this.decorations = this.build(u.view); }
+  build(v) {
+    const ranges = [];
+    codeBlocks(v.state).forEach((b, idx) => {
+      if (!normLang(b.lang)) return;
+      if (b.from < 1) return;
+      const fence = v.state.doc.lineAt(b.from - 1);
+      ranges.push(Decoration.widget({ widget: new RunWidget(idx), side: 1 }).range(fence.to));
+    });
+    return Decoration.set(ranges, true);
+  }
+}, { decorations: v => v.decorations });
 
 export const notesUrl = (vol, day) => `/api/notes/${vol}/${day}`;
 const localKey = (vol, day) => `rehlti-note-${vol}-${day}`;
@@ -211,9 +227,12 @@ function renderPreviewHtml(src, resolveImage) {
 
   const out = [];
   const parts = esc(src).split(/```(\w*)\n?([\s\S]*?)(?:```|$)/g);
+  let blockIdx = 0;
   for (let i = 0; i < parts.length; i++) {
     if (i % 3 === 1) continue;
     if (i % 3 === 2) {
+      const idx = blockIdx++;
+      if (normLang(parts[i - 1])) out.push(`<div class="pv-run"><button type="button" data-run="${idx}" data-mode="run">▶ شغّل</button><button type="button" data-run="${idx}" data-mode="viz">👁 تخيّل</button></div>`);
       out.push(`<pre dir="ltr"><code>${parts[i].replace(/\n$/, '')}</code></pre>`);
       continue;
     }
@@ -256,6 +275,18 @@ export function NoteEditor({ vol, day, template, legacy, onWords, compact }) {
   const [dirMode, setDirMode] = useState('ltr'); // 'ltr' (VS Code default) | 'rtl'
   const [dragOver, setDragOver] = useState(false);
   const [docText, setDocText] = useState('');
+  const [runBlk, setRunBlk] = useState(null); // {idx, lang, text} block open in the run sheet
+  const openRun = idx => {
+    const v = view.current; if (!v) return;
+    const b = codeBlocks(v.state)[idx]; if (!b) return;
+    setRunBlk({ idx, lang: normLang(b.lang) || 'cpp', text: v.state.sliceDoc(b.from, b.to).replace(/\n$/, ''), k: Date.now() });
+  };
+  const saveRun = text => {
+    const v = view.current, b = v && codeBlocks(v.state)[runBlk?.idx]; if (!b) return;
+    v.dispatch({ changes: { from: b.from, to: b.to, insert: text + (v.state.sliceDoc(b.to - 1, b.to) === '\n' ? '\n' : '') } });
+    setRunBlk(null);
+  };
+  useEffect(() => { const h = e => openRun(e.detail.idx); window.addEventListener('note:run', h); return () => window.removeEventListener('note:run', h); }, []);
 
   const resolveImage = p => (/^(https?:|\/)/.test(p) ? p : `/api/notes/${vol}/assets/${p.replace(/^assets\//, '')}`);
 
@@ -340,6 +371,7 @@ export function NoteEditor({ vol, day, template, legacy, onWords, compact }) {
             markdown({ base: markdownLanguage, codeLanguages: LANGS }),
             syntaxHighlighting(highlight),
             fencedCodeLtr,
+            runWidgets,
             EditorView.lineWrapping,
             EditorView.perLineTextDirection.of(true),
             placeholder('اكتب براحتك زي VS Code… (# عنوان، ```cpp للكود، واسحب أي سكرين شوت وارميه في المكان اللي يعجبك)'),
@@ -472,9 +504,12 @@ export function NoteEditor({ vol, day, template, legacy, onWords, compact }) {
 
       {mode === 'preview' && (
         docText.trim()
-          ? <div class="note-preview" dir="rtl" dangerouslySetInnerHTML={{ __html: renderPreviewHtml(docText, resolveImage) }} />
+          ? <div class="note-preview" dir="rtl" onClick={e => { const b = e.target.closest?.('button[data-run]'); if (b) openRun(+b.dataset.run); }} dangerouslySetInnerHTML={{ __html: renderPreviewHtml(docText, resolveImage) }} />
           : <div class="note-preview"><EmptyState icon="notes" title="النوتس فاضية" text="اكتب أي حاجة في المحرر وهتظهر هنا." action={<Button variant="tinted" size="sm" onClick={() => setMode('edit')}>ارجع للمحرر</Button>} /></div>
       )}
+      <Sheet open={!!runBlk} onClose={() => setRunBlk(null)} title="شغّل الكود" detents={['full']}>
+        {runBlk && <RunSheet key={runBlk.k} lang={runBlk.lang} text={runBlk.text} onSave={saveRun} onClose={() => setRunBlk(null)} />}
+      </Sheet>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { upgrade, blank, merge, clearDayProgress, clearProgress, restoreProgress } from './store.js';
+import { upgrade, blank, merge, clearDayProgress, clearProgress, restoreProgress, capCodeFile, capSolution, MAX_CODE_TEXT } from './store.js';
 
 describe('progress corrections', () => {
   it('keeps a cleared day cleared when an older device syncs', () => {
@@ -97,5 +97,29 @@ describe('lab designs sync', () => {
     for (const m of [merge(a, b), merge(b, a)]) {
       expect(m.lab.designs.a.deleted).toBe(true); expect(Object.keys(m.lab.designs).sort()).toEqual(['a', 'b', 'c']);
     }
+  });
+});
+
+describe('code studio sync', () => {
+  const F = (u, extra = {}) => ({ id: 'f1', name: 'a.py', lang: 'python', text: 'x', u, ...extra });
+  const S = (u, extra = {}) => ({ lang: 'cpp', text: { cpp: 'int x;' }, u, ...extra });
+  it('is in blank and upgrade', () => {
+    expect(blank().code).toEqual({ files: {}, solutions: {} });
+    expect(upgrade({}).code).toEqual({ files: {}, solutions: {} });
+    expect(upgrade({ code: { files: { a: F(1) } } }).code).toEqual({ files: { a: F(1) }, solutions: {} });
+  });
+  it('merges files and solutions by u, tombstone wins ties', () => {
+    const a = { ...blank(), code: { files: { a: F(1), b: F(5) }, solutions: { 'two-sum': S(1), x: S(9) } } };
+    const b = { ...blank(), code: { files: { a: F(2, { deleted: true }), c: F(3) }, solutions: { 'two-sum': S(1, { deleted: true }), y: S(2) } } };
+    for (const m of [merge(a, b), merge(b, a)]) {
+      expect(m.code.files.a.deleted).toBe(true); expect(Object.keys(m.code.files).sort()).toEqual(['a', 'b', 'c']);
+      expect(m.code.solutions['two-sum'].deleted).toBe(true); expect(Object.keys(m.code.solutions).sort()).toEqual(['two-sum', 'x', 'y']);
+    }
+    const newer = merge({ ...blank(), code: { files: { a: F(1, { text: 'old' }) }, solutions: {} } }, { ...blank(), code: { files: { a: F(7, { text: 'new' }) }, solutions: {} } });
+    expect(newer.code.files.a.text).toBe('new');
+  });
+  it('caps text at 50 KB', () => {
+    expect(capCodeFile(F(1, { text: 'a'.repeat(MAX_CODE_TEXT + 10) })).text.length).toBe(MAX_CODE_TEXT);
+    expect(capSolution(S(1, { text: { cpp: 'b'.repeat(MAX_CODE_TEXT + 1) } })).text.cpp.length).toBe(MAX_CODE_TEXT);
   });
 });
